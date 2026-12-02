@@ -17,6 +17,7 @@
 
   <ItemGroup Label="Project under test">
     <ProjectReference Include="../../src/DotNetProjectFile.Analyzers/DotNetProjectFile.Analyzers.csproj" />
+    <ProjectReference Include="../../src/DotNetProjectFile.CodeFixes/DotNetProjectFile.CodeFixes.csproj" />
     <ProjectReference Include="../../src/DotNetProjectFile.RuleCatalog/DotNetProjectFile.RuleCatalog.csproj" />
   </ItemGroup>
 

@@ -82,6 +82,10 @@ internal sealed class InlineProjectAnalyzerVerifyContextBuilder
     public InlineProjectAnalyzerVerifyContextBuilder WithBuildProperty(string name, string value)
         => new(Analyzer, Files, MSBuildProperties.SetItem(name, value));
 
+    [Pure]
+    public CodeFixVerifyContext ForCodeFix(Microsoft.CodeAnalysis.CodeFixes.CodeFixProvider codeFix)
+        => new(Build(), codeFix);
+
     private static FileDefinition ToFile(string name, string? content)
     {
         var trimmed = content?.Trim() ?? string.Empty;
