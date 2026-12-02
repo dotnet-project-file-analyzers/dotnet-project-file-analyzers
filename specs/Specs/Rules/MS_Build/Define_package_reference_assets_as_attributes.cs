@@ -13,9 +13,10 @@ public class Reports
 
 public class Guards
 {
-    [TestCase("CompliantCSharp.cs")]
-    [TestCase("CompliantCSharpPackage.cs")]
-    [TestCase("PackageReferenceAssetsAsAttributes.cs")]
+    [Test]
+    [Arguments("CompliantCSharp.cs")]
+    [Arguments("CompliantCSharpPackage.cs")]
+    [Arguments("PackageReferenceAssetsAsAttributes.cs")]
     public void assets_as_attributes_or_without(string project)
          => new DefinePackageReferenceAssetsAsAttributes()
         .ForProject(project)

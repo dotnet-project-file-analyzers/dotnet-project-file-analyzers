@@ -21,7 +21,8 @@ public class Collects
     private static readonly FileInfo File = new("../../../../../src/DotNetProjectFile.RuleCatalog/Data/DiagnosticCollection.json");
     private static readonly NuGetVersion Placeholder = new(999, 99, 9);
 
-    [TestCase("1.19.0")]
+    [Test]
+    [Arguments("1.19.0")]
     [Explicit("Only run this just before shipping a new package")]
     public async Task Set_DotNetProjectFile_Analyzers_version(string v)
     {

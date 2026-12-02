@@ -12,7 +12,8 @@ public class Reports
 
 public class Guards
 {
-    [TestCase("CompliantCSharp.cs")]
+    [Test]
+    [Arguments("CompliantCSharp.cs")]
     public void sorted_data(string project)
          => new Resx.SortDataAlphabetically()
         .ForProject(project)
@@ -21,7 +22,7 @@ public class Guards
 
 public class Ignores
 {
-    [Ignore("Does not compile.")]
+    [Skip("Does not compile.")]
     [Test]
     public void invalid_resources()
          => new Resx.SortDataAlphabetically()

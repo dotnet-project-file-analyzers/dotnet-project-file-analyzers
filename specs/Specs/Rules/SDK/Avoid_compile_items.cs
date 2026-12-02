@@ -13,9 +13,10 @@ public class Reports
 
 public class Guards
 {
-    [TestCase("DotnetProjectFilesSdk.sdk")]
-    [TestCase("CompliantCSharp.cs")]
-    [TestCase("CompliantCSharpPackage.cs")]
+    [Test]
+    [Arguments("DotnetProjectFilesSdk.sdk")]
+    [Arguments("CompliantCSharp.cs")]
+    [Arguments("CompliantCSharpPackage.cs")]
     public void Projects_without_issues(string project) => new AvoidCompileItemInSdk()
         .ForProject(project)
         .HasNoIssues();

@@ -5,16 +5,18 @@ namespace Lexer_specs;
 
 public class EndOfLine
 {
-    [TestCase("\n", "\n")]
-    [TestCase("\r\n", "\r\n")]
-    [TestCase("\nNext line", "\n")]
-    [TestCase("\r\nNext line", "\r\n")]
+    [Test]
+    [Arguments("\n", "\n")]
+    [Arguments("\r\n", "\r\n")]
+    [Arguments("\nNext line", "\n")]
+    [Arguments("\r\nNext line", "\r\n")]
     public void Matches(string src, string match)
         => eol.Should().Match(match, from: src);
 
-    [TestCase("")]
-    [TestCase(" ")]
-    [TestCase("Some text ")]
+    [Test]
+    [Arguments("")]
+    [Arguments(" ")]
+    [Arguments("Some text ")]
     public void Does_not_match(string src)
         => eol.Should().NotMatch(src);
 
@@ -24,13 +26,15 @@ public class EndOfLine
 
 public class EndOfStream
 {
-    [TestCase("", "")]
+    [Test]
+    [Arguments("", "")]
     public void Matches(string src, string match)
         => eos.Should().Match(match, from: src);
 
-    [TestCase("\r\n")]
-    [TestCase(" ")]
-    [TestCase("Some text ")]
+    [Arguments("\r\n")]
+    [Test]
+    [Arguments(" ")]
+    [Arguments("Some text ")]
     public void Does_not_match(string src)
         => eos.Should().NotMatch(src);
 
@@ -40,16 +44,18 @@ public class EndOfStream
 
 public class Whitespace
 {
-    [TestCase("\t", "\t")]
-    [TestCase(" ", " ")]
-    [TestCase("    ", "    ")]
-    [TestCase(" \t   ", " \t   ")]
+    [Test]
+    [Arguments("\t", "\t")]
+    [Arguments(" ", " ")]
+    [Arguments("    ", "    ")]
+    [Arguments(" \t   ", " \t   ")]
     public void Matches(string src, string match)
         => ws.Should().Match(match, from: src);
 
-    [TestCase("\r\n")]
-    [TestCase("")]
-    [TestCase("Some text")]
+    [Test]
+    [Arguments("\r\n")]
+    [Arguments("")]
+    [Arguments("Some text")]
     public void Does_not_match(string src)
         => ws.Should().NotMatch(src);
 
@@ -61,13 +67,15 @@ public class Char
 {
     private readonly Lexer lexer = ch('x');
 
-    [TestCase("x", "x")]
-    [TestCase("x as first", "x")]
+    [Test]
+    [Arguments("x", "x")]
+    [Arguments("x as first", "x")]
     public void Match(string src, string match)
         => lexer.Should().Match(match, from: src);
 
-    [TestCase("")]
-    [TestCase("y as first")]
+    [Test]
+    [Arguments("")]
+    [Arguments("y as first")]
     public void Does_not_match(string src)
         => lexer.Should().NotMatch(src);
 
@@ -79,14 +87,16 @@ public class String
 {
     private readonly Lexer lexer = str("grammr");
 
-    [TestCase("grammr", "grammr")]
-    [TestCase("grammrasfirstword", "grammr")]
-    [TestCase("grammr as first word", "grammr")]
+    [Test]
+    [Arguments("grammr", "grammr")]
+    [Arguments("grammrasfirstword", "grammr")]
+    [Arguments("grammr as first word", "grammr")]
     public void Parses(string src, string match)
         => lexer.Should().Match(match, from: src);
 
-    [TestCase("")]
-    [TestCase("not starting with grammr")]
+    [Test]
+    [Arguments("")]
+    [Arguments("not starting with grammr")]
     public void Does_not_match(string src)
         => lexer.Should().NotMatch(src);
 
@@ -98,16 +108,18 @@ public class Range
 {
     private readonly Lexer lexer = range("x-z");
 
-    [TestCase("xylophone", "x")]
-    [TestCase("ypsilon", "y")]
-    [TestCase("zebra", "z")]
+    [Test]
+    [Arguments("xylophone", "x")]
+    [Arguments("ypsilon", "y")]
+    [Arguments("zebra", "z")]
     public void Parses(string src, string match)
             => lexer.Should().Match(match, from: src);
 
-    [TestCase("")]
-    [TestCase("Zebra")]
-    [TestCase("water")]
-    [TestCase("{character after z}")]
+    [Test]
+    [Arguments("")]
+    [Arguments("Zebra")]
+    [Arguments("water")]
+    [Arguments("{character after z}")]
     public void Does_not_match(string src)
         => lexer.Should().NotMatch(src);
 
@@ -120,14 +132,16 @@ public class Match
     private readonly Lexer lexer = match(IsDigit);
     private static bool IsDigit(char c, int _) => c is >= '0' and <= '9';
 
-    [TestCase("1 is a number", "1")]
-    [TestCase("42!", "42")]
-    [TestCase("17", "17")]
+    [Test]
+    [Arguments("1 is a number", "1")]
+    [Arguments("42!", "42")]
+    [Arguments("17", "17")]
     public void Parses(string src, string match)
         => lexer.Should().Match(match, from: src);
 
-    [TestCase("")]
-    [TestCase("not starting with 42")]
+    [Test]
+    [Arguments("")]
+    [Arguments("not starting with 42")]
     public void Does_not_match(string src)
         => lexer.Should().NotMatch(src);
 
@@ -139,16 +153,18 @@ public class Regex
 {
     private readonly Lexer lexer = reg("[x-z]+");
 
-    [TestCase("x", "x")]
-    [TestCase("x as first", "x")]
-    [TestCase("y as first", "y")]
-    [TestCase("z as first", "z")]
-    [TestCase("xxxyzzy as first", "xxxyzzy")]
+    [Test]
+    [Arguments("x", "x")]
+    [Arguments("x as first", "x")]
+    [Arguments("y as first", "y")]
+    [Arguments("z as first", "z")]
+    [Arguments("xxxyzzy as first", "xxxyzzy")]
     public void Parses(string src, string match)
         => lexer.Should().Match(match, from: src);
 
-    [TestCase("")]
-    [TestCase("not starting with x or y or z")]
+    [Test]
+    [Arguments("")]
+    [Arguments("not starting with x or y or z")]
     public void Does_not_match(string src)
         => lexer.Should().NotMatch(src);
 
@@ -158,15 +174,17 @@ public class Regex
 
 public class Line
 {
-    [TestCase("some text\n", /*...*/ "some text")]
-    [TestCase("some text\r\n", /*.*/ "some text")]
-    [TestCase("some text \n", /*..*/ "some text ")]
+    [Test]
+    [Arguments("some text\n", /*...*/ "some text")]
+    [Arguments("some text\r\n", /*.*/ "some text")]
+    [Arguments("some text \n", /*..*/ "some text ")]
     public void Parses(string src, string match)
         => line().Should().Match(match, from: src);
 
-    [TestCase("")]
-    [TestCase("\n")]
-    [TestCase("\r\n")]
+    [Test]
+    [Arguments("")]
+    [Arguments("\n")]
+    [Arguments("\r\n")]
     public void Does_not_match(string src)
         => line().Should().NotMatch(src);
 
@@ -178,15 +196,17 @@ public class LineComment
 {
     private readonly Lexer lexer = line_comment("//");
 
-    [TestCase("//", "//")]
-    [TestCase("// some comment\n", "// some comment")]
-    [TestCase("// some comment\r\n", "// some comment")]
-    [TestCase("// some comment \n", "// some comment ")]
+    [Test]
+    [Arguments("//", "//")]
+    [Arguments("// some comment\n", "// some comment")]
+    [Arguments("// some comment\r\n", "// some comment")]
+    [Arguments("// some comment \n", "// some comment ")]
     public void Parses(string src, string match)
         => lexer.Should().Match(match, from: src);
 
-    [TestCase("")]
-    [TestCase("/ not starting with //")]
+    [Test]
+    [Arguments("")]
+    [Arguments("/ not starting with //")]
     public void Does_not_match(string src)
         => lexer.Should().NotMatch(src);
 
@@ -198,11 +218,12 @@ public class Optional
 {
     private readonly Lexer lexer = str("abc").optional;
 
-    [TestCase("", "")]
-    [TestCase("abc", "abc")]
-    [TestCase("abcefdg", "abc")]
-    [TestCase("abc ", "abc")]
-    [TestCase("xyz", "")]
+    [Test]
+    [Arguments("", "")]
+    [Arguments("abc", "abc")]
+    [Arguments("abcefdg", "abc")]
+    [Arguments("abc ", "abc")]
+    [Arguments("xyz", "")]
     public void Matches(string src, string match)
         => lexer.Should().Match(match, from: src);
 
@@ -218,15 +239,17 @@ public class Choice
 {
     private readonly Lexer lexer = ch('x') | str("42") | ch('?');
 
-    [TestCase("x42", "x")]
-    [TestCase("x42 as first", "x")]
-    [TestCase("42", "42")]
-    [TestCase("?", "?")]
+    [Test]
+    [Arguments("x42", "x")]
+    [Arguments("x42 as first", "x")]
+    [Arguments("42", "42")]
+    [Arguments("?", "?")]
     public void Parses(string src, string match)
         => lexer.Should().Match(match, from: src);
 
-    [TestCase("")]
-    [TestCase("wxyz as first")]
+    [Test]
+    [Arguments("")]
+    [Arguments("wxyz as first")]
     public void Does_not_match(string src)
         => lexer.Should().NotMatch(src);
 

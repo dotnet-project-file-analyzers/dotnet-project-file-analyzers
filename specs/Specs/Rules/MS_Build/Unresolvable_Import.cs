@@ -20,7 +20,8 @@ public class Guards
     .ForProject("UnresolvableImport.cs")
         .HasNoIssues();
 
-    [TestCase("CompliantCSharp.cs")]
+    [Test]
+    [Arguments("CompliantCSharp.cs")]
     public void Projects_with_analyzers(string project) => new UnresolvableImport()
         .ForProject(project)
         .HasNoIssues();

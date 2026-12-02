@@ -25,10 +25,11 @@ public class Reports
 
 public class Guards
 {
-    [TestCase("%CI_USER_TOKEN%")]
-    [TestCase("%123%")]
-    [TestCase("1")]
-    [TestCase("12")]
+    [Test]
+    [Arguments("%CI_USER_TOKEN%")]
+    [Arguments("%123%")]
+    [Arguments("1")]
+    [Arguments("12")]
     public void passwords_considered_too_short_or_placeholders(string password) => new DotNetProjectFile.Analyzers.NuGetConfig.NuGetAuthenticationShouldBeSecure()
         .ForInlineNuGetConfig($"""
         <configuration>

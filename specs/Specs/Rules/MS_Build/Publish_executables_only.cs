@@ -34,9 +34,10 @@ public class Reports
 
 public class Guards
 {
-    [TestCase("PublishableWebApp.cs")]
-    [TestCase("CompliantCSharp.cs")]
-    [TestCase("CompliantCSharpPackage.cs")]
+    [Test]
+    [Arguments("PublishableWebApp.cs")]
+    [Arguments("CompliantCSharp.cs")]
+    [Arguments("CompliantCSharpPackage.cs")]
     public void Projects_without_issues(string project) => new PublishExeOnly()
         .ForProject(project)
         .HasNoIssues();

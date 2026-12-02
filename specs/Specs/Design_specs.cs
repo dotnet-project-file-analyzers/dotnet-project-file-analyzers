@@ -5,7 +5,6 @@ using System.IO;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Text.RegularExpressions;
-using VerifyNUnit;
 using VerifyTests;
 
 namespace Design_specs;
@@ -16,7 +15,8 @@ public partial class Rules
     public void have_unique_ids()
         => AllRules.Should().OnlyHaveUniqueItems(d => d.Id);
 
-    [TestCaseSource(nameof(AllRules))]
+    [Test]
+    [MethodDataSource(nameof(AllRules))]
     public void have_mark_down_documentation(Rule rule)
     {
         var file = new FileInfo(Path.Combine(Docs_Readme.Directory!.FullName, "rules", rule.Id + ".md"));
@@ -32,7 +32,8 @@ public partial class Rules
     /// <remarks>
     /// See: https://github.com/dotnet/roslyn-analyzers/blob/main/src/Microsoft.CodeAnalysis.Analyzers/Microsoft.CodeAnalysis.Analyzers.md#rs1032-define-diagnostic-message-correctly
     /// </remarks>
-    [TestCaseSource(nameof(AllRules))]
+    [Test]
+    [MethodDataSource(nameof(AllRules))]
     public void has_message_compliant_with_RS1032(Rule rule)
     {
         var title = rule.Message.ToString().Trim();
@@ -54,25 +55,30 @@ public partial class Rules
         (amount / 10).Should().Be(all / 10, because: $"Mentioned {amount}+ should be approximately {all}.");
     }
 
-    [TestCaseSource(nameof(AllRules))]
+    [Test]
+    [MethodDataSource(nameof(AllRules))]
     public void are_mentioned_in_docs_README(Rule rule) => Docs_Readme_Text
         .Contains($"(rules/{rule.Id}.md)")
         .Should().BeTrue(because: $"Rule {rule.Id} should be mentioned");
 
-    [TestCaseSource(nameof(AllRules))]
+    [Test]
+    [MethodDataSource(nameof(AllRules))]
     public void are_mentioned_in_README_package(Rule rule) => Package_Readme_Text
         .Contains($"]({rule.HelpLinkUri})")
         .Should().BeTrue(because: $"Rule {rule} should be mentioned");
 
-    [TestCaseSource(nameof(Types))]
+    [Test]
+    [MethodDataSource(nameof(Types))]
     public void defined_in_DotNetProjectFile_Analyzers_namespace(Type type)
         => type.Namespace.Should().StartWith("DotNetProjectFile.Analyzers.");
 
-    [TestCaseSource(nameof(Types))]
+    [Test]
+    [MethodDataSource(nameof(Types))]
     public void Has_supported_diagnostics(Type type)
         => ((DiagnosticAnalyzer)Activator.CreateInstance(type)!).SupportedDiagnostics.Should().NotBeEmpty();
 
-    [TestCaseSource(nameof(AdditionalFileTypes))]
+    [Test]
+    [MethodDataSource(nameof(AdditionalFileTypes))]
     public void for_CSharp_and_VB(Type type)
         => type.GetCustomAttribute<DiagnosticAnalyzerAttribute>()!
         .Languages.Should().BeEquivalentTo("C#", "Visual Basic");
@@ -126,7 +132,7 @@ public partial class Rules
         VerifierSettings.UseUtf8NoBom();
         VerifierSettings.FixNewlinesOnRead();
 
-        await Verifier.Verify(config, settings);
+        await VerifyTUnit.Verifier.Verify(config, settings);
     }
 
     private static string GetOutputPath([CallerFilePath] string? path = null)
@@ -178,14 +184,17 @@ public partial class Rules
 
 public class Namespaces
 {
-    [TestCaseSource(nameof(Types))]
+    [Test]
+    [MethodDataSource(nameof(Types))]
     public void are_compliant(Type type)
         => IsCompliant(type).Should().BeTrue();
 
     private static bool IsCompliant(Type type)
         => type.Namespace is null
         || type.Namespace.StartsWith("Specs.TestTools")
-        || !type.Namespace.StartsWith("Specs");
+        || !type.Namespace.StartsWith("Specs")
+        || type.FullName?.StartsWith("Specs.MicrosoftTestingPlatform", StringComparison.Ordinal) is true
+        || type.FullName?.StartsWith("Specs.SelfRegisteredExtensions", StringComparison.Ordinal) is true;
 
     private static Type[] Types => typeof(Namespaces).Assembly.GetTypes();
 }
@@ -232,11 +241,13 @@ public partial class Documents
     private static IEnumerable<IOFile> MarkdownFiles
         => Files.Where(static file => file.Extension.ToLowerInvariant() == ".md");
 
-    [TestCaseSource(nameof(MarkdownFiles))]
+    [Test]
+    [MethodDataSource(nameof(MarkdownFiles))]
     public void Have_permalink(IOFile file)
         => TryGetPermalink(file).Should().NotBeNullOrWhiteSpace();
 
-    [TestCaseSource(nameof(MarkdownFiles))]
+    [Test]
+    [MethodDataSource(nameof(MarkdownFiles))]
     public void Have_unique_permalink(IOFile file)
     {
         if (TryGetPermalink(file) is not { } permalink)
@@ -254,15 +265,18 @@ public partial class Documents
         others.Should().NotContain(permalink);
     }
 
-    [TestCaseSource(nameof(RuleFiles))]
+    [Test]
+    [MethodDataSource(nameof(RuleFiles))]
     public void Correct_permalink_for_rules(IOFile file)
         => TryGetPermalink(file).Should().Be($"/rules/{file.NameWithoutExtension}");
 
-    [TestCaseSource(nameof(RuleFiles))]
+    [Test]
+    [MethodDataSource(nameof(RuleFiles))]
     public void Correct_ancestor_for_rules(IOFile file)
         => TryGetAncestor(file).Should().BeOneOf("MSBuild", "Rules");
 
-    [TestCaseSource(nameof(RuleFiles))]
+    [Test]
+    [MethodDataSource(nameof(RuleFiles))]
     public void Correct_parent_for_rules(IOFile file)
     {
         var allowed = NavigationFiles.Select(static f => TryGetTitle(f) ?? f.NameWithoutExtension).ToHashSet();

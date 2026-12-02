@@ -4,11 +4,12 @@ namespace INI.IniFile_specs;
 
 public class Parses
 {
-    [TestCase("ini-0001-lines.ini", 1)]
-    [TestCase("ini-0008-lines.ini", 5)]
-    [TestCase("ini-0027-lines.ini", 14)]
-    [TestCase("ini-0036-lines.ini", 11)]
-    [TestCase("ini-1220-lines.ini", 1177)]
+    [Test]
+    [Arguments("ini-0001-lines.ini", 1)]
+    [Arguments("ini-0008-lines.ini", 5)]
+    [Arguments("ini-0027-lines.ini", 14)]
+    [Arguments("ini-0036-lines.ini", 11)]
+    [Arguments("ini-1220-lines.ini", 1177)]
     public void Embedded(string file, int count)
     {
         var tree = Files.Tree(file);
@@ -51,11 +52,12 @@ public class Parses
     }
 
 
-    [TestCase("")]
-    [TestCase(" # comment")]
-    [TestCase(" ; comment")]
-    [TestCase(" \r\n")]
-    [TestCase("\n")]
+    [Test]
+    [Arguments("")]
+    [Arguments(" # comment")]
+    [Arguments(" ; comment")]
+    [Arguments(" \r\n")]
+    [Arguments("\n")]
     public void Value_with_spaces(string end)
     {
         var tree = Test.Tree($"root = value with spaces{end}");

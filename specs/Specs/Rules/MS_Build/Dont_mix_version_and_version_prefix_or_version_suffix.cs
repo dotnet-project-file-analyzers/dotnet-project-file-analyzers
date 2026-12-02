@@ -29,11 +29,12 @@ public class Reports
 
 public class Guards
 {
-    [TestCase("CompliantCSharp.cs")]
-    [TestCase("CompliantCSharpPackage.cs")]
-    [TestCase("VersionPrefix.cs")]
-    [TestCase("VersionPrefixAndSuffix.cs")]
-    [TestCase("VersionSuffix.cs")]
+    [Test]
+    [Arguments("CompliantCSharp.cs")]
+    [Arguments("CompliantCSharpPackage.cs")]
+    [Arguments("VersionPrefix.cs")]
+    [Arguments("VersionPrefixAndSuffix.cs")]
+    [Arguments("VersionSuffix.cs")]
     public void Projects_without_issues(string project)
          => new DontMixVersionAndVersionPrefixOrVersionSuffix()
         .ForProject(project)

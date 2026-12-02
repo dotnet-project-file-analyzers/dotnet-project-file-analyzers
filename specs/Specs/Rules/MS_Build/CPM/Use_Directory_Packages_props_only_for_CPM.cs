@@ -2,7 +2,7 @@ namespace MS_Build.Use_Directory_Packages_props_only_for_CPM;
 
 public class Reports
 {
-    [Ignore("Does not work with Buildalizer at the moment.")]
+    [Skip("Does not work with Buildalizer at the moment.")]
     [Test]
     public void bloated_Directory_Packages_Props()
         => new UseDirectoryPackagesPropsOnlyForCPM()
@@ -63,8 +63,9 @@ public class Guards
             """)
         .HasNoIssues();
 
-    [TestCase("CompliantCSharp.cs")]
-    [TestCase("CompliantCSharpPackage.cs")]
+    [Test]
+    [Arguments("CompliantCSharp.cs")]
+    [Arguments("CompliantCSharpPackage.cs")]
     public void Projects_without_CPM(string project)
          => new UseDirectoryPackagesPropsOnlyForCPM()
         .ForProject(project)

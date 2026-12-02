@@ -39,8 +39,9 @@ public class Guards
         .HasIssues(
             Issue.ERR("CS5001", "Program does not contain a static 'Main' method suitable for an entry point"));
 
-    [TestCase("CompliantCSharp.cs")]
-    [TestCase("CompliantCSharpPackage.cs")]
+    [Test]
+    [Arguments("CompliantCSharp.cs")]
+    [Arguments("CompliantCSharpPackage.cs")]
     public void Projects_without_issues(string project) => new OrderPackageVersionsAlphabetically()
         .ForProject(project)
         .HasNoIssues();

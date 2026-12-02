@@ -179,14 +179,15 @@ public class Guards
        .ForProject("TestProject.cs")
        .HasNoIssues();
 
-    [TestCase("CompliantCSharp.cs")]
-    [TestCase("CompliantCSharpPackage.cs")]
-    [TestCase("PackageDescription.cs")]
-    [TestCase("WithLicenseFile.cs")]
-    [TestCase("VersionPrefix.cs")]
-    [TestCase("VersionPrefixAndSuffix.cs")]
-    [TestCase("VersionPrefixAndSuffixAndVersion.cs")]
-    [TestCase("PackageRequireLicenseAcceptanceDisabled.cs")]
+    [Arguments("CompliantCSharp.cs")]
+    [Test]
+    [Arguments("CompliantCSharpPackage.cs")]
+    [Arguments("PackageDescription.cs")]
+    [Arguments("WithLicenseFile.cs")]
+    [Arguments("VersionPrefix.cs")]
+    [Arguments("VersionPrefixAndSuffix.cs")]
+    [Arguments("VersionPrefixAndSuffixAndVersion.cs")]
+    [Arguments("PackageRequireLicenseAcceptanceDisabled.cs")]
     public void Projects_without_issues(string project)
          => new DefinePackageInfo()
         .ForProject(project)

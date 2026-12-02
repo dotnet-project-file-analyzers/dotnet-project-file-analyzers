@@ -5,9 +5,10 @@
   <PropertyGroup>
     <TargetFramework>net11.0</TargetFramework>
     <IsTestProject>true</IsTestProject>
+    <EnableMicrosoftTestingPlatform>true</EnableMicrosoftTestingPlatform>
     <RootNamespace>Specs</RootNamespace>
     <EnforceExtendedAnalyzerRules>true</EnforceExtendedAnalyzerRules>
-    <OutputType>library</OutputType>
+    <OutputType>Exe</OutputType>
     <NoWarn>RS1038;RS1041</NoWarn>
   </PropertyGroup>
 
@@ -39,18 +40,15 @@
     <PackageReference Include="NuGet.Frameworks" Version="8.0.0" />
     <PackageReference Include="NuGet.Packaging" Version="8.0.0" />
     <PackageReference Include="NuGet.Protocol" Version="8.0.0" />
-    <PackageReference Include="NUnit" Version="5.0.0" />
     <PackageReference Include="System.Security.Cryptography.Pkcs" Version="11.0.0" />
     <PackageReference Include="System.Security.Cryptography.Xml" Version="11.0.0" />
+    <PackageReference Include="TUnit" Version="1.90.2" />
     <PackageReference Include="Verify" Version="[31.28.0]" />
-    <PackageReference Include="Verify.NUnit" Version="[31.28.0]" />
+    <PackageReference Include="Verify.TUnit" Version="[31.28.0]" />
   </ItemGroup>
 
   <ItemGroup Label="Build tools">
-    <PackageReference PrivateAssets="all" Include="coverlet.collector" Version="10.1.1" />
     <PackageReference PrivateAssets="all" Include="Microsoft.Build.Tasks.Core" Version="18.4.0" />
-    <PackageReference PrivateAssets="all" Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
-    <PackageReference PrivateAssets="all" Include="NUnit3TestAdapter" Version="6.3.1" />
   </ItemGroup>
 
   <PropertyGroup>
@@ -76,7 +74,6 @@
   
   <ItemGroup Label="Analyzers">
     <PackageReference PrivateAssets="all" Include="AwesomeAssertions.Analyzers" Version="9.0.8" />
-    <PackageReference PrivateAssets="all" Include="NUnit.Analyzers" Version="4.15.0" />
   </ItemGroup>
 
 </Project>

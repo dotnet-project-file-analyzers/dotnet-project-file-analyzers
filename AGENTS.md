@@ -6,14 +6,14 @@
 # Build
 dotnet build dotnet-project-file-analyzers.slnx -c Release
 
-# Test (must filter out Generators category — CI does this too)
-dotnet test dotnet-project-file-analyzers.slnx -c Release --no-build --filter TestCategory!=Generators
+# Test (must filter out Generators category â€” CI does this too)
+dotnet run --project specs/Specs/Specs.csproj -c Release --no-build -- --treenode-filter "/*/*/*/*[Category!=Generators]"
 
 # Pack (version passed via -p:PackageVersion=)
 dotnet pack src/DotNetProjectFile.Analyzers/DotNetProjectFile.Analyzers.csproj -c Release -p:PackageVersion=1.15.2
 ```
 
-No separate lint/typecheck step — `EnforceCodeStyleInBuild=true` in `props/common.props` means code style rules run during `dotnet build`. Fix build warnings to satisfy style.
+No separate lint/typecheck step â€” `EnforceCodeStyleInBuild=true` in `props/common.props` means code style rules run during `dotnet build`. Fix build warnings to satisfy style.
 
 ## SDK & Toolchain
 
@@ -33,7 +33,7 @@ This is a **Roslyn analyzer package** (160+ diagnostics) for .NET project files 
 | `src/.../Analyzers/`                 | Analyzer implementations (MsBuild, Resx, Ini, NuGetConfig, Slnx, Generic) |
 | `src/.../Rule.cs` (+ partials)       | All `DiagnosticDescriptor` definitions |
 | `src/.../build/`                     | MSBuild `.props`/`.targets` shipped in the NuGet package |
-| `specs/Specs/`                       | Unit tests (NUnit) |
+| `specs/Specs/`                       | Unit tests (TUnit) |
 | `specs/TestData/`                    | Shared test data (embedded files) |
 | `specs/Bench/`                       | Benchmarks (BenchmarkDotNet) |
 | `projects/`                          | 120+ fixture projects used as test input data |
@@ -43,23 +43,23 @@ Rule numbering: `Proj00xx` general, `Proj02xx` packaging, `Proj03xx` NuGet confi
 
 ## Testing Quirks
 
-- Tests use **NUnit 4** + **Verify** (snapshot testing) + **CodeAnalysis.TestTools**.
+- Tests use **TUnit** + **Verify** (snapshot testing) + **CodeAnalysis.TestTools**.
 - Verify snapshots: `.verified.txt` is the baseline; `.received.txt` is generated on failure. Accept by replacing verified with received.
 - `specs/TestData/` is a separate project embedding files from `specs/TestData/Files/`.
 - Fixture projects in `projects/` are linked into the Specs project as `<None>` items.
 - Windows-specific tests use `DefineConstants: Is_Windows` conditional compilation.
-- CI always runs with `--filter TestCategory!=Generators`.
+- CI always runs with `--treenode-filter "/*/*/*/*[Category!=Generators]"`.
 
 ## Code Style
 
 - `.editorconfig`: 4-space indent for `.cs`; 2-space indent for `.csproj`/`.props`/`.targets`/`.slnx`.
 - Expression-bodied members preferred for methods, properties, constructors, accessors, indexers, operators.
 - Multiple Roslyn analyzer packages enforce style: StyleCop, SonarAnalyzer, Qowaiv, AsyncFixer.
-- `RestoreLockedMode` enforced in CI — after changing dependencies, run `dotnet restore --force-evaluate` to update `packages.lock.json`.
+- `RestoreLockedMode` enforced in CI â€” after changing dependencies, run `dotnet restore --force-evaluate` to update `packages.lock.json`.
 
 ## CI
 
-- **Build workflow** (`build-publish.yml`): build → test (with `TestCategory!=Generators` filter) → pack on tag → publish to NuGet.org.
+- **Build workflow** (`build-publish.yml`): build → test (with `--treenode-filter "/*/*/*/*[Category!=Generators]"`) → pack on tag → publish to NuGet.org.
 - Dependabot: weekly NuGet + GitHub Actions updates.
 - Spell/grammar checks on `docs/**` via LanguageTool and Misspell reviewdog workflows.
 

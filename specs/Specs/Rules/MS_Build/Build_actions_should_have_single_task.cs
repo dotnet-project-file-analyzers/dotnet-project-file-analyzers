@@ -45,7 +45,8 @@ public class Reports
 
 public class Guards
 {
-    [TestCase("CompliantCSharp.cs")]
+    [Test]
+    [Arguments("CompliantCSharp.cs")]
     public void compliant_projects(string project) => new BuildActionsShouldHaveSingleTask()
         .ForProject(project)
         .HasNoIssues();

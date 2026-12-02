@@ -19,9 +19,10 @@ public class Reports
 
 public class Guards
 {
-    [TestCase("CompliantCSharp.cs")]
-    [TestCase("CompliantCSharpPackage.cs")]
-    [TestCase("NoNugetAudit.cs")]
+    [Test]
+    [Arguments("CompliantCSharp.cs")]
+    [Arguments("CompliantCSharpPackage.cs")]
+    [Arguments("NoNugetAudit.cs")]
     public void Projects_without_issues(string project)
          => new RunNuGetSecurityAuditsAutomatically()
         .ForProject(project)

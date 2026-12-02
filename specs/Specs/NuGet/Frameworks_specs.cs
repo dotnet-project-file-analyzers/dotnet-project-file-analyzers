@@ -5,34 +5,37 @@ namespace Target_frameworks_specs;
 
 public class Parses
 {
-    [TestCase("net10.0", "netcoreapp", "10.0")]
-    [TestCase("net8.0-windows", "netcoreapp", "8.0")]
-    [TestCase("netcoreapp3.1", "netcoreapp", "3.1")]
-    [TestCase(".NETCoreApp3.1", "netcoreapp", "3.1")]
-    [TestCase("net472", "netframework", "4.7.2")]
-    [TestCase("net48", "netframework", "4.8")]
-    [TestCase("netframework4.6.2", "netframework", "4.6.2")]
-    [TestCase(".NETFramework4.6.2", "netframework", "4.6.2")]
-    [TestCase("netstandard2.0", "netstandard", "2.0")]
-    [TestCase(".NETStandard2.1", "netstandard", "2.1")]
+    [Test]
+    [Arguments("net10.0", "netcoreapp", "10.0")]
+    [Arguments("net8.0-windows", "netcoreapp", "8.0")]
+    [Arguments("netcoreapp3.1", "netcoreapp", "3.1")]
+    [Arguments(".NETCoreApp3.1", "netcoreapp", "3.1")]
+    [Arguments("net472", "netframework", "4.7.2")]
+    [Arguments("net48", "netframework", "4.8")]
+    [Arguments("netframework4.6.2", "netframework", "4.6.2")]
+    [Arguments(".NETFramework4.6.2", "netframework", "4.6.2")]
+    [Arguments("netstandard2.0", "netstandard", "2.0")]
+    [Arguments(".NETStandard2.1", "netstandard", "2.1")]
     public void known_frameworks(string tfm, string family, string version)
         => Frameworks.Parse(tfm).Should().Be(new Frameworks.Framework(family, Version.Parse(version)));
 
-    [TestCase(null)]
-    [TestCase("")]
-    [TestCase("MonoAndroid10")]
-    [TestCase("$(TargetFrameworks)")]
+    [Test]
+    [Arguments(null)]
+    [Arguments("")]
+    [Arguments("MonoAndroid10")]
+    [Arguments("$(TargetFrameworks)")]
     public void unknown_as_null(string? tfm) => Frameworks.Parse(tfm).Should().BeNull();
 }
 
 public class Nearest
 {
-    [TestCase("net10.0", "net8.0")]
-    [TestCase("net6.0", "net6.0")]
-    [TestCase("net5.0", "netstandard2.1")]
-    [TestCase("net472", "net462")]
-    [TestCase("net461", "netstandard2.0")]
-    [TestCase("netstandard2.0", "netstandard2.0")]
+    [Test]
+    [Arguments("net10.0", "net8.0")]
+    [Arguments("net6.0", "net6.0")]
+    [Arguments("net5.0", "netstandard2.1")]
+    [Arguments("net472", "net462")]
+    [Arguments("net461", "netstandard2.0")]
+    [Arguments("netstandard2.0", "netstandard2.0")]
     public void picks_same_family_over_netstandard(string project, string expected)
     {
         string[] groups = ["net462", "netstandard2.0", "netstandard2.1", "net6.0", "net8.0", "net11.0"];
@@ -78,13 +81,14 @@ public class Dependencies_for
 
 public class Lower_bound
 {
-    [TestCase("1.0.0", "1.0.0", false)]
-    [TestCase("[1.0.0]", "1.0.0", false)]
-    [TestCase("[1.0.0, 2.0)", "1.0.0", false)]
-    [TestCase("(1.0.0, 2.0)", "1.0.0", true)]
-    [TestCase("(1.0.0,)", "1.0.0", true)]
-    [TestCase("(, 2.0]", null, false)]
-    [TestCase("", null, false)]
+    [Test]
+    [Arguments("1.0.0", "1.0.0", false)]
+    [Arguments("[1.0.0]", "1.0.0", false)]
+    [Arguments("[1.0.0, 2.0)", "1.0.0", false)]
+    [Arguments("(1.0.0, 2.0)", "1.0.0", true)]
+    [Arguments("(1.0.0,)", "1.0.0", true)]
+    [Arguments("(, 2.0]", null, false)]
+    [Arguments("", null, false)]
     public void of_version_range(string range, string? version, bool exclusive)
         => PackageCache.LowerBound(range).Should().Be((version, exclusive));
 }

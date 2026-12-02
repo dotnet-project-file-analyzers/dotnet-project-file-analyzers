@@ -64,8 +64,9 @@ public class Reports
         """)
         .HasIssue(Issue.WRN("Proj6012", "No valid SDK version roll-forward policy has been specified").WithSpan(03, 19, 03, 22));
 
-    [TestCase("patch, major", 33)]
-    [TestCase(" latestPatch ", 34)]
+    [Test]
+    [Arguments("patch, major", 33)]
+    [Arguments(" latestPatch ", 34)]
     public void not_a_policy_name(string value, int end) => new SpecifySdkRollForwardPolicy().ForInlineGlobalJson($$"""
         {
           "sdk": {

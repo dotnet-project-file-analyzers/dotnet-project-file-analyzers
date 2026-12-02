@@ -2,8 +2,9 @@ namespace Rules.MS_Build.Update_legacy_project;
 
 public class Has_no_issues
 {
-    [TestCase("CompliantCSharp.cs")]
-    [TestCase("CompliantCSharpPackage.cs")]
+    [Test]
+    [Arguments("CompliantCSharp.cs")]
+    [Arguments("CompliantCSharpPackage.cs")]
     public void For(string project)
         => new GuardUnsupported()
         .ForProject(project)

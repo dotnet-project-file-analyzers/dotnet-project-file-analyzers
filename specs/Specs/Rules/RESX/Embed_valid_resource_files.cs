@@ -2,7 +2,8 @@ namespace Rules.RESX.Embed_valid_resource_files;
 
 public class Reports
 {
-    [Test, Ignore("XML is not added as embedded resource anymore.")]
+    [Test]
+    [Skip("XML is not added as embedded resource anymore.")]
     public void no_XML()
         => new Resx.EmbedValidResourceFiles()
         .ForProject("ResxNoXml.cs")
@@ -21,7 +22,8 @@ public class Reports
 
 public class Guards
 {
-    [TestCase("CompliantCSharp.cs")]
+    [Test]
+    [Arguments("CompliantCSharp.cs")]
     public void sorted_data(string project)
          => new Resx.EmbedValidResourceFiles()
         .ForProject(project)

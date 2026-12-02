@@ -153,9 +153,10 @@ public class Reports
        .HasIssue(Issue.ERR("Proj0506", "Hash has not been specified")
        .WithSpan(07, 04, 07, 42));
 
-    [TestCase("QED9yngU7o-Fy128_FSy0")] //   Too short
-    [TestCase("QED9yngU7o-Fy128_FSy023")] // Too long
-    [TestCase("QED9yngU7o%4Fy128FSy02")] //  Invalid character
+    [Test]
+    [Arguments("QED9yngU7o-Fy128_FSy0")] //   Too short
+    [Arguments("QED9yngU7o-Fy128_FSy023")] // Too long
+    [Arguments("QED9yngU7o%4Fy128FSy02")] //  Invalid character
     public void invalid_hash(string hash) => new ThirdPartyLicenseCompliance()
        .ForInlineCsproj($"""
         <Project Sdk="Microsoft.NET.Sdk">
@@ -432,8 +433,9 @@ public class Guards
 </Project>")
         .HasNoIssues();
 
-    [TestCase("CompliantCSharp.cs")]
-    [TestCase("CompliantCSharpPackage.cs")]
+    [Test]
+    [Arguments("CompliantCSharp.cs")]
+    [Arguments("CompliantCSharpPackage.cs")]
     public void Projects_without_issues(string project) => new ThirdPartyLicenseResolver()
         .ForProject(project)
         .HasNoIssues();

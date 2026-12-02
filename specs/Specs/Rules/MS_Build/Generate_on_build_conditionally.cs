@@ -12,9 +12,10 @@ public class Reports
 
 public class Guards
 {
-    [TestCase("CompliantCSharp.cs")]
-    [TestCase("CompliantCSharpPackage.cs")]
-    [TestCase("EmptyProject.cs")]
+    [Test]
+    [Arguments("CompliantCSharp.cs")]
+    [Arguments("CompliantCSharpPackage.cs")]
+    [Arguments("EmptyProject.cs")]
     public void Projects_without_issues(string project)
          => new GeneratePackageOnBuildConditionally()
         .ForProject(project)

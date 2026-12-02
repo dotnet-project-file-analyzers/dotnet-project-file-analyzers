@@ -6,18 +6,20 @@ public class Parses
 {
     private static readonly Location None = Location.None;
 
-    [TestCase("#pragma warning disable Proj0007")]
-    [TestCase("#pragma warning disable Proj0007 ")]
-    [TestCase("#pragma warning disable Proj0007\n")]
-    [TestCase("#pragma warning disable Proj0007\t")]
-    [TestCase("#pragma warning disable Proj0007\r\n")]
-    [TestCase("#pragma warning disable Proj0007 with some ignored text afterwards")]
-    [TestCase("  #pragma   warning   disable   Proj0007")]
-    [TestCase("\r\n    #pragma   warning   disable   Proj0007")]
+    [Test]
+    [Arguments("#pragma warning disable Proj0007")]
+    [Arguments("#pragma warning disable Proj0007 ")]
+    [Arguments("#pragma warning disable Proj0007\n")]
+    [Arguments("#pragma warning disable Proj0007\t")]
+    [Arguments("#pragma warning disable Proj0007\r\n")]
+    [Arguments("#pragma warning disable Proj0007 with some ignored text afterwards")]
+    [Arguments("  #pragma   warning   disable   Proj0007")]
+    [Arguments("\r\n    #pragma   warning   disable   Proj0007")]
     public void Disable(string str)
         => WarningPragma.TryParse(str, None).Should().Be(new WarningPragma("Proj0007", true, None));
 
-    [TestCase("#pragma warning restore Proj0007")]
+    [Test]
+    [Arguments("#pragma warning restore Proj0007")]
     public void Restore(string str)
         => WarningPragma.TryParse(str, None).Should().Be(new WarningPragma("Proj0007", false, None));
 }

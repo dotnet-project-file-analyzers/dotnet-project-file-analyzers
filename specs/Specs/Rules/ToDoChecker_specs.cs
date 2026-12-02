@@ -7,16 +7,17 @@ public class Is_issue
     [Test]
     public void starts_with() => ToDoChecker.IsIssue("TODO: update implementation").Should().Be("TODO");
 
-    [TestCase("TODO")]
-    [TestCase("todo")]
-    [TestCase("TODOs")]
-    [TestCase("TO-DOs")]
-    [TestCase("TODO's")]
-    [TestCase("TO DO")]
-    [TestCase("TO-DO")]
-    [TestCase("FIX-me")]
-    [TestCase("FIX me")]
-    [TestCase("FIXME")]
+    [Arguments("TODO")]
+    [Arguments("todo")]
+    [Arguments("TODOs")]
+    [Test]
+    [Arguments("TO-DOs")]
+    [Arguments("TODO's")]
+    [Arguments("TO DO")]
+    [Arguments("TO-DO")]
+    [Arguments("FIX-me")]
+    [Arguments("FIX me")]
+    [Arguments("FIXME")]
     public void equals(string txt) => ToDoChecker.IsIssue(txt).Should().Be(txt);
 
     [Test]
@@ -28,7 +29,8 @@ public class Is_issue
 
 public class No_issue
 {
-    [TestCase("mastodonts")]
-    [TestCase("todolella")]
+    [Test]
+    [Arguments("mastodonts")]
+    [Arguments("todolella")]
     public void part_of_word(string txt) => ToDoChecker.IsIssue(txt).Should().BeNull();
 }

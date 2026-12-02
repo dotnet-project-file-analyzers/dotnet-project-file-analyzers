@@ -7,11 +7,16 @@ namespace RESX.ResourceFileInfo_specs;
 public class Culture
 {
     [Test]
-    [TestCase("no-dots.resx", "")]
-    [TestCase("dutch.nl-NL.resx", "nl-NL")]
-    [TestCase("english.en.resx", "en")]
-    [TestCase("this.is.not-a-culture.resx", "")]
-    [TestCase("Can/Work/With/paths.es.resx", "es")]
-    public void Resolved_from_file(IOFile file, CultureInfo culture)
-        => new ResourceFileInfo(file).Culture.Should().Be(culture);
+    [Arguments("no-dots.resx", "")]
+    [Arguments("dutch.nl-NL.resx", "nl-NL")]
+    [Arguments("english.en.resx", "en")]
+    [Arguments("this.is.not-a-culture.resx", "")]
+    [Arguments("Can/Work/With/paths.es.resx", "es")]
+    public void Resolved_from_file(string file, string culture)
+    {
+        var expected = culture == ""
+            ? CultureInfo.InvariantCulture
+            : CultureInfo.GetCultureInfo(culture);
+        new ResourceFileInfo(IOFile.Parse(file)).Culture.Should().Be(expected);
+    }
 }

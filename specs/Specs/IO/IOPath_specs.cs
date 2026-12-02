@@ -4,29 +4,32 @@ namespace IO_specs;
 
 public class IO_Path
 {
-    [TestCase("TEMP/my_file.cs", "my_file.cs", null)]
-    [TestCase("TEMP/my_file.cs", "./my_file.cs", null)]
-    [TestCase(
+    [Test]
+    [Arguments("TEMP/my_file.cs", "my_file.cs", null)]
+    [Arguments("TEMP/my_file.cs", "./my_file.cs", null)]
+    [Arguments(
         "code/qowaiv-analyzers/src/Qowaiv.CodeAnalysis.CSharp/Qowaiv.CodeAnalysis.CSharp.csproj",
         /*...........*/ "../../src/Qowaiv.CodeAnalysis.CSharp/Qowaiv.CodeAnalysis.CSharp.csproj",
         null)]
-    [TestCase("TEMP/MY_FILE.cs", "./my_file.cs", "MY_FILE.cs")]
-    [TestCase("TEMP/test/path/my_file.cs", "./test/../TEST/Path/My_file.cs", "test/path/my_file.cs")]
+    [Arguments("TEMP/MY_FILE.cs", "./my_file.cs", "MY_FILE.cs")]
+    [Arguments("TEMP/test/path/my_file.cs", "./test/../TEST/Path/My_file.cs", "test/path/my_file.cs")]
     public void CaseCompare(string file, string selector, string? compare)
         => IOPath.CaseCompare(IOFile.Parse(file), IOFile.Parse(selector)).Should().Be(compare);
 
-    [TestCase("""/unix path""")]
+    [Test]
+    [Arguments("""/unix path""")]
 #if Is_Windows
-    [TestCase("""C:\path\with\backward slashes""")]
-    [TestCase("""C:/path/with/forward slashes""")]
-    [TestCase("""\\server path""")]
+    [Arguments("""C:\path\with\backward slashes""")]
+    [Arguments("""C:/path/with/forward slashes""")]
+    [Arguments("""\\server path""")]
 #endif
     public void IsFullyQualified(string path)
         => IOPath.IsFullyQualified(path).Should().BeTrue();
 
-    [TestCase("current")]
-    [TestCase("./current")]
-    [TestCase("../parent")]
+    [Test]
+    [Arguments("current")]
+    [Arguments("./current")]
+    [Arguments("../parent")]
     public void Is_not_FullyQualified(string path)
         => IOPath.IsFullyQualified(path).Should().BeFalse();
 
@@ -39,11 +42,11 @@ public class IO_Path
     public void Is_case_insensitive_on_windows()
         => IOPath.IsCaseSensitive.Should().BeFalse();
 #else
-    [Test]
+    [TestAttribute]
     public void has_forwardslash_separator()
         => IOPath.Separator.Should().Be('/');
 
-    [Test]
+    [TestAttribute]
     public void Is_case_sensitive()
         => IOPath.IsCaseSensitive.Should().BeTrue();
 #endif
