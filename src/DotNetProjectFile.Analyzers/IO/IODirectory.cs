@@ -181,12 +181,21 @@ public readonly struct IODirectory : IEquatable<IODirectory>, IFormattable, ICom
             || path.Contains("@(")
             || Info is null) return null;
 
-        IEnumerable<DirectoryInfo> enumerator = new RootDirectory(Info);
+        var start = Info;
+
+        // Absolute paths (such as 'C:\dir\file.csproj') are not relative to this directory.
+        if (Path.IsPathRooted(path) && Path.GetPathRoot(path) is { Length: > 0 } pathRoot)
+        {
+            start = new(pathRoot);
+            path = path.Substring(pathRoot.Length);
+        }
+
+        IEnumerable<DirectoryInfo> enumerator = new RootDirectory(start);
         var parts = path.Split('/', '\\');
 
         foreach (var part in parts.Take(parts.Length - 1))
         {
-            if (part == ".")
+            if (part is "." or "")
             {
                 // keep current.
             }

@@ -445,7 +445,7 @@ public class Explore
     [Test]
     public void NuSpec_files()
     {
-        var urls = PackageCache.GetDirectory().Files("/**/*.nuspec")!
+        var urls = PackageCache.GetDirectory().Files("**/*.nuspec")!
             .Select(f =>
             {
                 using var stream = f.TryOpenRead();
