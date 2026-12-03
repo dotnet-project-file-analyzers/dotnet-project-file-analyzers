@@ -42,7 +42,7 @@
     <PackageReference Include="NuGet.Protocol" Version="8.0.0" />
     <PackageReference Include="System.Security.Cryptography.Pkcs" Version="11.0.0" />
     <PackageReference Include="System.Security.Cryptography.Xml" Version="11.0.0" />
-    <PackageReference Include="TUnit" Version="1.90.2" />
+    <PackageReference Include="TUnit" Version="1.90.3" />
     <PackageReference Include="Verify" Version="[31.28.0]" />
     <PackageReference Include="Verify.TUnit" Version="[31.28.0]" />
   </ItemGroup>
