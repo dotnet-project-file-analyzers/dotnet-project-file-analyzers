@@ -19,10 +19,11 @@ public class Reports
 }
 public class Guards
 {
-    [TestCase("CompliantCSharp.cs")]
-    [TestCase("CompliantCSharpPackage.cs")]
-    [TestCase("PackageDescription.cs")]
-    [TestCase("WithLicenseFile.cs")]
+    [Test]
+    [Arguments("CompliantCSharp.cs")]
+    [Arguments("CompliantCSharpPackage.cs")]
+    [Arguments("PackageDescription.cs")]
+    [Arguments("WithLicenseFile.cs")]
     public void Projects_without_issues(string project)
         => new DefinePackageInfo()
         .ForProject(project)

@@ -89,7 +89,8 @@ public class Reports
 
 public class Guards
 {
-    [TestCase("CompliantCSharp.cs")]
+    [Test]
+    [Arguments("CompliantCSharp.cs")]
     public void Projects_without_issues(string project) => new RemoveLegacyNodes()
         .ForProject(project)
         .HasNoIssues();

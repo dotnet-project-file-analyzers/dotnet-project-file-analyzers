@@ -28,8 +28,9 @@ public class Guards
        .ForProject("UseCPM.cs")
        .HasNoIssues();
 
-    [TestCase("CompliantCSharp.cs")]
-    [TestCase("CompliantCSharpPackage.cs")]
+    [Test]
+    [Arguments("CompliantCSharp.cs")]
+    [Arguments("CompliantCSharpPackage.cs")]
     public void Projects_without_VersionOverride(string project) => new UseVersionOverrideOnlyWithCpm()
         .ForProject(project)
         .HasNoIssues();

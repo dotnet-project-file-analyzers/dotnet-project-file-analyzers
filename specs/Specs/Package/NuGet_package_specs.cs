@@ -7,7 +7,8 @@ namespace NuGet_package_specs;
 #endif
 public class Contains
 {
-    [TestCaseSource(nameof(Packages))]
+    [Test]
+    [MethodDataSource(nameof(Packages))]
     public void Entries(FileInfo file)
     {
         var entries = Nupkg.Read(file).Order();

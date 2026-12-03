@@ -25,8 +25,9 @@ public class Guards
         .ForProject("TestProject.cs")
         .HasNoIssues();
 
-    [TestCase("CompliantCSharp.cs")]
-    [TestCase("CompliantCSharpPackage.cs")]
+    [Test]
+    [Arguments("CompliantCSharp.cs")]
+    [Arguments("CompliantCSharpPackage.cs")]
     public void non_test_project(string project)
          => new TestProjectShouldNotBePublishable()
         .ForProject(project)

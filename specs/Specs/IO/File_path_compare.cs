@@ -4,9 +4,10 @@ namespace IO.File_path_compare;
 
 public class Compares
 {
-    [TestCase("/path/", "\\path\\")]
-    [TestCase("/path/", "/path\\")]
-    [TestCase("/path/", "/path/")]
+    [Test]
+    [Arguments("/path/", "\\path\\")]
+    [Arguments("/path/", "/path\\")]
+    [Arguments("/path/", "/path/")]
     public void Same_paths_as_equal(string left, string right)
         => FileSystem.PathCompare.Compare(left, right).Should().Be(0);
 

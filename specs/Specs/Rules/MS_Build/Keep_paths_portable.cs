@@ -34,7 +34,7 @@ public class Reports
             Issue.WRN("Proj0057", "Make 'C:\\files\\myfile.txt' a relative path"/*.....*/).WithSpan(13, 04, 13, 53),
             Issue.WRN("Proj0057", "Make 'C:\\files\\none.txt' a relative path"/*.......*/).WithSpan(14, 04, 14, 40));
 #else
-[Test]
+[TestAttribute]
     public void on_absolute_paths() => new KeepPathsPortable().ForInlineCsproj("""
         <Project Sdk="Microsoft.NET.Sdk">
 

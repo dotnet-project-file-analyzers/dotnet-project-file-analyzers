@@ -35,7 +35,8 @@ public class Registered
         .Assembly.GetTypes()
         .Where(t => t.GetCustomAttributes<TypeConverterAttribute>().Any());
 
-    [TestCaseSource(nameof(Decorated))]
+    [Test]
+    [MethodDataSource(nameof(Decorated))]
     public void For(Type type)
     {
         var attr = type.GetCustomAttributes<TypeConverterAttribute>().Single();

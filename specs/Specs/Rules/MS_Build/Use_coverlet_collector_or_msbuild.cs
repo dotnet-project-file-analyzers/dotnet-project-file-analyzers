@@ -21,7 +21,7 @@ public class Reports
 
 public class Guards
 {
-    [TestCase]
+    [Test]
     public void Project_with_collector() => new UseCoverletCollectorOrMsBuild()
         .ForInlineCsproj(@"
 <Project Sdk=""Microsoft.NET.Sdk"">
@@ -34,7 +34,7 @@ public class Guards
 </Project>")
         .HasNoIssues();
 
-    [TestCase]
+    [Test]
     public void Project_with_msbuild() => new UseCoverletCollectorOrMsBuild()
     .ForInlineCsproj(@"
 <Project Sdk=""Microsoft.NET.Sdk"">
@@ -47,8 +47,9 @@ public class Guards
 </Project>")
     .HasNoIssues();
 
-    [TestCase("CompliantCSharp.cs")]
-    [TestCase("CompliantCSharpPackage.cs")]
+    [Test]
+    [Arguments("CompliantCSharp.cs")]
+    [Arguments("CompliantCSharpPackage.cs")]
     public void Projects_with_analyzers(string project) => new UseCoverletCollectorOrMsBuild()
         .ForProject(project)
         .HasNoIssues();

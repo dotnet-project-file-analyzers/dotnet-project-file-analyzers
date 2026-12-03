@@ -2,7 +2,8 @@ namespace Rules.MS_Build;
 
 public class ApplicableTo
 {
-    [TestCaseSource(nameof(Analyzers))]
+    [Test]
+    [MethodDataSource(nameof(Analyzers))]
     public void Not_empty(MsBuildProjectFileAnalyzer analyzer)
         => analyzer.ApplicableTo.Should().NotBeEmpty();
 

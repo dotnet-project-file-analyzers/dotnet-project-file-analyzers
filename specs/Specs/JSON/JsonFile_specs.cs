@@ -52,14 +52,15 @@ public class Parses
         => Json<JsonString>("\"Hello, world!\"")
         .Text.Should().Be("Hello, world!");
 
-    [TestCase("0")]
-    [TestCase("-13")]
-    [TestCase("0.42")]
-    [TestCase("-0.456")]
-    [TestCase("42234")]
-    [TestCase("1.456e5")]
-    [TestCase("14.56e+5")]
-    [TestCase("14.56e-5")]
+    [Test]
+    [Arguments("0")]
+    [Arguments("-13")]
+    [Arguments("0.42")]
+    [Arguments("-0.456")]
+    [Arguments("42234")]
+    [Arguments("1.456e5")]
+    [Arguments("14.56e+5")]
+    [Arguments("14.56e-5")]
     public void Number_nodes(string json)
        => Json<JsonNumber>(json).Text.Should().HaveLength(json.Length);
 

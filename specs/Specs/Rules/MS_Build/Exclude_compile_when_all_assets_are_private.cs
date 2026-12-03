@@ -39,7 +39,8 @@ public class Guards
 </Project>")
         .HasNoIssues();
 
-    [TestCase("CompliantCSharp.cs")]
+    [Test]
+    [Arguments("CompliantCSharp.cs")]
     public void Projects_without_issues(string project) => new ValidatePrivateAssets()
         .ForProject(project)
         .HasNoIssues();

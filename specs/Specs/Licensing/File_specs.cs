@@ -6,9 +6,10 @@ namespace Licensing.File_specs;
 
 public class Can_be_determined
 {
-    [TestCase("Ardalis.ApiEndpoints", "4.1.0", "MIT")]
-    [TestCase("Fractions", "7.3.0", "BSD-2-Clause")]
-    [TestCase("J2N", "2.1.0", "Apache-2.0")]
+    [Test]
+    [Arguments("Ardalis.ApiEndpoints", "4.1.0", "MIT")]
+    [Arguments("Fractions", "7.3.0", "BSD-2-Clause")]
+    [Arguments("J2N", "2.1.0", "Apache-2.0")]
     public void For(string packageId, string version, string expectedLicense)
     {
         var analyzer = new Analyzer();
@@ -52,8 +53,9 @@ public class Can_be_determined
 
 public class Can_not_be_determined
 {
-    [TestCase("MIT", "6oH4uPyx6N+SGpjv3f37ng")]
-    [TestCase("Apache-2.0", "wnT4A3LZDAEpNzcPDh8VCA")]
+    [Test]
+    [Arguments("MIT", "6oH4uPyx6N+SGpjv3f37ng")]
+    [Arguments("Apache-2.0", "wnT4A3LZDAEpNzcPDh8VCA")]
     public void Custom_license_snapshots(string baseLicense, string expectedHash)
     {
         var baseText = (Licenses.FromExpression(baseLicense) as SingleLicense)?.SpdxInfo?.LicenseTexts.FirstOrDefault() ?? string.Empty;

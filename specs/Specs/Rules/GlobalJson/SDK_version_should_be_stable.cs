@@ -48,9 +48,10 @@ public class Guards
     """)
     .HasNoIssues();
 
-    [TestCase("disable")]
-    [TestCase("patch")]
-    [TestCase("latestPatch")]
+    [Test]
+    [Arguments("disable")]
+    [Arguments("patch")]
+    [Arguments("latestPatch")]
     public void disabled_via(string policy) => new SpecifyStableSdkVersion().ForInlineGlobalJson($$"""
     {
       "sdk": {

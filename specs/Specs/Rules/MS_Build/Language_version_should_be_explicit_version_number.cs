@@ -15,15 +15,16 @@ public class Reports
        """)
         .HasIssues(Issue.WRN("Proj0048", "Define <LangVersion> with an explicit version number").WithSpan(0, 0, 0, 32));
 
-    [TestCase("", 31)]
-    [TestCase("latest", 37)]
-    [TestCase("Latest", 37)]
-    [TestCase("latestMajor", 42)]
-    [TestCase("LatestMajor", 42)]
-    [TestCase("default", 38)]
-    [TestCase("Default", 38)]
-    [TestCase("preview", 38)]
-    [TestCase("Preview", 38)]
+    [Test]
+    [Arguments("", 31)]
+    [Arguments("latest", 37)]
+    [Arguments("Latest", 37)]
+    [Arguments("latestMajor", 42)]
+    [Arguments("LatestMajor", 42)]
+    [Arguments("default", 38)]
+    [Arguments("Default", 38)]
+    [Arguments("preview", 38)]
+    [Arguments("Preview", 38)]
     public void on_illegal(string langVersion, int endPos) => new LanguageVersionShouldBeExplicitVersionNumber()
        .ForInlineCsproj($"""
         <Project Sdk="Microsoft.NET.Sdk">
@@ -40,9 +41,10 @@ public class Reports
 
 public class Guards
 {
-    [TestCase("13")]
-    [TestCase("13.0")]
-    [TestCase("14")]
+    [Test]
+    [Arguments("13")]
+    [Arguments("13.0")]
+    [Arguments("14")]
     public void with_version(string langVersion) => new LanguageVersionShouldBeExplicitVersionNumber()
        .ForInlineCsproj($"""
         <Project Sdk="Microsoft.NET.Sdk">
@@ -56,8 +58,9 @@ public class Guards
         """)
         .HasNoIssues();
 
-    [TestCase("CompliantCSharp.cs")]
-    [TestCase("CompliantCSharpPackage.cs")]
+    [Test]
+    [Arguments("CompliantCSharp.cs")]
+    [Arguments("CompliantCSharpPackage.cs")]
     public void Projects_without_issues(string project) => new LanguageVersionShouldBeExplicitVersionNumber()
         .ForProject(project)
         .HasNoIssues();

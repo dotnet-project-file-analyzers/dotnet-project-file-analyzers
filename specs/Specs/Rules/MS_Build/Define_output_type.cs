@@ -9,9 +9,10 @@ public class Reports
        .HasIssue(
            Issue.WRN("Proj0010", "Define the <OutputType> node explicitly"));
 
-    [TestCase(nameof(Language.CSharp))]
-    [TestCase(nameof(Language.FSharp))]
-    [TestCase(nameof(Language.VisualBasic))]
+    [Test]
+    [Arguments(nameof(Language.CSharp))]
+    [Arguments(nameof(Language.FSharp))]
+    [Arguments(nameof(Language.VisualBasic))]
     public void on_no_output_type_for_various_languages(Language language)
         => new DefineOutputType()
         .ForInlineProject(language, """
@@ -28,8 +29,9 @@ public class Reports
 
 public class Guards
 {
-    [TestCase("CompliantCSharp.cs")]
-    [TestCase("CompliantCSharpPackage.cs")]
+    [Test]
+    [Arguments("CompliantCSharp.cs")]
+    [Arguments("CompliantCSharpPackage.cs")]
     public void Projects_without_issues(string project)
          => new DefineOutputType()
         .ForProject(project)

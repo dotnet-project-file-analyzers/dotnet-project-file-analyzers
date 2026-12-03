@@ -32,9 +32,10 @@ public class CSharp
 
     public class Guards
     {
-        [TestCase("enable")]
-        [TestCase("annotations")]
-        [TestCase("warnings")]
+        [Test]
+        [Arguments("enable")]
+        [Arguments("annotations")]
+        [Arguments("warnings")]
         public void when_enabled(string kind) => new EnableNullabilityCSharp().ForInlineCsproj($"""
             <Project Sdk="Microsoft.NET.Sdk">
             

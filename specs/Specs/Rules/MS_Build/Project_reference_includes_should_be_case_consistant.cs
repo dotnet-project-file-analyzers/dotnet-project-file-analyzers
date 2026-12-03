@@ -14,7 +14,8 @@ public class Reports
 
 public class Guards
 {
-    [TestCase("CompliantCSharp.cs")]
+    [Test]
+    [Arguments("CompliantCSharp.cs")]
     public void Projects_with_analyzers(string project) => new ProjectReferenceChecker()
         .ForProject(project)
         .HasNoIssues();

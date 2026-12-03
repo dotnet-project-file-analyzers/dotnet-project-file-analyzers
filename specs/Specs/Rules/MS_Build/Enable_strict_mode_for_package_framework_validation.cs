@@ -36,9 +36,10 @@ public class Reports
 
 public class Guards
 {
-    [TestCase("TestProject.cs")]
-    [TestCase("CompliantCSharp.cs")]
-    [TestCase("CompliantCSharpPackage.cs")]
+    [Test]
+    [Arguments("TestProject.cs")]
+    [Arguments("CompliantCSharp.cs")]
+    [Arguments("CompliantCSharpPackage.cs")]
     public void Projects_without_issues(string project) => new EnableStrictModeForPackageFrameworkCompatibilityValidation()
         .ForProject(project)
         .HasNoIssues();

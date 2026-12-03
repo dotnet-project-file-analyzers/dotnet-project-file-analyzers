@@ -62,14 +62,16 @@ public class Reports
 
 public class Guards
 {
-    [TestCase("TestProject.cs")]
-    [TestCase("TUnitTestProject.cs")]
+    [Test]
+    [Arguments("TestProject.cs")]
+    [Arguments("TUnitTestProject.cs")]
     public void test_project(string project) => new TUnitUsage()
         .ForProject(project)
         .HasNoIssues();
 
-    [TestCase("CompliantCSharp.cs")]
-    [TestCase("CompliantCSharpPackage.cs")]
+    [Test]
+    [Arguments("CompliantCSharp.cs")]
+    [Arguments("CompliantCSharpPackage.cs")]
     public void non_test_project(string project) => new TUnitUsage()
         .ForProject(project)
         .HasNoIssues();

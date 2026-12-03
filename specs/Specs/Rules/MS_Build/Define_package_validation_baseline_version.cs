@@ -12,10 +12,11 @@ public class Reports
 
 public class Guards
 {
-    [TestCase("EmptyProject.cs")]
-    [TestCase("PackageValidationDisabled.cs")]
-    [TestCase("CompliantCSharp.cs")]
-    [TestCase("CompliantCSharpPackage.cs")]
+    [Test]
+    [Arguments("EmptyProject.cs")]
+    [Arguments("PackageValidationDisabled.cs")]
+    [Arguments("CompliantCSharp.cs")]
+    [Arguments("CompliantCSharpPackage.cs")]
     public void Projects_without_issues(string project)
          => new DefinePackageValidationBaselineVersion()
         .ForProject(project)

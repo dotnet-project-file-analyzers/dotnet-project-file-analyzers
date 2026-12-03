@@ -65,7 +65,7 @@ public sealed class AnalyzerResultAssertions(IAnalyzerResult subject)
             valid &= Compare(a, e, sb);
         }
 
-        if (!valid) throw new AssertionException(sb.ToString());
+        if (!valid) throw new Execution.AssertionFailedException(sb.ToString());
 
         writer?.Write(sb);
 

@@ -19,9 +19,10 @@ public class Detects_conflicts
             proj.ConflictsWith(dep).Should().Be(ProjectReferenceConflict.IsTestProject);
         }
 
-        [TestCase(OutputType.Kind.Exe)]
-        [TestCase(OutputType.Kind.AppContainerExe)]
-        [TestCase(OutputType.Kind.WinExe)]
+        [Test]
+        [Arguments(OutputType.Kind.Exe)]
+        [Arguments(OutputType.Kind.AppContainerExe)]
+        [Arguments(OutputType.Kind.WinExe)]
         public void executables(OutputType.Kind type)
         {
             var proj = new ProjectReferenceInfo();
@@ -45,9 +46,10 @@ public class Detects_conflicts
 
     public class Non_test_projects
     {
-        [TestCase(OutputType.Kind.Library)]
-        [TestCase(OutputType.Kind.Exe)]
-        [TestCase(OutputType.Kind.WinExe)]
+        [Test]
+        [Arguments(OutputType.Kind.Library)]
+        [Arguments(OutputType.Kind.Exe)]
+        [Arguments(OutputType.Kind.WinExe)]
         public void benchmark_projects(OutputType.Kind outputKind)
         {
             var proj = new ProjectReferenceInfo
@@ -80,13 +82,14 @@ public class Detects_no_conflicts_for
 {
     public class Benchmark_projects
     {
-        [TestCase(OutputType.Kind.Library, true, false)]
-        [TestCase(OutputType.Kind.Library, false, true)]
-        [TestCase(OutputType.Kind.Library, false, false)]
-        [TestCase(OutputType.Kind.Exe, true, false)]
-        [TestCase(OutputType.Kind.Exe, false, true)]
-        [TestCase(OutputType.Kind.Exe, false, false)]
-        [TestCase(OutputType.Kind.WinExe, false, false)]
+        [Test]
+        [Arguments(OutputType.Kind.Library, true, false)]
+        [Arguments(OutputType.Kind.Library, false, true)]
+        [Arguments(OutputType.Kind.Library, false, false)]
+        [Arguments(OutputType.Kind.Exe, true, false)]
+        [Arguments(OutputType.Kind.Exe, false, true)]
+        [Arguments(OutputType.Kind.Exe, false, false)]
+        [Arguments(OutputType.Kind.WinExe, false, false)]
         public void depending_on(OutputType.Kind outputKind, bool isTestProject, bool isPackable)
         {
             var proj = new ProjectReferenceInfo
@@ -117,9 +120,10 @@ public class Detects_no_conflicts_for
 
     public class Test_projects
     {
-        [TestCase(OutputType.Kind.Exe)]
-        [TestCase(OutputType.Kind.AppContainerExe)]
-        [TestCase(OutputType.Kind.WinExe)]
+        [Test]
+        [Arguments(OutputType.Kind.Exe)]
+        [Arguments(OutputType.Kind.AppContainerExe)]
+        [Arguments(OutputType.Kind.WinExe)]
         public void executables_for_tests(OutputType.Kind type)
         {
             var proj = new ProjectReferenceInfo { IsTestProject = true };

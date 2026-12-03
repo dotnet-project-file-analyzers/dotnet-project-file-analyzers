@@ -30,15 +30,18 @@ public class Is_defined
         .Distinct()
     ];
 
-    [TestCaseSource(nameof(DeprecatedExpressions))]
+    [Test]
+    [MethodDataSource(nameof(DeprecatedExpressions))]
     public void Deprecated(string expressionName)
         => Licenses.FromExpression(expressionName).Should().NotBe(Licenses.Unknown);
 
-    [TestCaseSource(nameof(CompatibleExpressions))]
+    [Test]
+    [MethodDataSource(nameof(CompatibleExpressions))]
     public void Compatibilities(string expressionName)
         => Licenses.FromExpression(expressionName).Should().NotBe(Licenses.Unknown);
 
-    [TestCaseSource(nameof(BaseExpressions))]
+    [Test]
+    [MethodDataSource(nameof(BaseExpressions))]
     public void BaseLicenses(string expressionName)
         => Licenses.FromExpression(expressionName).Should().NotBe(Licenses.Unknown);
 }

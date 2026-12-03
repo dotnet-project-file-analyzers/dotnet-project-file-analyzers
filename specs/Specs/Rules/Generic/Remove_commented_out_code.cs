@@ -76,13 +76,15 @@ public class Guards
         """)
       .HasNoIssues();
 
-    [TestCase("CompliantCSharp.cs")]
+    [Test]
+    [Arguments("CompliantCSharp.cs")]
     public void Projects_without_issues_for_MS_Build(string project) => new RemoveCommentedOutCode()
         .ForProject(project)
         .HasNoIssues();
 
-    [TestCase("CompliantCSharp.cs")]
-    [TestCase("CompliantCSharpPackage.cs")]
+    [Test]
+    [Arguments("CompliantCSharp.cs")]
+    [Arguments("CompliantCSharpPackage.cs")]
     public void Projects_without_issues_for_RESX(string project) => new Resx.RemoveCommentedOutCode()
         .ForProject(project)
         .HasNoIssues();

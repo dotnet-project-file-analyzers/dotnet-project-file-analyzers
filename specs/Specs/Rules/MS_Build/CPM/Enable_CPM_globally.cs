@@ -18,9 +18,10 @@ public class Guards
        .ForProject("UseCPM.cs")
        .HasNoIssues();
 
-    [TestCase("CompliantCSharp.cs")]
-    [TestCase("CompliantCSharpPackage.cs")]
-    [TestCase("NoCPM.cs")]
+    [Test]
+    [Arguments("CompliantCSharp.cs")]
+    [Arguments("CompliantCSharpPackage.cs")]
+    [Arguments("NoCPM.cs")]
     public void Projects_explicitly_without_CPM(string project)
          => new EnableCentralPackageManagementCentrally()
         .ForProject(project)

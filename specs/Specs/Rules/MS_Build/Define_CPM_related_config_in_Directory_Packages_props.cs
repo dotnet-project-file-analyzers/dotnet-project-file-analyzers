@@ -31,9 +31,10 @@ public class Reports
 
 public class Guards
 {
-    [TestCase("CompliantCSharp.cs")]
-    [TestCase("CompliantCSharpPackage.cs")]
-    [TestCase("UseCPM.cs")]
+    [Test]
+    [Arguments("CompliantCSharp.cs")]
+    [Arguments("CompliantCSharpPackage.cs")]
+    [Arguments("UseCPM.cs")]
     public void Projects_without_issues(string project) => new DefineCpmRelatedConfigInDirectoryPackages()
         .ForProject(project)
         .HasNoIssues();

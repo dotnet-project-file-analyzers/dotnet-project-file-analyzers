@@ -24,13 +24,14 @@ public class Reports
 
 public class Guards
 {
-    [TestCase("CompliantCSharp.cs")]
-    [TestCase("CompliantCSharpPackage.cs")]
+    [Test]
+    [Arguments("CompliantCSharp.cs")]
+    [Arguments("CompliantCSharpPackage.cs")]
     public void Projects_without_issues(string project) => new GenerateSbom()
         .ForProject(project)
         .HasNoIssues();
 
-    [TestCase]
+    [Test]
     public void global_package_reference() => new GenerateSbom().ForInlineCsproj("""
         <Project Sdk="Microsoft.NET.Sdk">
 
@@ -47,7 +48,7 @@ public class Guards
         """)
         .HasNoIssues();
 
-    [TestCase]
+    [Test]
     public void when_non_property_nodes_also_exist() => new GenerateSbom().ForInlineCsproj("""
         <Project Sdk="Microsoft.NET.Sdk">
 

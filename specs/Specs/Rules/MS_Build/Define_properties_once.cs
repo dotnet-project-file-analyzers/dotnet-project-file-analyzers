@@ -49,8 +49,9 @@ public class Reports
 
 public class Guards
 {
-    [TestCase("CompliantCSharp.cs")]
-    [TestCase("CompliantCSharpPackage.cs")]
+    [Test]
+    [Arguments("CompliantCSharp.cs")]
+    [Arguments("CompliantCSharpPackage.cs")]
     public void Projects_without_double_properties(string project) => new DefinePropertiesOnce()
         .ForProject(project)
         .HasNoIssues();

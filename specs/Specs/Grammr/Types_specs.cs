@@ -2,7 +2,8 @@ namespace Grammr_Types_specs;
 
 public class Namespaces
 {
-    [TestCaseSource(nameof(Types))]
+    [Test]
+    [MethodDataSource(nameof(Types))]
     public void Have_Grammr_as_root(Type type)
         => type.Namespace.Should().StartWith("Grammr");
 

@@ -57,9 +57,10 @@ public class Guards
         """)
         .HasNoIssues();
 
-    [TestCase("CompliantVB.vb")]
-    [TestCase("CompliantCSharp.cs")]
-    [TestCase("CompliantCSharpPackage.cs")]
+    [Test]
+    [Arguments("CompliantVB.vb")]
+    [Arguments("CompliantCSharp.cs")]
+    [Arguments("CompliantCSharpPackage.cs")]
     public void Projects_with_analyzers(string project) => new UseInVBContextOnly()
         .ForProject(project)
         .HasNoIssues();

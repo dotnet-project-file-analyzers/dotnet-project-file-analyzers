@@ -42,12 +42,13 @@ public class Guards
 
 </Project>").HasNoIssues();
 
-    [TestCase("TestProject.cs")]
-    [TestCase("CompliantCSharp.cs")]
-    [TestCase("CompliantCSharpPackage.cs")]
-    [TestCase("GenerateDocumentationFileEnabled.cs")]
-    [TestCase("GenerateDocumentationFileEnabledWithFile.cs")]
-    [TestCase("GenerateDocumentationFileMissingWithFile.cs")]
+    [Test]
+    [Arguments("TestProject.cs")]
+    [Arguments("CompliantCSharp.cs")]
+    [Arguments("CompliantCSharpPackage.cs")]
+    [Arguments("GenerateDocumentationFileEnabled.cs")]
+    [Arguments("GenerateDocumentationFileEnabledWithFile.cs")]
+    [Arguments("GenerateDocumentationFileMissingWithFile.cs")]
     public void Projects_without_issues(string project) => new EnableGenerateDocumentationFile()
         .ForProject(project)
         .HasNoIssues();

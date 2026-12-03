@@ -18,8 +18,9 @@ public class Guards
        .ForProject("UseCPM.cs")
        .HasNoIssues();
 
-    [TestCase("CompliantCSharp.cs")]
-    [TestCase("CompliantCSharpPackage.cs")]
+    [Test]
+    [Arguments("CompliantCSharp.cs")]
+    [Arguments("CompliantCSharpPackage.cs")]
     public void Projects_explicitly_without_CPM(string project) => new RemoveUnusedPackageVersions()
         .ForProject(project)
         .HasNoIssues();

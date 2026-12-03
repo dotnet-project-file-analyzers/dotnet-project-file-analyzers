@@ -2,9 +2,10 @@ namespace Rules.MS_Build.Semantic_versioning_specs;
 
 public class Reports
 {
-    [TestCase("12")]
-    [TestCase("3.1415")]
-    [TestCase("1.2.3.4")]
+    [Test]
+    [Arguments("12")]
+    [Arguments("3.1415")]
+    [Arguments("1.2.3.4")]
     public void non_semantic_version(string version) => new VersionShouldBeSemVerCompliant()
         .ForInlineCsproj($"""
         <Project Sdk="Microsoft.NET.Sdk">
@@ -20,10 +21,11 @@ public class Reports
             Issue.WRN("Proj0253", $"Version '{version}' does not comply with Semantic Versioning"));
 
 
-    [TestCase("1.2.3.4")]
-    [TestCase("1.1.0-rc.1")]
-    [TestCase("1.1.0+e471d15")]
-    [TestCase("1.1.0-rc.1+e471d15")]
+    [Test]
+    [Arguments("1.2.3.4")]
+    [Arguments("1.1.0-rc.1")]
+    [Arguments("1.1.0+e471d15")]
+    [Arguments("1.1.0-rc.1+e471d15")]
     public void non_semantic_version_prefix(string version) => new VersionPrefixShouldBeSemVerCompliant()
        .ForInlineCsproj($"""
         <Project Sdk="Microsoft.NET.Sdk">
@@ -41,9 +43,10 @@ public class Reports
 
 public class Guards
 {
-    [TestCase("1.0.0")]
-    [TestCase("3.14.1596")]
-    [TestCase("1.1.0-rc.1+e471d15")]
+    [Test]
+    [Arguments("1.0.0")]
+    [Arguments("3.14.1596")]
+    [Arguments("1.1.0-rc.1+e471d15")]
     public void semantic_version(string version) => new VersionShouldBeSemVerCompliant()
         .ForInlineCsproj($"""
         <Project Sdk="Microsoft.NET.Sdk">
