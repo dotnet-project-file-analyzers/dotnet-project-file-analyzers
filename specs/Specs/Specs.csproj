@@ -27,7 +27,7 @@
 
   <ItemGroup>
     <PackageReference Include="Buildalyzer" Version="9.0.0" />
-    <PackageReference Include="Microsoft.CodeAnalysis" Version="5.9.0" />
+    <PackageReference Include="Microsoft.CodeAnalysis" Version="5.12.0" />
     <PackageReference Include="Microsoft.CodeAnalysis.Common" Version="5.9.0" />
     <PackageReference Include="Microsoft.CodeAnalysis.Workspaces.MSBuild" Version="5.9.0" />
     <PackageReference Include="Microsoft.IO.Redist" Version="6.1.3" NoWarn="NU1701" />
