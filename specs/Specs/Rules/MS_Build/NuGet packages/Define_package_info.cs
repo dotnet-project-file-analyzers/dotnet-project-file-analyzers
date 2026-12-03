@@ -179,8 +179,8 @@ public class Guards
        .ForProject("TestProject.cs")
        .HasNoIssues();
 
-    [Arguments("CompliantCSharp.cs")]
     [Test]
+    [Arguments("CompliantCSharp.cs")]
     [Arguments("CompliantCSharpPackage.cs")]
     [Arguments("PackageDescription.cs")]
     [Arguments("WithLicenseFile.cs")]

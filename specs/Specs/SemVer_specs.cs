@@ -38,9 +38,9 @@ public class Parses
     public void PreRelease_and_metadata_suffix()
        => SemVer.TryParse("1.1.0-rc.1+e471d15").Should().Be(new SemVer(1, 1, 0, "rc.1", "e471d15"));
 
+    [Test]
     [Arguments("a1.3.3", "Major contains non-digit")]
     [Arguments("01.3.3", "Leading zero for major")]
-    [Test]
     [Arguments("1.03.3", "Leading zero for minor")]
     [Arguments("1.3.03", "Leading zero for path")]
     [Arguments(" 1.0.0", "Leading space without trimming")]

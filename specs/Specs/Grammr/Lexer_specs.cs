@@ -31,8 +31,8 @@ public class EndOfStream
     public void Matches(string src, string match)
         => eos.Should().Match(match, from: src);
 
-    [Arguments("\r\n")]
     [Test]
+    [Arguments("\r\n")]
     [Arguments(" ")]
     [Arguments("Some text ")]
     public void Does_not_match(string src)

@@ -52,8 +52,8 @@ public class Parses
         => Json<JsonString>("\"Hello, world!\"")
         .Text.Should().Be("Hello, world!");
 
-    [Arguments("0")]
     [Test]
+    [Arguments("0")]
     [Arguments("-13")]
     [Arguments("0.42")]
     [Arguments("-0.456")]

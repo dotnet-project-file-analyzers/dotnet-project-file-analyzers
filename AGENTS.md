@@ -7,7 +7,7 @@
 dotnet build dotnet-project-file-analyzers.slnx -c Release
 
 # Test (must filter out Generators category â€” CI does this too)
-dotnet run --project specs/Specs/Specs.csproj -c Release --no-build -- --treenode-filter "/*/*/*/*[Category!=Generators]"
+dotnet test --project specs/Specs/Specs.csproj -c Release --no-build --treenode-filter "/*/*/*/*[Category!=Generators]"
 
 # Pack (version passed via -p:PackageVersion=)
 dotnet pack src/DotNetProjectFile.Analyzers/DotNetProjectFile.Analyzers.csproj -c Release -p:PackageVersion=1.15.2

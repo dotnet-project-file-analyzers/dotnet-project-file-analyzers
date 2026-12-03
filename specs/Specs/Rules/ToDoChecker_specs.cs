@@ -7,10 +7,10 @@ public class Is_issue
     [Test]
     public void starts_with() => ToDoChecker.IsIssue("TODO: update implementation").Should().Be("TODO");
 
+    [Test]
     [Arguments("TODO")]
     [Arguments("todo")]
     [Arguments("TODOs")]
-    [Test]
     [Arguments("TO-DOs")]
     [Arguments("TODO's")]
     [Arguments("TO DO")]
