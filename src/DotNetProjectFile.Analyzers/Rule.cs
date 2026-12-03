@@ -806,6 +806,16 @@ public static partial class Rule
         tags: ["Configuration", "NuGet", "package", "symbols"],
         category: Category.Configuration);
 
+    public static DiagnosticDescriptor DefineRepositoryType => New(
+        id: 0221,
+        title: "Define repository type",
+        message: "The <RepositoryType> node should be defined",
+        description:
+            "To ensure proper repository identification, the <RepositoryType> node should be defined.",
+        tags: ["Configuration", "package", "compatibility", "semantic versioning"],
+        category: Category.Reliability,
+        severity: DiagnosticSeverity.Warning);
+
     public static DiagnosticDescriptor EnablePackageValidation => New(
         id: 0240,
         title: "Enable package validation",
