@@ -89,6 +89,7 @@
       <![CDATA[
 v1.*
 - Fixed bug in file cache that could cause analyzers to analyze older versions of a file (mostly when working inside an IDE).
+- Fixed bug causing crashes when absolute paths were resolved in the analyzers.
 - ?
 ]]>
     </ToBeReleased>
