@@ -1485,6 +1485,67 @@
       ]
     },
     {
+      "id": "AwesomeAssertions.Analyzers",
+      "v": "9.0.8",
+      "rules": [
+        {
+          "f": "9.0.0",
+          "lang": "C#",
+          "id": "AwesomeAssertions0801",
+          "title": "Code Smell",
+          "tags": null,
+          "level": "Warning",
+          "enabled": true
+        },
+        {
+          "f": "0.34.1",
+          "lang": "C#",
+          "id": "FAA0001",
+          "title": "Simplify Assertion",
+          "tags": null,
+          "level": "Info",
+          "enabled": true
+        },
+        {
+          "f": "0.34.1",
+          "lang": "C#",
+          "id": "FAA0002",
+          "title": "Replace Xunit assertion with Fluent Assertions equivalent",
+          "tags": null,
+          "level": "Info",
+          "enabled": true
+        },
+        {
+          "f": "0.34.1",
+          "lang": "C#",
+          "id": "FAA0003",
+          "title": "Replace MSTests assertion with Fluent Assertions equivalent",
+          "tags": null,
+          "level": "Info",
+          "enabled": true
+        },
+        {
+          "f": "0.34.1",
+          "lang": "C#",
+          "id": "FAA0004",
+          "title": "Replace NUnit assertion with Fluent Assertions equivalent",
+          "tags": null,
+          "level": "Info",
+          "enabled": true
+        },
+        {
+          "f": "0.34.1",
+          "v": "8.0.0",
+          "lang": "C#",
+          "id": "FluentAssertions0801",
+          "title": "Code Smell",
+          "tags": null,
+          "level": "Warning",
+          "enabled": true
+        }
+      ]
+    },
+    {
       "id": "Bit.CodeAnalyzers",
       "v": "11.0.0",
       "rules": [
@@ -15662,6 +15723,44 @@
           "url": "https://github.com/dotnet/roslyn/blob/main/src/RoslynAnalyzers/Microsoft.CodeAnalysis.Analyzers/ReleaseTrackingAnalyzers.Help.md",
           "tags": "Telemetry",
           "level": "Warning",
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "Microsoft.CodeAnalysis.BannedApiAnalyzers",
+      "v": "5.6.0",
+      "rules": [
+        {
+          "f": "2.9.0",
+          "lang": "C#;Visual Basic",
+          "id": "RS0030",
+          "title": "Do not use banned APIs",
+          "desc": "The symbol has been marked as banned in this project, and an alternate should be used instead.",
+          "url": "https://github.com/dotnet/roslyn/blob/main/src/RoslynAnalyzers/Microsoft.CodeAnalysis.BannedApiAnalyzers/BannedApiAnalyzers.Help.md",
+          "tags": "Telemetry",
+          "level": "Warning",
+          "enabled": true
+        },
+        {
+          "f": "2.9.0",
+          "lang": "C#;Visual Basic",
+          "id": "RS0031",
+          "title": "The list of banned symbols contains a duplicate",
+          "desc": "The list of banned symbols contains a duplicate.",
+          "url": "https://github.com/dotnet/roslyn/blob/main/src/RoslynAnalyzers/Microsoft.CodeAnalysis.BannedApiAnalyzers/BannedApiAnalyzers.Help.md",
+          "tags": "CompilationEnd;Telemetry",
+          "level": "Warning",
+          "enabled": true
+        },
+        {
+          "f": "2.9.3",
+          "lang": "C#;Visual Basic",
+          "id": "RS0035",
+          "title": "External access to internal symbols outside the restricted namespace(s) is prohibited",
+          "desc": "RestrictedInternalsVisibleToAttribute enables a restricted version of InternalsVisibleToAttribute that limits access to internal symbols to those within specified namespaces. Each referencing assembly can only access internal symbols defined in the restricted namespaces that the referenced assembly allows.",
+          "tags": "Telemetry",
+          "level": "Error",
           "enabled": true
         }
       ]
@@ -40122,6 +40221,252 @@
           "tags": "Telemetry;EnabledRuleInAggressiveMode",
           "level": "Warning",
           "enabled": true
+        }
+      ]
+    },
+    {
+      "id": "Microsoft.CodeAnalysis.PublicApiAnalyzers",
+      "v": "5.6.0",
+      "rules": [
+        {
+          "f": "2.9.0",
+          "lang": "C#;Visual Basic",
+          "id": "RS0016",
+          "title": "Add public types and members to the declared API",
+          "desc": "All public types and members should be declared in PublicAPI.txt. This draws attention to API changes in the code reviews and source control history, and helps prevent breaking changes.",
+          "url": "https://github.com/dotnet/roslyn/blob/main/src/RoslynAnalyzers/PublicApiAnalyzers/PublicApiAnalyzers.Help.md",
+          "tags": "Telemetry",
+          "level": "Warning",
+          "enabled": true
+        },
+        {
+          "f": "2.9.0",
+          "lang": "C#;Visual Basic",
+          "id": "RS0017",
+          "title": "Remove deleted types and members from the declared API",
+          "desc": "When removing a public type or member, put that entry in PublicAPI.Unshipped.txt with \u0027*REMOVED*\u0027 prefix. This draws attention to API changes in the code reviews and source control history, and helps prevent breaking changes.",
+          "url": "https://github.com/dotnet/roslyn/blob/main/src/RoslynAnalyzers/PublicApiAnalyzers/PublicApiAnalyzers.Help.md",
+          "tags": "CompilationEnd;Telemetry",
+          "level": "Warning",
+          "enabled": true
+        },
+        {
+          "f": "2.9.0",
+          "lang": "C#;Visual Basic",
+          "id": "RS0022",
+          "title": "Constructor make noninheritable base class inheritable",
+          "url": "https://github.com/dotnet/roslyn/blob/main/src/RoslynAnalyzers/PublicApiAnalyzers/PublicApiAnalyzers.Help.md",
+          "tags": "Telemetry",
+          "level": "Warning",
+          "enabled": true
+        },
+        {
+          "f": "2.9.0",
+          "lang": "C#;Visual Basic",
+          "id": "RS0024",
+          "title": "The contents of the public API files are invalid",
+          "url": "https://github.com/dotnet/roslyn/blob/main/src/RoslynAnalyzers/PublicApiAnalyzers/PublicApiAnalyzers.Help.md",
+          "tags": "CompilationEnd;Telemetry",
+          "level": "Warning",
+          "enabled": true
+        },
+        {
+          "f": "2.9.0",
+          "lang": "C#;Visual Basic",
+          "id": "RS0025",
+          "title": "Do not duplicate symbols in public API files",
+          "url": "https://github.com/dotnet/roslyn/blob/main/src/RoslynAnalyzers/PublicApiAnalyzers/PublicApiAnalyzers.Help.md",
+          "tags": "CompilationEnd;Telemetry",
+          "level": "Warning",
+          "enabled": true
+        },
+        {
+          "f": "2.9.0",
+          "lang": "C#;Visual Basic",
+          "id": "RS0026",
+          "title": "Do not add multiple public overloads with optional parameters",
+          "url": "https://github.com/dotnet/roslyn/blob/main/docs/Adding%20Optional%20Parameters%20in%20Public%20API.md",
+          "tags": "Telemetry",
+          "level": "Warning",
+          "enabled": true
+        },
+        {
+          "f": "2.9.0",
+          "lang": "C#;Visual Basic",
+          "id": "RS0027",
+          "title": "API with optional parameter(s) should have the most parameters amongst its public overloads",
+          "url": "https://github.com/dotnet/roslyn/blob/main/docs/Adding%20Optional%20Parameters%20in%20Public%20API.md",
+          "tags": "Telemetry",
+          "level": "Warning",
+          "enabled": true
+        },
+        {
+          "f": "3.0.0",
+          "lang": "C#;Visual Basic",
+          "id": "RS0036",
+          "title": "Annotate nullability of public types and members in the declared API",
+          "desc": "All public types and members should be declared with nullability annotations in PublicAPI.txt. This draws attention to API nullability changes in the code reviews and source control history, and helps prevent breaking changes.",
+          "url": "https://github.com/dotnet/roslyn/blob/main/src/RoslynAnalyzers/PublicApiAnalyzers/PublicApiAnalyzers.Help.md",
+          "tags": "Telemetry",
+          "level": "Warning",
+          "enabled": true
+        },
+        {
+          "f": "3.0.0",
+          "lang": "C#;Visual Basic",
+          "id": "RS0037",
+          "title": "Enable tracking of nullability of reference types in the declared API",
+          "desc": "PublicAPI.txt files should have \u0060#nullable enable\u0060 to track nullability information, or this diagnostic should be suppressed. With nullability enabled, PublicAPI.txt records which types are nullable (suffix \u0060?\u0060 on type) or non-nullable (suffix \u0060!\u0060). It also tracks any API that is still using an oblivious reference type (prefix \u0060~\u0060 on line).",
+          "url": "https://github.com/dotnet/roslyn/blob/main/src/RoslynAnalyzers/PublicApiAnalyzers/PublicApiAnalyzers.Help.md",
+          "tags": "Telemetry",
+          "level": "Warning",
+          "enabled": true
+        },
+        {
+          "f": "3.0.0",
+          "lang": "C#;Visual Basic",
+          "id": "RS0041",
+          "title": "Public members should not use oblivious types",
+          "desc": "All public members should use either nullable or non-nullable reference types, but no oblivious reference types.",
+          "url": "https://github.com/dotnet/roslyn/blob/main/src/RoslynAnalyzers/PublicApiAnalyzers/PublicApiAnalyzers.Help.md",
+          "tags": "Telemetry",
+          "level": "Warning",
+          "enabled": true
+        },
+        {
+          "f": "3.3.0",
+          "lang": "C#;Visual Basic",
+          "id": "RS0048",
+          "title": "Missing shipped or unshipped public API file",
+          "url": "https://github.com/dotnet/roslyn/blob/main/src/RoslynAnalyzers/PublicApiAnalyzers/PublicApiAnalyzers.Help.md",
+          "tags": "CompilationEnd;Telemetry",
+          "level": "Warning",
+          "enabled": true
+        },
+        {
+          "f": "3.3.3",
+          "lang": "C#;Visual Basic",
+          "id": "RS0050",
+          "title": "API is marked as removed but it exists in source code",
+          "url": "https://github.com/dotnet/roslyn/blob/main/src/RoslynAnalyzers/PublicApiAnalyzers/PublicApiAnalyzers.Help.md",
+          "tags": "CompilationEnd;Telemetry",
+          "level": "Warning",
+          "enabled": true
+        },
+        {
+          "f": "3.3.4",
+          "lang": "C#;Visual Basic",
+          "id": "RS0051",
+          "title": "Add internal types and members to the declared API",
+          "desc": "All internal types and members should be declared in InternalAPI.txt. This draws attention to API changes in the code reviews and source control history, and helps prevent breaking changes.",
+          "url": "https://github.com/dotnet/roslyn/blob/main/src/RoslynAnalyzers/PublicApiAnalyzers/PublicApiAnalyzers.Help.md",
+          "tags": "Telemetry",
+          "level": "Warning",
+          "enabled": false
+        },
+        {
+          "f": "3.3.4",
+          "lang": "C#;Visual Basic",
+          "id": "RS0052",
+          "title": "Remove deleted types and members from the declared internal API",
+          "desc": "When removing a internal type or member, put that entry in InternalAPI.Unshipped.txt with \u0027*REMOVED*\u0027 prefix. This draws attention to API changes in the code reviews and source control history, and helps prevent breaking changes.",
+          "url": "https://github.com/dotnet/roslyn/blob/main/src/RoslynAnalyzers/PublicApiAnalyzers/PublicApiAnalyzers.Help.md",
+          "tags": "CompilationEnd;Telemetry",
+          "level": "Warning",
+          "enabled": false
+        },
+        {
+          "f": "3.3.4",
+          "lang": "C#;Visual Basic",
+          "id": "RS0053",
+          "title": "The contents of the internal API files are invalid",
+          "url": "https://github.com/dotnet/roslyn/blob/main/src/RoslynAnalyzers/PublicApiAnalyzers/PublicApiAnalyzers.Help.md",
+          "tags": "CompilationEnd;Telemetry",
+          "level": "Warning",
+          "enabled": false
+        },
+        {
+          "f": "3.3.4",
+          "lang": "C#;Visual Basic",
+          "id": "RS0054",
+          "title": "Do not duplicate symbols in internal API files",
+          "url": "https://github.com/dotnet/roslyn/blob/main/src/RoslynAnalyzers/PublicApiAnalyzers/PublicApiAnalyzers.Help.md",
+          "tags": "CompilationEnd;Telemetry",
+          "level": "Warning",
+          "enabled": false
+        },
+        {
+          "f": "3.3.4",
+          "lang": "C#;Visual Basic",
+          "id": "RS0055",
+          "title": "Annotate nullability of internal types and members in the declared API",
+          "desc": "All internal types and members should be declared with nullability annotations in InternalAPI.txt. This draws attention to API nullability changes in the code reviews and source control history, and helps prevent breaking changes.",
+          "url": "https://github.com/dotnet/roslyn/blob/main/src/RoslynAnalyzers/PublicApiAnalyzers/PublicApiAnalyzers.Help.md",
+          "tags": "Telemetry",
+          "level": "Warning",
+          "enabled": false
+        },
+        {
+          "f": "3.3.4",
+          "lang": "C#;Visual Basic",
+          "id": "RS0056",
+          "title": "Enable tracking of nullability of reference types in the declared API",
+          "desc": "InternalAPI.txt files should have \u0060#nullable enable\u0060 to track nullability information, or this diagnostic should be suppressed. With nullability enabled, InternalAPI.txt records which types are nullable (suffix \u0060?\u0060 on type) or non-nullable (suffix \u0060!\u0060). It also tracks any API that is still using an oblivious reference type (prefix \u0060~\u0060 on line).",
+          "url": "https://github.com/dotnet/roslyn/blob/main/src/RoslynAnalyzers/PublicApiAnalyzers/PublicApiAnalyzers.Help.md",
+          "tags": "Telemetry",
+          "level": "Warning",
+          "enabled": false
+        },
+        {
+          "f": "3.3.4",
+          "lang": "C#;Visual Basic",
+          "id": "RS0057",
+          "title": "Internal members should not use oblivious types",
+          "desc": "All internal members should use either nullable or non-nullable reference types, but no oblivious reference types.",
+          "url": "https://github.com/dotnet/roslyn/blob/main/src/RoslynAnalyzers/PublicApiAnalyzers/PublicApiAnalyzers.Help.md",
+          "tags": "Telemetry",
+          "level": "Warning",
+          "enabled": false
+        },
+        {
+          "f": "3.3.4",
+          "lang": "C#;Visual Basic",
+          "id": "RS0058",
+          "title": "Missing shipped or unshipped internal API file",
+          "url": "https://github.com/dotnet/roslyn/blob/main/src/RoslynAnalyzers/PublicApiAnalyzers/PublicApiAnalyzers.Help.md",
+          "tags": "CompilationEnd;Telemetry",
+          "level": "Warning",
+          "enabled": false
+        },
+        {
+          "f": "3.3.4",
+          "lang": "C#;Visual Basic",
+          "id": "RS0059",
+          "title": "Do not add multiple public overloads with optional parameters",
+          "url": "https://github.com/dotnet/roslyn/blob/main/docs/Adding%20Optional%20Parameters%20in%20Public%20API.md",
+          "tags": "Telemetry",
+          "level": "Warning",
+          "enabled": false
+        },
+        {
+          "f": "3.3.4",
+          "lang": "C#;Visual Basic",
+          "id": "RS0060",
+          "title": "API with optional parameter(s) should have the most parameters amongst its public overloads",
+          "url": "https://github.com/dotnet/roslyn/blob/main/docs/Adding%20Optional%20Parameters%20in%20Public%20API.md",
+          "tags": "Telemetry",
+          "level": "Warning",
+          "enabled": false
+        },
+        {
+          "f": "3.3.4",
+          "lang": "C#;Visual Basic",
+          "id": "RS0061",
+          "title": "Constructor make noninheritable base class inheritable",
+          "url": "https://github.com/dotnet/roslyn/blob/main/src/RoslynAnalyzers/PublicApiAnalyzers/PublicApiAnalyzers.Help.md",
+          "tags": "Telemetry",
+          "level": "Warning",
+          "enabled": false
         }
       ]
     },
