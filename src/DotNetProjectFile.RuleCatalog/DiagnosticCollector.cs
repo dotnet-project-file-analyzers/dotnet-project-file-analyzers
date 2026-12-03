@@ -36,9 +36,14 @@ public static class DiagnosticCollector
 
             foreach (var version in versions.Order())
             {
-                updated = updated with { Version = version };
+                var candidate = updated with { Version = version };
 
-                var updates = await NuGetRepository.Diagnostics(updated, cancellation);
+                var updates = await NuGetRepository.Diagnostics(candidate, cancellation);
+
+                // Packages that expose no diagnostics are not trusted.
+                if (updates.IsEmpty) continue;
+
+                updated = candidate;
 
                 foreach (var update in updates)
                 {

@@ -47,20 +47,8 @@ public sealed class DiagnosticAnalyzersLoader : IDisposable
         ];
     }
 
-    private static readonly string[] RoslynAssemblies =
-    [
-        "Microsoft.CodeAnalysis",
-        "Microsoft.CodeAnalysis.CSharp",
-        "Microsoft.CodeAnalysis.VisualBasic",
-    ];
-
     private static IEnumerable<Type> Types(Assembly assembly)
     {
-        if (RoslynAssemblies.Contains(assembly.GetName().Name))
-        {
-            return [];
-        }
-
         try
         {
             return assembly.GetTypes();
@@ -75,7 +63,8 @@ public sealed class DiagnosticAnalyzersLoader : IDisposable
         }
     }
 
-    private static Assembly? OnResolveDependency(AssemblyLoadContext context, AssemblyName name) => null;
+    private static Assembly? OnResolveDependency(AssemblyLoadContext context, AssemblyName name)
+        => AssemblyLoadContext.Default.Assemblies.FirstOrDefault(a => a.GetName().Name == name.Name);
 
     private static DiagnosticAnalyzer? Analyzers(Type type)
     {
@@ -107,3 +96,4 @@ public sealed class DiagnosticAnalyzersLoader : IDisposable
 
     private bool IsDisposed;
 }
+

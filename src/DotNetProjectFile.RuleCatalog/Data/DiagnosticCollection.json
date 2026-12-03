@@ -353,7 +353,7 @@
   "packages": [
     {
       "id": "Agoda.Analyzers",
-      "v": "1.1.203",
+      "v": "1.1.204",
       "rules": [
         {
           "f": "1.0.52",
@@ -1486,7 +1486,7 @@
     },
     {
       "id": "Bit.CodeAnalyzers",
-      "v": "10.6.2",
+      "v": "11.0.0",
       "rules": [
         {
           "f": "4.0.0",
@@ -1520,6 +1520,7 @@
         },
         {
           "f": "1.0.0",
+          "v": "10.6.2",
           "lang": "C#",
           "id": "DateTimeOffsetInsteadOfDateTimeAnalyzer",
           "title": "Replace DateTime usage with DateTimeOffset",
@@ -3807,7 +3808,7 @@
     },
     {
       "id": "D2L.CodeStyle.Analyzers",
-      "v": "0.227.0",
+      "v": "0.231.0",
       "rules": [
         {
           "f": "0.1.0",
@@ -6314,7 +6315,7 @@
           "url": "https://dotnet-project-file-analyzers.github.io/rules/Proj1002.html",
           "tags": "roslyn;analyzer;Microsoft",
           "level": "Warning",
-          "enabled": true
+          "enabled": false
         },
         {
           "f": "1.0.4",
@@ -6713,6 +6714,17 @@
           "enabled": true
         },
         {
+          "f": "999.99.9",
+          "lang": "C#;Visual Basic",
+          "id": "Proj4012",
+          "title": "Comma separated values should not end with a comma",
+          "desc": "A trailing comma in a comma separated value is redundant and typically the result of a typo.",
+          "url": "https://dotnet-project-file-analyzers.github.io/rules/Proj4012.html",
+          "tags": "INI;.editorconfig;.globalconfig;comma",
+          "level": "Warning",
+          "enabled": true
+        },
+        {
           "f": "1.16.0",
           "lang": "C#;Visual Basic",
           "id": "Proj4025",
@@ -7060,7 +7072,7 @@
     },
     {
       "id": "Faithlife.Analyzers",
-      "v": "1.8.0",
+      "v": "1.8.2",
       "rules": [
         {
           "f": "1.0.0",
@@ -9313,7 +9325,7 @@
     },
     {
       "id": "FunFair.CodeAnalysis",
-      "v": "7.2.13.2323",
+      "v": "7.2.32.2718",
       "rules": [
         {
           "f": "1.15.0.542",
@@ -9389,8 +9401,8 @@
           "f": "1.15.0.542",
           "lang": "C#",
           "id": "FFS0008",
-          "title": "Don\u0027t disable warnings with #pragma warning disable",
-          "desc": "Don\u0027t disable warnings using #pragma warning disable",
+          "title": "Don\u0027t restore warnings with #pragma warning restore",
+          "desc": "Don\u0027t restore warnings using #pragma warning restore",
           "tags": null,
           "level": "Error",
           "enabled": true
@@ -9852,6 +9864,26 @@
           "title": "Avoid registering Substitute.For\u003CT\u003E() with IServiceCollection.AddSingleton\u003CT\u003E() in classes derived from TestBase",
           "desc": "Use serviceCollection.AddMockedService\u003CT\u003E() instead of registering Substitute.For\u003CT\u003E() with serviceCollection.AddSingleton\u003CT\u003E() in classes derived from TestBase",
           "tags": null,
+          "level": "Error",
+          "enabled": true
+        },
+        {
+          "f": "7.2.26.2691",
+          "lang": "C#",
+          "id": "FFS0055",
+          "title": "UnconditionalSuppressMessage is not permitted for this warning",
+          "desc": "UnconditionalSuppressMessage is not permitted for \u0027{0}\u0027",
+          "tags": null,
+          "level": "Error",
+          "enabled": true
+        },
+        {
+          "f": "7.2.26.2691",
+          "lang": "C#",
+          "id": "FFS0056",
+          "title": "Do not use RuntimeHelpers.GetUninitializedObject",
+          "desc": "Do not use RuntimeHelpers.GetUninitializedObject; construct a real instance instead",
+          "tags": "NotConfigurable",
           "level": "Error",
           "enabled": true
         }
@@ -10760,7 +10792,7 @@
     },
     {
       "id": "MSTest.Analyzers",
-      "v": "4.4.1",
+      "v": "4.5.3",
       "rules": [
         {
           "f": "3.2.0",
@@ -11620,12 +11652,78 @@
           "tags": null,
           "level": "Info",
           "enabled": true
+        },
+        {
+          "f": "4.5.1",
+          "lang": "C#;Visual Basic",
+          "id": "MSTEST0084",
+          "title": "Platform compatibility attributes should be consistent with \u0027[OSCondition]\u0027",
+          "desc": "\u0027SupportedOSPlatformAttribute\u0027 and \u0027UnsupportedOSPlatformAttribute\u0027 inform platform compatibility analysis but do not control MSTest execution. Test methods and test classes that use these attributes should also declare a compatible \u0027[OSCondition]\u0027 so tests are skipped on unsupported operating-system families at run time. \u0027[OSCondition]\u0027 does not enforce platform version constraints.",
+          "url": "https://learn.microsoft.com/dotnet/core/testing/mstest-analyzers/mstest0084",
+          "tags": null,
+          "level": "Info",
+          "enabled": true
+        },
+        {
+          "f": "4.5.1",
+          "lang": "C#;Visual Basic",
+          "id": "MSTEST0085",
+          "title": "\u0027[TestClass]\u0027 should not be applied to abstract classes",
+          "desc": "MSTest ignores \u0027[TestClass]\u0027 attributes applied to abstract classes. Test methods declared by an abstract class are discovered through concrete derived test classes, which must declare their own \u0027[TestClass]\u0027 attribute.",
+          "url": "https://learn.microsoft.com/dotnet/core/testing/mstest-analyzers/mstest0085",
+          "tags": null,
+          "level": "Info",
+          "enabled": true
+        },
+        {
+          "f": "4.5.1",
+          "lang": "C#;Visual Basic",
+          "id": "MSTEST0086",
+          "title": "Remove redundant test method attribute",
+          "desc": "A method-level attribute should be removed when the containing test class already establishes equivalent or more restrictive behavior.",
+          "url": "https://learn.microsoft.com/dotnet/core/testing/mstest-analyzers/mstest0086",
+          "tags": null,
+          "level": "Info",
+          "enabled": true
+        },
+        {
+          "f": "4.5.1",
+          "lang": "C#;Visual Basic",
+          "id": "MSTEST0087",
+          "title": "Avoid duplicated \u0027DataRow\u0027 display names",
+          "desc": "Duplicate \u0027DataRow\u0027 display names make data-driven test cases indistinguishable in test results and test explorers.",
+          "url": "https://learn.microsoft.com/dotnet/core/testing/mstest-analyzers/mstest0087",
+          "tags": null,
+          "level": "Warning",
+          "enabled": true
+        },
+        {
+          "f": "4.5.1",
+          "lang": "C#;Visual Basic",
+          "id": "MSTEST0088",
+          "title": "MSTest host test-class injection is not supported by the selected build mode",
+          "desc": "Host-owned MSTest test-class injection uses reflection-based Microsoft.Extensions.DependencyInjection activation. Remove AddMSTestTestClassInjection or disable the unsupported build mode.",
+          "url": "https://learn.microsoft.com/dotnet/core/testing/mstest-analyzers/mstest0088",
+          "tags": "CompilationEnd",
+          "level": "Error",
+          "enabled": true
+        },
+        {
+          "f": "4.5.1",
+          "lang": "C#;Visual Basic",
+          "id": "MSTEST0089",
+          "title": "Do not combine \u0027DisplayName\u0027 and \u0027ArgumentsDisplayName\u0027",
+          "desc": "Specify either \u0027DisplayName\u0027 for a full test case name or \u0027ArgumentsDisplayName\u0027 for an argument label that retains the method display name, but not both. Remove the ignored \u0027ArgumentsDisplayName\u0027 to preserve the current name, or remove \u0027DisplayName\u0027 to use the argument label.",
+          "url": "https://learn.microsoft.com/dotnet/core/testing/mstest-analyzers/mstest0089",
+          "tags": null,
+          "level": "Warning",
+          "enabled": true
         }
       ]
     },
     {
       "id": "Marten.Analyzers",
-      "v": "1.5.0",
+      "v": "2.0.0",
       "rules": [
         {
           "f": "1.0.0",
@@ -11713,7 +11811,7 @@
           "id": "Marten1008",
           "title": "Projection wired as synchronous and asynchronous",
           "url": "https://jokokko.github.io/marten.analyzers/rules/Marten1008",
-          "tags": null,
+          "tags": "CompilationEnd",
           "level": "Warning",
           "enabled": true
         }
@@ -11721,7 +11819,7 @@
     },
     {
       "id": "MassTransit.Analyzers",
-      "v": "8.5.10",
+      "v": "9.3.0",
       "rules": [
         {
           "f": "1.0.0",
@@ -11748,8 +11846,8 @@
           "f": "6.2.1",
           "lang": "C#",
           "id": "MCA0002",
-          "title": "Message contract does not have a valid structure",
-          "desc": "Message contract should have a valid structure. Properties should be primitive, string or IReadOnlyList or ImmutableArray of a primitive, string or message contract.",
+          "title": "Invalid message type",
+          "desc": "MassTransit does not accept framework types or message context types as message contracts.",
           "tags": null,
           "level": "Error",
           "enabled": true
@@ -11780,6 +11878,56 @@
           "id": "MTA0001",
           "title": "MassTransit method is not awaited or captured",
           "desc": "MassTransit method is not awaited or captured.",
+          "tags": null,
+          "level": "Warning",
+          "enabled": true
+        },
+        {
+          "f": "9.3.0",
+          "lang": "C#",
+          "id": "MTA0002",
+          "title": "Consumer task is not observed",
+          "desc": "Await or return work started by a consumer before Consume completes.",
+          "tags": null,
+          "level": "Warning",
+          "enabled": true
+        },
+        {
+          "f": "9.3.0",
+          "lang": "C#",
+          "id": "MTA0003",
+          "title": "Async void callback in consumer",
+          "desc": "Use a task-returning callback so the consumer can await its work.",
+          "tags": null,
+          "level": "Warning",
+          "enabled": true
+        },
+        {
+          "f": "9.3.0",
+          "lang": "C#",
+          "id": "MTS0001",
+          "title": "Conflicting saga event options",
+          "desc": "MassTransit rejects an event correlation with both ReadOnly and InsertOnInitial enabled.",
+          "tags": null,
+          "level": "Error",
+          "enabled": true
+        },
+        {
+          "f": "9.3.0",
+          "lang": "C#",
+          "id": "MTS0002",
+          "title": "Initial saga event cannot be read-only",
+          "desc": "MassTransit rejects read-only events that can initiate a saga.",
+          "tags": null,
+          "level": "Error",
+          "enabled": true
+        },
+        {
+          "f": "9.3.0",
+          "lang": "C#",
+          "id": "MTS0003",
+          "title": "State omitted from integer state mapping",
+          "desc": "Include every declared state in InstanceState when storing saga state as an integer, so the index order is explicit.",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -12035,7 +12183,7 @@
     },
     {
       "id": "MessagePackAnalyzer",
-      "v": "3.1.10",
+      "v": "3.1.12",
       "rules": [
         {
           "f": "1.0.0",
@@ -12285,7 +12433,7 @@
     },
     {
       "id": "Meziantou.Analyzer",
-      "v": "3.0.290",
+      "v": "3.0.344",
       "rules": [
         {
           "f": "1.0.102",
@@ -12644,7 +12792,7 @@
           "id": "MA0036",
           "title": "Make class static",
           "url": "https://github.com/meziantou/Meziantou.Analyzer/blob/main/docs/Rules/MA0036.md",
-          "tags": null,
+          "tags": "CompilationEnd",
           "level": "Info",
           "enabled": true
         },
@@ -12664,7 +12812,7 @@
           "id": "MA0038",
           "title": "Make method static (deprecated, use CA1822 instead)",
           "url": "https://github.com/meziantou/Meziantou.Analyzer/blob/main/docs/Rules/MA0038.md",
-          "tags": null,
+          "tags": "CompilationEnd",
           "level": "Info",
           "enabled": true
         },
@@ -12694,7 +12842,7 @@
           "id": "MA0041",
           "title": "Make property static (deprecated, use CA1822 instead)",
           "url": "https://github.com/meziantou/Meziantou.Analyzer/blob/main/docs/Rules/MA0041.md",
-          "tags": null,
+          "tags": "CompilationEnd",
           "level": "Info",
           "enabled": true
         },
@@ -12814,7 +12962,7 @@
           "id": "MA0053",
           "title": "Make class or record sealed",
           "url": "https://github.com/meziantou/Meziantou.Analyzer/blob/main/docs/Rules/MA0053.md",
-          "tags": null,
+          "tags": "CompilationEnd",
           "level": "Info",
           "enabled": true
         },
@@ -14715,12 +14863,42 @@
           "tags": null,
           "level": "Info",
           "enabled": true
+        },
+        {
+          "f": "3.0.313",
+          "lang": "C#",
+          "id": "MA0243",
+          "title": "Use an escape sequence for invisible characters",
+          "url": "https://github.com/meziantou/Meziantou.Analyzer/blob/main/docs/Rules/MA0243.md",
+          "tags": null,
+          "level": "Info",
+          "enabled": false
+        },
+        {
+          "f": "3.0.318",
+          "lang": "C#",
+          "id": "MA0244",
+          "title": "Use a decimal literal instead of converting a floating-point constant to decimal",
+          "url": "https://github.com/meziantou/Meziantou.Analyzer/blob/main/docs/Rules/MA0244.md",
+          "tags": null,
+          "level": "Warning",
+          "enabled": true
+        },
+        {
+          "f": "3.0.318",
+          "lang": "C#",
+          "id": "MA0245",
+          "title": "Review the conversion of a floating-point value to decimal",
+          "url": "https://github.com/meziantou/Meziantou.Analyzer/blob/main/docs/Rules/MA0245.md",
+          "tags": null,
+          "level": "Info",
+          "enabled": false
         }
       ]
     },
     {
       "id": "Microsoft.AspNetCore.Components.Analyzers",
-      "v": "10.0.12",
+      "v": "11.0.0",
       "rules": [
         {
           "f": "3.0.0",
@@ -14787,6 +14965,7 @@
           "lang": "C#",
           "id": "BL0007",
           "title": "Component parameters should be auto properties",
+          "desc": "Component parameters should be auto properties. Manipulating component parameters can result in infinite loops and unintended side effects. Use @bind:after or @bind:set instead to adjust values or trigger additional callbacks.",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -14807,6 +14986,76 @@
           "id": "BL0009",
           "title": "Property with [PersistentState] should not have initializer",
           "desc": "The value of a property decorated with [PersistentState] and initialized with a property initializer can be overwritten when the component receives parameters. To ensure the initialized value is not overwritten, move the initialization to a component lifecycle method like OnInitialized or OnInitializedAsync",
+          "tags": null,
+          "level": "Warning",
+          "enabled": true
+        },
+        {
+          "f": "11.0.0",
+          "lang": "C#",
+          "id": "BL0010",
+          "title": "Use InvokeVoidAsync instead of InvokeAsync\u003Cobject\u003E",
+          "desc": "JavaScript interop calls that do not expect a return value should use InvokeVoidAsync instead of InvokeAsync\u003Cobject\u003E. Using InvokeAsync\u003Cobject\u003E may cause serialization issues with non-serializable JavaScript values.",
+          "tags": null,
+          "level": "Warning",
+          "enabled": true
+        },
+        {
+          "f": "11.0.0",
+          "lang": "C#",
+          "id": "BL0011",
+          "title": "Virtualize with ItemsProvider requires ItemComparer",
+          "desc": "Without ItemComparer, the component cannot detect whether items were prepended or appended, causing the viewport to jump when items change dynamically.",
+          "tags": null,
+          "level": "Warning",
+          "enabled": true
+        },
+        {
+          "f": "11.0.0",
+          "lang": "C#",
+          "id": "BL0012",
+          "title": "Unnecessary StateHasChanged call",
+          "desc": "StateHasChanged is unnecessary in synchronous component lifecycle methods or event handlers. In async lifecycle methods or event handlers, it is unnecessary before the first await and after the final await because ComponentBase already schedules renders at those points.",
+          "tags": null,
+          "level": "Warning",
+          "enabled": true
+        },
+        {
+          "f": "11.0.0",
+          "lang": "C#",
+          "id": "BL0013",
+          "title": "AuthenticationStateProvider.GetAuthenticationStateAsync used without subscribing to AuthenticationStateChanged",
+          "desc": "When using AuthenticationStateProvider directly, you must subscribe to the AuthenticationStateChanged event to be notified of authentication state changes. Caching the result of GetAuthenticationStateAsync without subscribing to changes can result in stale authentication data being used. Use CascadingAuthenticationState or AuthorizeView instead, or subscribe to AuthenticationStateChanged and invalidate any cached state.",
+          "tags": null,
+          "level": "Warning",
+          "enabled": true
+        },
+        {
+          "f": "11.0.0",
+          "lang": "C#",
+          "id": "BL0014",
+          "title": "For loop iterator used inside a closure.",
+          "desc": "Using iterator variable inside a closure or RenderFragment/ChildContent could lead to unexpected runtime behavior. The variable is changed each loop and after the for loop completes, it holds the final iterator value. Since most closures don\u0027t execute when defined, they will most likely execute using the final iterator value.",
+          "tags": null,
+          "level": "Warning",
+          "enabled": true
+        },
+        {
+          "f": "11.0.0",
+          "lang": "C#",
+          "id": "BL0015",
+          "title": "[JSInvokable] methods should be public",
+          "desc": "Methods decorated with [JSInvokable] must be public to be callable from JavaScript.",
+          "tags": null,
+          "level": "Warning",
+          "enabled": true
+        },
+        {
+          "f": "11.0.0",
+          "lang": "C#",
+          "id": "BL0016",
+          "title": "Unguarded JS interop call",
+          "desc": "JS interop calls should be guarded with a try/catch block to handle potential exceptions.",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -14887,7 +15136,7 @@
     },
     {
       "id": "Microsoft.CodeAnalysis.Analyzers",
-      "v": "5.9.0",
+      "v": "5.12.0",
       "rules": [
         {
           "f": "1.0.0",
@@ -15419,7 +15668,7 @@
     },
     {
       "id": "Microsoft.CodeAnalysis.CSharp",
-      "v": "5.9.0",
+      "v": "5.12.0",
       "rules": [
         {
           "f": "5.3.0",
@@ -24370,6 +24619,7 @@
         },
         {
           "f": "5.3.0",
+          "v": "5.9.0",
           "lang": "C#",
           "id": "CS4004",
           "title": "Cannot await in an unsafe context",
@@ -34351,6 +34601,7 @@
         },
         {
           "f": "5.3.0",
+          "v": "5.9.0",
           "lang": "C#",
           "id": "CS9335",
           "title": "The pattern is redundant.",
@@ -34766,8 +35017,8 @@
           "id": "CS9377",
           "title": "The \u0027unsafe\u0027 modifier does not have any effect here under the current memory safety rules.",
           "url": "https://msdn.microsoft.com/query/roslyn.query?appId=roslyn\u0026k=k(CS9377)",
-          "tags": "Compiler;Telemetry",
-          "level": "Warning",
+          "tags": "Compiler;Telemetry;NotConfigurable",
+          "level": "Error",
           "enabled": true
         },
         {
@@ -34929,12 +35180,66 @@
           "tags": "Compiler;Telemetry;NotConfigurable",
           "level": "Error",
           "enabled": true
+        },
+        {
+          "f": "5.12.0",
+          "lang": "C#",
+          "id": "CS9395",
+          "url": "https://msdn.microsoft.com/query/roslyn.query?appId=roslyn\u0026k=k(CS9395)",
+          "tags": "Compiler;Telemetry;NotConfigurable",
+          "level": "Error",
+          "enabled": true
+        },
+        {
+          "f": "5.12.0",
+          "lang": "C#",
+          "id": "CS9396",
+          "url": "https://msdn.microsoft.com/query/roslyn.query?appId=roslyn\u0026k=k(CS9396)",
+          "tags": "Compiler;Telemetry;NotConfigurable",
+          "level": "Error",
+          "enabled": true
+        },
+        {
+          "f": "5.12.0",
+          "lang": "C#",
+          "id": "CS9397",
+          "url": "https://msdn.microsoft.com/query/roslyn.query?appId=roslyn\u0026k=k(CS9397)",
+          "tags": "Compiler;Telemetry;NotConfigurable",
+          "level": "Error",
+          "enabled": true
+        },
+        {
+          "f": "5.12.0",
+          "lang": "C#",
+          "id": "CS9398",
+          "url": "https://msdn.microsoft.com/query/roslyn.query?appId=roslyn\u0026k=k(CS9398)",
+          "tags": "Compiler;Telemetry;NotConfigurable",
+          "level": "Error",
+          "enabled": true
+        },
+        {
+          "f": "5.12.0",
+          "lang": "C#",
+          "id": "CS9399",
+          "url": "https://msdn.microsoft.com/query/roslyn.query?appId=roslyn\u0026k=k(CS9399)",
+          "tags": "Compiler;Telemetry;NotConfigurable",
+          "level": "Error",
+          "enabled": true
+        },
+        {
+          "f": "5.12.0",
+          "lang": "C#",
+          "id": "CS9400",
+          "url": "https://msdn.microsoft.com/query/roslyn.query?appId=roslyn\u0026k=k(CS9400)",
+          "tags": "Compiler;Telemetry;NotConfigurable",
+          "level": "Error",
+          "enabled": true
         }
       ]
     },
     {
       "id": "Microsoft.CodeAnalysis.CSharp.CodeStyle",
-      "v": "5.9.0",
+      "v": "5.12.0",
       "rules": [
         {
           "f": "4.7.0",
@@ -34949,6 +35254,7 @@
         },
         {
           "f": "3.8.0",
+          "v": "5.9.0",
           "lang": "C#",
           "id": "IDE0001",
           "title": "Simplify name",
@@ -34960,6 +35266,7 @@
         },
         {
           "f": "3.8.0",
+          "v": "5.9.0",
           "lang": "C#",
           "id": "IDE0002",
           "title": "Simplify member access",
@@ -34971,6 +35278,7 @@
         },
         {
           "f": "3.8.0",
+          "v": "5.9.0",
           "lang": "C#",
           "id": "IDE0003",
           "title": "Name can be simplified",
@@ -35324,6 +35632,7 @@
           "lang": "C#",
           "id": "IDE0043",
           "title": "Invalid format string",
+          "url": "https://learn.microsoft.com/dotnet/fundamentals/code-analysis/style-rules/ide0043",
           "tags": "EnforceOnBuild_HighlyRecommended",
           "level": "Info",
           "enabled": true
@@ -36206,7 +36515,7 @@
     },
     {
       "id": "Microsoft.CodeAnalysis.NetAnalyzers",
-      "v": "10.0.401",
+      "v": "11.0.100",
       "rules": [
         {
           "f": "5.0.0",
@@ -37072,6 +37381,17 @@
           "enabled": true
         },
         {
+          "f": "11.0.100",
+          "lang": "C#;Visual Basic",
+          "id": "CA1517",
+          "title": "Use \u0027ReadOnlySpan\u003CT\u003E\u0027 or \u0027ReadOnlyMemory\u003CT\u003E\u0027 instead of \u0027Span\u003CT\u003E\u0027 or \u0027Memory\u003CT\u003E\u0027",
+          "desc": "Using \u0027ReadOnlySpan\u003CT\u003E\u0027 or \u0027ReadOnlyMemory\u003CT\u003E\u0027 instead of \u0027Span\u003CT\u003E\u0027 or \u0027Memory\u003CT\u003E\u0027 for parameters that are not written to can prevent errors, convey intent more clearly, and may improve performance.",
+          "url": "https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1517",
+          "tags": "Telemetry;EnabledRuleInAggressiveMode",
+          "level": "Info",
+          "enabled": true
+        },
+        {
           "f": "5.0.0",
           "lang": "C#;Visual Basic",
           "id": "CA1700",
@@ -37461,7 +37781,7 @@
           "lang": "C#;Visual Basic",
           "id": "CA1830",
           "title": "Prefer strongly-typed Append and Insert method overloads on StringBuilder",
-          "desc": "StringBuilder.Append and StringBuilder.Insert provide overloads for multiple types beyond System.String.  When possible, prefer the strongly-typed overloads over using ToString() and the string-based overload.",
+          "desc": "StringBuilder.Append and StringBuilder.Insert provide overloads for multiple types beyond System.String.  When possible, prefer the strongly-typed overloads over using ToString() and the string-based overload. Additionally, prefer Append(char, int) over Append(new string(char, int)).",
           "url": "https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1830",
           "tags": "Telemetry;EnabledRuleInAggressiveMode",
           "level": "Info",
@@ -37962,6 +38282,28 @@
           "enabled": true
         },
         {
+          "f": "11.0.100",
+          "lang": "C#;Visual Basic",
+          "id": "CA1876",
+          "title": "Do not use \u0027AsParallel\u0027 in \u0027foreach\u0027",
+          "desc": "Using \u0027AsParallel()\u0027 directly in a \u0027foreach\u0027 loop has no effect. The \u0027foreach\u0027 statement iterates serially through the collection regardless. To parallelize LINQ operations, call \u0027AsParallel()\u0027 earlier in the query chain before other LINQ operators. To parallelize the loop itself, use \u0027Parallel.ForEach\u0027 instead.",
+          "url": "https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1876",
+          "tags": "Telemetry;EnabledRuleInAggressiveMode",
+          "level": "Info",
+          "enabled": true
+        },
+        {
+          "f": "11.0.100",
+          "lang": "C#;Visual Basic",
+          "id": "CA1877",
+          "title": "Collapse consecutive Path.Combine or Path.Join operations",
+          "desc": "When multiple Path.Combine or Path.Join operations are nested, they can be collapsed into a single operation for better performance and readability.",
+          "url": "https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca1877",
+          "tags": "Telemetry;EnabledRuleInAggressiveMode",
+          "level": "Info",
+          "enabled": true
+        },
+        {
           "f": "5.0.0",
           "lang": "C#;Visual Basic",
           "id": "CA2000",
@@ -38178,6 +38520,39 @@
           "tags": "Telemetry;EnabledRuleInAggressiveMode",
           "level": "Warning",
           "enabled": false
+        },
+        {
+          "f": "11.0.100",
+          "lang": "C#;Visual Basic",
+          "id": "CA2026",
+          "title": "Prefer JsonElement.Parse over JsonDocument.Parse().RootElement",
+          "desc": "JsonDocument implements IDisposable and needs to be properly disposed. When only the RootElement is needed, prefer JsonElement.Parse which doesn\u0027t require disposal.",
+          "url": "https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca2026",
+          "tags": "Telemetry;EnabledRuleInAggressiveMode",
+          "level": "Info",
+          "enabled": true
+        },
+        {
+          "f": "11.0.100",
+          "lang": "C#;Visual Basic",
+          "id": "CA2027",
+          "title": "Cancel Task.Delay after Task.WhenAny completes",
+          "desc": "When Task.Delay is used with Task.WhenAny to implement a timeout, the timer created by Task.Delay continues to run even after WhenAny completes, wasting resources. If your target framework supports Task.WaitAsync, use that instead as it has built-in timeout support without leaving timers running. Otherwise, pass a CancellationToken to Task.Delay that can be canceled when the operation completes.",
+          "url": "https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca2027",
+          "tags": "Telemetry;EnabledRuleInAggressiveMode",
+          "level": "Info",
+          "enabled": true
+        },
+        {
+          "f": "11.0.100",
+          "lang": "C#;Visual Basic",
+          "id": "CA2028",
+          "title": "Avoid redundant \u0027Regex.IsMatch\u0027 call before \u0027Regex.Match\u0027",
+          "desc": "When \u0027Regex.IsMatch\u0027 is used to check for a match and then \u0027Regex.Match\u0027 is called with the same arguments, the regular expression is evaluated twice. Call \u0027Regex.Match\u0027 once and check \u0027Match.Success\u0027 to avoid redundant work.",
+          "url": "https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca2028",
+          "tags": "Telemetry;EnabledRuleInAggressiveMode",
+          "level": "Info",
+          "enabled": true
         },
         {
           "f": "5.0.0",
@@ -38747,6 +39122,17 @@
           "title": "File-based program entry point should start with \u0027#!\u0027",
           "desc": "When a file-based program consists of multiple files, the entry point file should start with a shebang (\u0027#!\u0027) line to clearly distinguish it from other included files.",
           "url": "https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca2266",
+          "tags": "Telemetry;EnabledRuleInAggressiveMode",
+          "level": "Warning",
+          "enabled": true
+        },
+        {
+          "f": "11.0.100",
+          "lang": "C#",
+          "id": "CA2267",
+          "title": "Quote whitespace in file-based program directive values",
+          "desc": "Before quoting was supported, whitespace in a file-based program \u0027#:\u0027 directive value was taken literally. That form still works but is deprecated; wrap values that contain whitespace in double quotes so they are parsed unambiguously.",
+          "url": "https://learn.microsoft.com/dotnet/fundamentals/code-analysis/quality-rules/ca2267",
           "tags": "Telemetry;EnabledRuleInAggressiveMode",
           "level": "Warning",
           "enabled": true
@@ -39741,7 +40127,7 @@
     },
     {
       "id": "Microsoft.CodeAnalysis.VisualBasic",
-      "v": "5.9.0",
+      "v": "5.12.0",
       "rules": [
         {
           "f": "5.3.0",
@@ -55163,7 +55549,7 @@
     },
     {
       "id": "Microsoft.CodeAnalysis.VisualBasic.CodeStyle",
-      "v": "5.9.0",
+      "v": "5.12.0",
       "rules": [
         {
           "f": "4.7.0",
@@ -55178,6 +55564,7 @@
         },
         {
           "f": "3.8.0",
+          "v": "5.9.0",
           "lang": "Visual Basic",
           "id": "IDE0001",
           "title": "Simplify name",
@@ -55189,6 +55576,7 @@
         },
         {
           "f": "3.8.0",
+          "v": "5.9.0",
           "lang": "Visual Basic",
           "id": "IDE0002",
           "title": "Simplify member access",
@@ -55200,6 +55588,7 @@
         },
         {
           "f": "3.8.0",
+          "v": "5.9.0",
           "lang": "Visual Basic",
           "id": "IDE0003",
           "title": "Name can be simplified",
@@ -55373,6 +55762,7 @@
           "lang": "Visual Basic",
           "id": "IDE0043",
           "title": "Invalid format string",
+          "url": "https://learn.microsoft.com/dotnet/fundamentals/code-analysis/style-rules/ide0043",
           "tags": "EnforceOnBuild_HighlyRecommended",
           "level": "Info",
           "enabled": true
@@ -55684,7 +56074,7 @@
     },
     {
       "id": "Microsoft.EntityFrameworkCore.Analyzers",
-      "v": "10.0.12",
+      "v": "11.0.0",
       "rules": [
         {
           "f": "2.1.0",
@@ -55722,19 +56112,29 @@
           "tags": null,
           "level": "Warning",
           "enabled": true
+        },
+        {
+          "f": "11.0.0",
+          "lang": "C#",
+          "id": "EF1004",
+          "title": "Avoid using \u0027ToAsyncEnumerable\u0027 on an \u0027IQueryable\u0027.",
+          "tags": null,
+          "level": "Warning",
+          "enabled": true
         }
       ]
     },
     {
       "id": "Microsoft.ServiceHub.Analyzers",
-      "v": "4.8.55",
+      "v": "4.11.183",
       "rules": [
         {
           "f": "2.4.227",
           "lang": "C#;Visual Basic",
           "id": "ISB001",
           "title": "Dispose of proxies",
-          "url": "https://github.com/microsoft/vs-servicehub/blob/3dea076c906d47f98364e1f99f1e864637c24e48/doc/analyzers/ISB001.md",
+          "desc": "This typically takes the form of \u0022({0} as IDisposable)?.Dispose();\u0022.",
+          "url": "https://github.com/microsoft/vs-servicehub/blob/07b00238b5bac456d1be3c05543f4b20eef7738a/doc/analyzers/ISB001.md",
           "tags": null,
           "level": "Error",
           "enabled": true
@@ -55745,7 +56145,7 @@
           "id": "ISB002",
           "title": "Avoid storing rentals in fields",
           "desc": "Only use rentals as a local variable inside an async method and dispose the rental when done. If you need to store proxies for longer than the duration of an async method, use IServiceBroker instead.",
-          "url": "https://github.com/microsoft/vs-servicehub/blob/3dea076c906d47f98364e1f99f1e864637c24e48/doc/analyzers/ISB002.md",
+          "url": "https://github.com/microsoft/vs-servicehub/blob/07b00238b5bac456d1be3c05543f4b20eef7738a/doc/analyzers/ISB002.md",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -55756,34 +56156,45 @@
           "id": "ISB003",
           "title": "Exported brokered service validity",
           "desc": "Classes attributed with ExportBrokeredServiceAttribute must implement IExportedBrokeredService.",
-          "url": "https://github.com/microsoft/vs-servicehub/blob/3dea076c906d47f98364e1f99f1e864637c24e48/doc/analyzers/ISB003.md",
+          "url": "https://github.com/microsoft/vs-servicehub/blob/07b00238b5bac456d1be3c05543f4b20eef7738a/doc/analyzers/ISB003.md",
           "tags": null,
           "level": "Error",
           "enabled": true
         },
         {
           "f": "4.7.36",
-          "lang": "Visual Basic",
+          "lang": "C#;Visual Basic",
           "id": "ISB004",
           "title": "Optional interfaces must be implemented",
           "desc": "Exported brokered services may declare optional interfaces that they support, but these must actually be implemented by the brokered service.",
-          "url": "https://github.com/microsoft/vs-servicehub/blob/3dea076c906d47f98364e1f99f1e864637c24e48/doc/analyzers/ISB004.md",
+          "url": "https://github.com/microsoft/vs-servicehub/blob/07b00238b5bac456d1be3c05543f4b20eef7738a/doc/analyzers/ISB004.md",
           "tags": null,
           "level": "Error",
+          "enabled": true
+        },
+        {
+          "f": "4.11.109",
+          "lang": "C#;Visual Basic",
+          "id": "ISB005",
+          "title": "Configure RpcTargetMetadata on creation",
+          "desc": "Invoke WithRpcTargetMetadata somewhere in the overall expression that creates a ServiceJsonRpcPolyTypeDescriptor. Otherwise, if the descriptor is used on the service side to attach RPC to a target object, it will fail at runtime because no RpcTargetMetadata was configured.",
+          "url": "https://github.com/microsoft/vs-servicehub/blob/07b00238b5bac456d1be3c05543f4b20eef7738a/doc/analyzers/ISB005.md",
+          "tags": null,
+          "level": "Warning",
           "enabled": true
         }
       ]
     },
     {
       "id": "Microsoft.VisualStudio.SDK.Analyzers",
-      "v": "17.7.122",
+      "v": "17.7.179",
       "rules": [
         {
           "f": "15.6.73",
           "lang": "C#",
           "id": "VSSDK001",
           "title": "Derive from AsyncPackage",
-          "url": "https://github.com/Microsoft/VSSDK-Analyzers/blob/main/doc/VSSDK001.md",
+          "url": "https://microsoft.github.io/vssdk-analyzers/analyzers/VSSDK001.html",
           "tags": null,
           "level": "Info",
           "enabled": true
@@ -55793,7 +56204,7 @@
           "lang": "C#",
           "id": "VSSDK002",
           "title": "PackageRegistration matches Package",
-          "url": "https://github.com/Microsoft/VSSDK-Analyzers/blob/main/doc/VSSDK002.md",
+          "url": "https://microsoft.github.io/vssdk-analyzers/analyzers/VSSDK002.html",
           "tags": null,
           "level": "Error",
           "enabled": true
@@ -55803,7 +56214,7 @@
           "lang": "C#",
           "id": "VSSDK003",
           "title": "Support async tool windows",
-          "url": "https://github.com/Microsoft/VSSDK-Analyzers/blob/main/doc/VSSDK003.md",
+          "url": "https://microsoft.github.io/vssdk-analyzers/analyzers/VSSDK003.html",
           "tags": null,
           "level": "Info",
           "enabled": true
@@ -55813,7 +56224,7 @@
           "lang": "C#",
           "id": "VSSDK004",
           "title": "Use BackgroundLoad flag in ProvideAutoLoad attribute for asynchronous auto load",
-          "url": "https://github.com/Microsoft/VSSDK-Analyzers/blob/main/doc/VSSDK004.md",
+          "url": "https://microsoft.github.io/vssdk-analyzers/analyzers/VSSDK004.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -55823,7 +56234,7 @@
           "lang": "C#",
           "id": "VSSDK005",
           "title": "Avoid instantiating JoinableTaskContext",
-          "url": "https://github.com/Microsoft/VSSDK-Analyzers/blob/main/doc/VSSDK005.md",
+          "url": "https://microsoft.github.io/vssdk-analyzers/analyzers/VSSDK005.html",
           "tags": null,
           "level": "Error",
           "enabled": true
@@ -55833,7 +56244,7 @@
           "lang": "C#",
           "id": "VSSDK006",
           "title": "Check services exist",
-          "url": "https://github.com/Microsoft/VSSDK-Analyzers/blob/main/doc/VSSDK006.md",
+          "url": "https://microsoft.github.io/vssdk-analyzers/analyzers/VSSDK006.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -55844,7 +56255,7 @@
           "id": "VSSDK007",
           "title": "ThreadHelper.JoinableTaskFactory.RunAsync",
           "desc": "ThreadHelper.JoinableTaskFactory.RunAsync is not safe to use for fire-and-forget tasks inside Visual Studio. Either await/join the JoinableTask, or use the JoinableTaskFactory instance from AsyncPackage or ToolkitThreadHelper.",
-          "url": "https://github.com/Microsoft/VSSDK-Analyzers/blob/main/doc/VSSDK007.md",
+          "url": "https://microsoft.github.io/vssdk-analyzers/analyzers/VSSDK007.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -55854,20 +56265,53 @@
           "lang": "C#",
           "id": "VSSDK008",
           "title": "Avoid UI thread affinity in MEF Part construction",
-          "url": "https://github.com/Microsoft/VSSDK-Analyzers/blob/main/doc/VSSDK008.md",
+          "url": "https://microsoft.github.io/vssdk-analyzers/analyzers/VSSDK008.html",
           "tags": null,
           "level": "Warning",
+          "enabled": true
+        },
+        {
+          "f": "17.7.161",
+          "lang": "C#",
+          "id": "VSSDK009",
+          "title": "Use approved VsTaskRunContext values with VsTaskLibraryHelper",
+          "desc": "VsTaskLibraryHelper.StartOnIdle and priority-related VsTaskLibraryHelper helpers should use VsTaskRunContext.UIThreadBackgroundPriority, VsTaskRunContext.UIThreadIdlePriority, or VsTaskRunContext.UIThreadNormalPriority.",
+          "url": "https://microsoft.github.io/vssdk-analyzers/analyzers/VSSDK009.html",
+          "tags": null,
+          "level": "Error",
+          "enabled": true
+        },
+        {
+          "f": "17.7.179",
+          "lang": "C#",
+          "id": "VSSDK010",
+          "title": "Remove unnecessary ProvideAutoLoad attribute",
+          "desc": "A package that only provides registration attributes does not need to be automatically loaded.",
+          "url": "https://microsoft.github.io/vssdk-analyzers/analyzers/VSSDK010.html",
+          "tags": null,
+          "level": "Warning",
+          "enabled": true
+        },
+        {
+          "f": "17.7.179",
+          "lang": "C#",
+          "id": "VSSDK012",
+          "title": "Use the latest VisualStudioServices version",
+          "desc": "Use the latest VisualStudioServices version available in the referenced Visual Studio SDK to benefit from the latest service functionality and performance improvements.",
+          "url": "https://microsoft.github.io/vssdk-analyzers/analyzers/VSSDK012.html",
+          "tags": null,
+          "level": "Info",
           "enabled": true
         }
       ]
     },
     {
       "id": "Microsoft.VisualStudio.Threading.Analyzers",
-      "v": "18.7.23",
+      "v": "18.12.1",
       "rules": [
         {
           "f": "15.0.240",
-          "lang": "Visual Basic",
+          "lang": "C#;Visual Basic",
           "id": "VSTHRD001",
           "title": "Avoid legacy thread switching APIs",
           "url": "https://microsoft.github.io/vs-threading/analyzers/VSTHRD001.html",
@@ -55897,7 +56341,7 @@
         },
         {
           "f": "15.8.122",
-          "lang": "Visual Basic",
+          "lang": "C#;Visual Basic",
           "id": "VSTHRD004",
           "title": "Await SwitchToMainThreadAsync",
           "url": "https://microsoft.github.io/vs-threading/analyzers/VSTHRD004.html",
@@ -55917,7 +56361,7 @@
         },
         {
           "f": "15.0.240",
-          "lang": "Visual Basic",
+          "lang": "C#;Visual Basic",
           "id": "VSTHRD011",
           "title": "Use AsyncLazy\u003CT\u003E",
           "url": "https://microsoft.github.io/vs-threading/analyzers/VSTHRD011.html",
@@ -55927,10 +56371,20 @@
         },
         {
           "f": "15.0.240",
-          "lang": "Visual Basic",
+          "lang": "C#;Visual Basic",
           "id": "VSTHRD012",
           "title": "Provide JoinableTaskFactory where allowed",
           "url": "https://microsoft.github.io/vs-threading/analyzers/VSTHRD012.html",
+          "tags": null,
+          "level": "Warning",
+          "enabled": true
+        },
+        {
+          "f": "18.7.139",
+          "lang": "C#",
+          "id": "VSTHRD013",
+          "title": "Apply CompletedTaskAttribute only to immutable members",
+          "url": "https://microsoft.github.io/vs-threading/analyzers/VSTHRD013.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -55987,7 +56441,7 @@
         },
         {
           "f": "15.0.240",
-          "lang": "Visual Basic",
+          "lang": "C#;Visual Basic",
           "id": "VSTHRD105",
           "title": "Avoid method overloads that assume TaskScheduler.Current",
           "url": "https://microsoft.github.io/vs-threading/analyzers/VSTHRD105.html",
@@ -56017,7 +56471,7 @@
         },
         {
           "f": "15.5.24",
-          "lang": "Visual Basic",
+          "lang": "C#;Visual Basic",
           "id": "VSTHRD108",
           "title": "Assert thread affinity unconditionally",
           "url": "https://microsoft.github.io/vs-threading/analyzers/VSTHRD108.html",
@@ -56027,7 +56481,7 @@
         },
         {
           "f": "15.8.122",
-          "lang": "Visual Basic",
+          "lang": "C#;Visual Basic",
           "id": "VSTHRD109",
           "title": "Switch instead of assert in async methods",
           "url": "https://microsoft.github.io/vs-threading/analyzers/VSTHRD109.html",
@@ -56037,7 +56491,7 @@
         },
         {
           "f": "15.8.122",
-          "lang": "Visual Basic",
+          "lang": "C#;Visual Basic",
           "id": "VSTHRD110",
           "title": "Observe result of async calls",
           "url": "https://microsoft.github.io/vs-threading/analyzers/VSTHRD110.html",
@@ -56057,7 +56511,7 @@
         },
         {
           "f": "16.7.40",
-          "lang": "Visual Basic",
+          "lang": "C#;Visual Basic",
           "id": "VSTHRD112",
           "title": "Implement System.IAsyncDisposable",
           "desc": "The System.IAsyncDisposable interface is defined in the Microsoft.Bcl.AsyncInterfaces NuGet package.",
@@ -56079,7 +56533,7 @@
         },
         {
           "f": "16.7.40",
-          "lang": "Visual Basic",
+          "lang": "C#;Visual Basic",
           "id": "VSTHRD114",
           "title": "Avoid returning a null Task",
           "url": "https://microsoft.github.io/vs-threading/analyzers/VSTHRD114.html",
@@ -56098,6 +56552,26 @@
           "enabled": true
         },
         {
+          "f": "18.7.139",
+          "lang": "C#;Visual Basic",
+          "id": "VSTHRD116",
+          "title": "Use ThreadStaticAttribute only with static fields",
+          "url": "https://microsoft.github.io/vs-threading/analyzers/VSTHRD116.html",
+          "tags": null,
+          "level": "Warning",
+          "enabled": true
+        },
+        {
+          "f": "18.7.139",
+          "lang": "C#;Visual Basic",
+          "id": "VSTHRD117",
+          "title": "Avoid initialization of ThreadStatic fields in a type initializer",
+          "url": "https://microsoft.github.io/vs-threading/analyzers/VSTHRD117.html",
+          "tags": null,
+          "level": "Warning",
+          "enabled": true
+        },
+        {
           "f": "15.0.240",
           "lang": "C#;Visual Basic",
           "id": "VSTHRD200",
@@ -56105,6 +56579,16 @@
           "url": "https://microsoft.github.io/vs-threading/analyzers/VSTHRD200.html",
           "tags": null,
           "level": "Warning",
+          "enabled": true
+        },
+        {
+          "f": "18.7.139",
+          "lang": "C#",
+          "id": "VSTHRD202",
+          "title": "Remove unnecessary async state machine",
+          "url": "https://microsoft.github.io/vs-threading/analyzers/VSTHRD202.html",
+          "tags": null,
+          "level": "Info",
           "enabled": true
         }
       ]
@@ -58955,7 +59439,7 @@
     },
     {
       "id": "Philips.CodeAnalysis.MaintainabilityAnalyzers",
-      "v": "2.0.0",
+      "v": "2.2.0",
       "rules": [
         {
           "f": "1.0.1",
@@ -58963,6 +59447,7 @@
           "id": "PH2001",
           "title": "Avoid empty Summary XML comments",
           "desc": "Summary XML comments for classes, methods, etc. must be useful or non-existent.",
+          "url": "https://github.com/philips-software/roslyn-analyzers/blob/main/Documentation/Diagnostics/PH2001.md",
           "tags": null,
           "level": "Error",
           "enabled": true
@@ -59006,6 +59491,7 @@
           "id": "PH2026",
           "title": "SuppressMessage not allowed",
           "desc": "SuppressMessage results in violations of codified coding guidelines.",
+          "url": "https://github.com/philips-software/roslyn-analyzers/blob/main/Documentation/Diagnostics/PH2026.md",
           "tags": null,
           "level": "Error",
           "enabled": true
@@ -59114,6 +59600,7 @@
           "id": "PH2045",
           "title": "Avoid static classes",
           "desc": "Static Classes are not easily mockable. Avoid them so that your code is Unit Testable.",
+          "url": "https://github.com/philips-software/roslyn-analyzers/blob/main/Documentation/Diagnostics/PH2045.md",
           "tags": null,
           "level": "Error",
           "enabled": true
@@ -59156,6 +59643,7 @@
           "id": "PH2061",
           "title": "Enforce Regions",
           "desc": "Given member doesn\u0027t belong to region {0}. Change the method\u0027s location to its correct region",
+          "url": "https://github.com/philips-software/roslyn-analyzers/blob/main/Documentation/Diagnostics/PH2061.md",
           "tags": null,
           "level": "Error",
           "enabled": true
@@ -59166,6 +59654,7 @@
           "id": "PH2064",
           "title": "Enforce Non Duplicate Regions",
           "desc": "A Class cannot have regions of the same name",
+          "url": "https://github.com/philips-software/roslyn-analyzers/blob/main/Documentation/Diagnostics/PH2064.md",
           "tags": null,
           "level": "Error",
           "enabled": true
@@ -59176,6 +59665,7 @@
           "id": "PH2065",
           "title": "Members location relative to regions (Enforce Region Analyzer).",
           "desc": "Member\u0027s location relative to region {0} should be verified. Implement the check in enforce region analyer",
+          "url": "https://github.com/philips-software/roslyn-analyzers/blob/main/Documentation/Diagnostics/PH2065.md",
           "tags": null,
           "level": "Info",
           "enabled": true
@@ -59196,6 +59686,7 @@
           "id": "PH2067",
           "title": "Don\u0027t nest string.Format (or similar) methods",
           "desc": "Don\u0027t nest string.Format (or similar) methods",
+          "url": "https://github.com/philips-software/roslyn-analyzers/blob/main/Documentation/Diagnostics/PH2067.md",
           "tags": null,
           "level": "Error",
           "enabled": true
@@ -59217,6 +59708,7 @@
           "id": "PH2069",
           "title": "Don\u0027t call string.Format unnecessarily",
           "desc": "Don\u0027t call string.Format unnecessarily",
+          "url": "https://github.com/philips-software/roslyn-analyzers/blob/main/Documentation/Diagnostics/PH2069.md",
           "tags": null,
           "level": "Error",
           "enabled": true
@@ -59271,6 +59763,7 @@
           "id": "PH2075",
           "title": "The assembly_version specified in the EditorConfig is invalid.",
           "desc": "AssemblyVersion breaks compatibility.  If intentional, specify dotnet_code_quality.PH2075.assembly_version in EditorConfig.",
+          "url": "https://github.com/philips-software/roslyn-analyzers/blob/main/Documentation/Diagnostics/PH2075.md",
           "tags": null,
           "level": "Error",
           "enabled": true
@@ -59303,6 +59796,7 @@
           "id": "PH2079",
           "title": "Specify the namespace prefix in the .editorconfig file",
           "desc": "Please specify the namespace prefix in the .editorconfig file Eg. dotnet_code_quality.PH2079.namespace_prefix = [OrganizationName].[ProductName]",
+          "url": "https://github.com/philips-software/roslyn-analyzers/blob/main/Documentation/Diagnostics/PH2079.md",
           "tags": null,
           "level": "Error",
           "enabled": true
@@ -59379,6 +59873,7 @@
           "id": "PH2086",
           "title": "Avoid Task.Result",
           "desc": "To avoid deadlocks, methods may not call Result on a Task.",
+          "url": "https://github.com/philips-software/roslyn-analyzers/blob/main/Documentation/Diagnostics/PH2086.md",
           "tags": null,
           "level": "Error",
           "enabled": true
@@ -59389,6 +59884,7 @@
           "id": "PH2087",
           "title": "Do not use spaces in file names.",
           "desc": "Space in filename/ path.",
+          "url": "https://github.com/philips-software/roslyn-analyzers/blob/main/Documentation/Diagnostics/PH2087.md",
           "tags": null,
           "level": "Error",
           "enabled": true
@@ -59399,6 +59895,7 @@
           "id": "PH2088",
           "title": "Path too long, make smaller to avoid $MAX_RELATIVE_PATH_LENGTH limit.",
           "desc": "Too long path.",
+          "url": "https://github.com/philips-software/roslyn-analyzers/blob/main/Documentation/Diagnostics/PH2088.md",
           "tags": null,
           "level": "Error",
           "enabled": true
@@ -59420,6 +59917,7 @@
           "id": "PH2090",
           "title": "Log caught exceptions setup",
           "desc": "This analyzer requires additional configuration in the .editorconfig or \u003CAdditionalFiles\u003E element.",
+          "url": "https://github.com/philips-software/roslyn-analyzers/blob/main/Documentation/Diagnostics/PH2090.md",
           "tags": null,
           "level": "Error",
           "enabled": false
@@ -59441,6 +59939,7 @@
           "id": "PH2092",
           "title": "Limit the number of clauses in a condition",
           "desc": "Limit the number of clauses in a condition",
+          "url": "https://github.com/philips-software/roslyn-analyzers/blob/main/Documentation/Diagnostics/PH2092.md",
           "tags": null,
           "level": "Error",
           "enabled": false
@@ -59462,6 +59961,7 @@
           "id": "PH2094",
           "title": "Prefer tuple field names over generic item1, item2, etc",
           "desc": "For readability use the name provided for this field, not a generic field name",
+          "url": "https://github.com/philips-software/roslyn-analyzers/blob/main/Documentation/Diagnostics/PH2094.md",
           "tags": null,
           "level": "Error",
           "enabled": true
@@ -59483,6 +59983,7 @@
           "id": "PH2097",
           "title": "Avoid empty statement blocks",
           "desc": "Avoid empty statement blocks",
+          "url": "https://github.com/philips-software/roslyn-analyzers/blob/main/Documentation/Diagnostics/PH2097.md",
           "tags": null,
           "level": "Error",
           "enabled": true
@@ -59493,6 +59994,7 @@
           "id": "PH2098",
           "title": "Avoid empty catch blocks",
           "desc": "Avoid empty catch blocks",
+          "url": "https://github.com/philips-software/roslyn-analyzers/blob/main/Documentation/Diagnostics/PH2098.md",
           "tags": null,
           "level": "Error",
           "enabled": true
@@ -59525,6 +60027,7 @@
           "id": "PH2102",
           "title": "Documentation text should add value",
           "desc": "Summary XML comments for classes, methods, etc. must add more information then just repeating its name.",
+          "url": "https://github.com/philips-software/roslyn-analyzers/blob/main/Documentation/Diagnostics/PH2102.md",
           "tags": null,
           "level": "Error",
           "enabled": true
@@ -59557,6 +60060,7 @@
           "id": "PH2105",
           "title": "Align number of \u002B and - operators.",
           "desc": "Overload the - operator, when you overload the \u002B operator, as they are often used in combination with each other.",
+          "url": "https://github.com/philips-software/roslyn-analyzers/blob/main/Documentation/Diagnostics/PH2105.md",
           "tags": null,
           "level": "Error",
           "enabled": false
@@ -59567,6 +60071,7 @@
           "id": "PH2106",
           "title": "Align number of * and / operators.",
           "desc": "Overload the / operator, when you overload the * operator, as they are often used in combination with each other.",
+          "url": "https://github.com/philips-software/roslyn-analyzers/blob/main/Documentation/Diagnostics/PH2106.md",
           "tags": null,
           "level": "Error",
           "enabled": false
@@ -59577,6 +60082,7 @@
           "id": "PH2107",
           "title": "Align number of \u003E and \u003C operators.",
           "desc": "Overload the \u003C operator, when you overload the \u003E operator, as they are often used in combination with each other.",
+          "url": "https://github.com/philips-software/roslyn-analyzers/blob/main/Documentation/Diagnostics/PH2107.md",
           "tags": null,
           "level": "Error",
           "enabled": false
@@ -59587,6 +60093,7 @@
           "id": "PH2108",
           "title": "Align number of \u003E= and \u003C= operators.",
           "desc": "Overload the \u003C= operator, when you overload the \u003E= operator, as they are often used in combination with each other.",
+          "url": "https://github.com/philips-software/roslyn-analyzers/blob/main/Documentation/Diagnostics/PH2108.md",
           "tags": null,
           "level": "Error",
           "enabled": false
@@ -59597,6 +60104,7 @@
           "id": "PH2109",
           "title": "Align number of \u003E\u003E and \u003C\u003C operators.",
           "desc": "Overload the \u003C\u003C operator, when you overload the \u003E\u003E operator, as they are often used in combination with each other.",
+          "url": "https://github.com/philips-software/roslyn-analyzers/blob/main/Documentation/Diagnostics/PH2109.md",
           "tags": null,
           "level": "Error",
           "enabled": false
@@ -59607,6 +60115,7 @@
           "id": "PH2110",
           "title": "Align number of \u002B\u002B and -- operators.",
           "desc": "Overload the -- operator, when you overload the \u002B\u002B operator, as they are often used in combination with each other.",
+          "url": "https://github.com/philips-software/roslyn-analyzers/blob/main/Documentation/Diagnostics/PH2110.md",
           "tags": null,
           "level": "Error",
           "enabled": false
@@ -59650,6 +60159,7 @@
           "id": "PH2114",
           "title": "Avoid empty statements",
           "desc": "Avoid empty statements",
+          "url": "https://github.com/philips-software/roslyn-analyzers/blob/main/Documentation/Diagnostics/PH2114.md",
           "tags": null,
           "level": "Error",
           "enabled": false
@@ -59715,6 +60225,7 @@
           "id": "PH2120",
           "title": "Document thrown exceptions",
           "desc": "Be clear to your callers what exception can be thrown from your method by mentioning each of them in an \u003Cexception\u003E element in the documentation of the method.",
+          "url": "https://github.com/philips-software/roslyn-analyzers/blob/main/Documentation/Diagnostics/PH2120.md",
           "tags": null,
           "level": "Error",
           "enabled": false
@@ -59725,6 +60236,7 @@
           "id": "PH2121",
           "title": "Throw only informational exceptions",
           "desc": "Specify context to a thrown exception, by using a constructor overload that sets the Message property.",
+          "url": "https://github.com/philips-software/roslyn-analyzers/blob/main/Documentation/Diagnostics/PH2121.md",
           "tags": null,
           "level": "Error",
           "enabled": false
@@ -59768,6 +60280,7 @@
           "id": "PH2125",
           "title": "Align number of \u002B and == operators.",
           "desc": "Overload the == operator, when you overload the \u002B operator, as they are often used in combination with each other.",
+          "url": "https://github.com/philips-software/roslyn-analyzers/blob/main/Documentation/Diagnostics/PH2125.md",
           "tags": null,
           "level": "Error",
           "enabled": false
@@ -59778,6 +60291,7 @@
           "id": "PH2126",
           "title": "Don\u0027t use parameters as temporary variables",
           "desc": "Don\u0027t use parameters as temporary variables, define a local variable instead.",
+          "url": "https://github.com/philips-software/roslyn-analyzers/blob/main/Documentation/Diagnostics/PH2126.md",
           "tags": null,
           "level": "Error",
           "enabled": false
@@ -59788,6 +60302,7 @@
           "id": "PH2127",
           "title": "Don\u0027t change loop variables",
           "desc": "Don\u0027t change loop variables, this gives unexpected loop iterations. Use continue and break instead.",
+          "url": "https://github.com/philips-software/roslyn-analyzers/blob/main/Documentation/Diagnostics/PH2127.md",
           "tags": null,
           "level": "Error",
           "enabled": false
@@ -59930,6 +60445,7 @@
           "id": "PH2141",
           "title": "Avoid empty regions",
           "desc": "Remove the empty region",
+          "url": "https://github.com/philips-software/roslyn-analyzers/blob/main/Documentation/Diagnostics/PH2141.md",
           "tags": null,
           "level": "Error",
           "enabled": true
@@ -60040,6 +60556,17 @@
           "title": "Avoid unnecessary parentheses in attributes",
           "desc": "Attributes without arguments should not have empty parentheses. For example: [TestClass()] =\u003E [TestClass]",
           "url": "https://github.com/philips-software/roslyn-analyzers/blob/main/Documentation/Diagnostics/PH2159.md",
+          "tags": null,
+          "level": "Error",
+          "enabled": false
+        },
+        {
+          "f": "2.2.0",
+          "lang": "C#",
+          "id": "PH2165",
+          "title": "Sort members into regions",
+          "desc": "Members should be grouped into the regions \u0027Non-Public Data Members\u0027, \u0027Non-Public Properties/Methods\u0027 and \u0027Public Interface\u0027. Test classes additionally use \u0027Test Methods\u0027, \u0027Test Mocks\u0027 and \u0027Test Classes\u0027.",
+          "url": "https://github.com/philips-software/roslyn-analyzers/blob/main/Documentation/Diagnostics/PH2165.md",
           "tags": null,
           "level": "Error",
           "enabled": false
@@ -60418,7 +60945,7 @@
     },
     {
       "id": "Qowaiv.Analyzers.CSharp",
-      "v": "2.6.1",
+      "v": "2.9.0",
       "rules": [
         {
           "f": "0.0.1",
@@ -60426,7 +60953,7 @@
           "id": "QW0001",
           "title": "Use a testable Time Provider",
           "desc": "For testability, the behavior of time providers should be adjustable under test. DateTime.Now, DateTime.UtcNow, and DateTime.Today lack this possibility.",
-          "url": "https://github.com/Qowaiv/qowaiv-analyzers/blob/main/rules/QW0001.md",
+          "url": "https://qowaiv.org/rules/QW0001.md",
           "tags": "Test",
           "level": "Warning",
           "enabled": true
@@ -60449,7 +60976,7 @@
           "id": "QW0003",
           "title": "Decorate pure functions",
           "desc": "To help the compiler and code analyzers determine the proper usage of pure functions.",
-          "url": "https://github.com/Qowaiv/qowaiv-analyzers/blob/main/rules/QW0003.md",
+          "url": "https://qowaiv.org/rules/QW0003.md",
           "tags": "Diagnostics;Contracts;Pure function",
           "level": "Warning",
           "enabled": false
@@ -60460,7 +60987,7 @@
           "id": "QW0004",
           "title": "Characters with Trojan Horse potential are not allowed",
           "desc": "When characters with Trojan Horse potential are found, they should be blocked to avoid security risks to the application.",
-          "url": "https://github.com/Qowaiv/qowaiv-analyzers/blob/main/rules/QW0004.md",
+          "url": "https://qowaiv.org/rules/QW0004.md",
           "tags": "Trojan;Unicode",
           "level": "Warning",
           "enabled": true
@@ -60471,7 +60998,7 @@
           "id": "QW0005",
           "title": "Seal concrete classes unless designed for inheritance",
           "desc": "Inheritance is one of the pillars of Object Oriented Programming. Designing a class to support inheritance however, is hard. As a consequence, it is considered a bad practice to unintentionally allowing a class to be inheritable.",
-          "url": "https://github.com/Qowaiv/qowaiv-analyzers/blob/main/rules/QW0005.md",
+          "url": "https://qowaiv.org/rules/QW0005.md",
           "tags": "Design",
           "level": "Warning",
           "enabled": true
@@ -60482,7 +61009,7 @@
           "id": "QW0006",
           "title": "Only unsealed concrete classes should be decorated as inheritable",
           "desc": "The inheritable attribute is only meant to be used on concrete classes.",
-          "url": "https://github.com/Qowaiv/qowaiv-analyzers/blob/main/rules/QW0006.md",
+          "url": "https://qowaiv.org/rules/QW0006.md",
           "tags": "Design",
           "level": "Warning",
           "enabled": true
@@ -60493,7 +61020,7 @@
           "id": "QW0007",
           "title": "Use file-scoped namespace declarations",
           "desc": "It reduces the number of braces in a file, and also eliminates the wasted horizontal space to the left of the class definition, since it no longer needs to be indented.",
-          "url": "https://github.com/Qowaiv/qowaiv-analyzers/blob/main/rules/QW0007.md",
+          "url": "https://qowaiv.org/rules/QW0007.md",
           "tags": "Design",
           "level": "Warning",
           "enabled": true
@@ -60504,7 +61031,7 @@
           "id": "QW0008",
           "title": "Define properties as not-nullable for types with a defined empty state",
           "desc": "Value types with an empty state do not benefit from adding nullability to it, because the nullable that has a value can still represent an empty state.",
-          "url": "https://github.com/Qowaiv/qowaiv-analyzers/blob/main/rules/QW0008.md",
+          "url": "https://qowaiv.org/rules/QW0008.md",
           "tags": "Design;SVO;Value Object;Single Value Object",
           "level": "Warning",
           "enabled": true
@@ -60515,7 +61042,7 @@
           "id": "QW0009",
           "title": "Define properties as not-nullable for enums with a defined none/empty value",
           "desc": "Enums with a none value do not benefit from adding nullability to it, because the nullable that has a value can still represent an none/empty state.",
-          "url": "https://github.com/Qowaiv/qowaiv-analyzers/blob/main/rules/QW0009.md",
+          "url": "https://qowaiv.org/rules/QW0009.md",
           "tags": "Design;Enum;Enumeration",
           "level": "Warning",
           "enabled": true
@@ -60526,7 +61053,7 @@
           "id": "QW0010",
           "title": "Use System.DateOnly instead of Qowaiv.Date",
           "desc": "The purpose of \u0060Qowaiv.Date\u0060 is to provide a date (only) alternative to DateTime. Since .NET 6.0, Microsoft provides DateOnly.",
-          "url": "https://github.com/Qowaiv/qowaiv-analyzers/blob/main/rules/QW0010.md",
+          "url": "https://qowaiv.org/rules/QW0010.md",
           "tags": "Design;SVO;Value Object;Single Value Object",
           "level": "Warning",
           "enabled": true
@@ -60537,7 +61064,7 @@
           "id": "QW0011",
           "title": "Define properties as immutables",
           "desc": "Immutable types (classes, interfaces, records, structs) have multiple advantages. To benefit from this, all properties should be defined as immutable.",
-          "url": "https://github.com/Qowaiv/qowaiv-analyzers/blob/main/rules/QW0011.md",
+          "url": "https://qowaiv.org/rules/QW0011.md",
           "tags": "Design;Immutability",
           "level": "Warning",
           "enabled": true
@@ -60548,7 +61075,7 @@
           "id": "QW0012",
           "title": "Use immutable types for properties",
           "desc": "Immutable types (classes, interfaces, records, structs) have multiple advantages. To benefit from this, the type of properties should be immutable.",
-          "url": "https://github.com/Qowaiv/qowaiv-analyzers/blob/main/rules/QW0012.md",
+          "url": "https://qowaiv.org/rules/QW0012.md",
           "tags": "Design;Immutability",
           "level": "Warning",
           "enabled": true
@@ -60559,7 +61086,7 @@
           "id": "QW0013",
           "title": "Use Qowaiv decimal rounding",
           "desc": "Both the extended functionality and the extension method are reasons to adopt Qowaiv decimal rounding.",
-          "url": "https://github.com/Qowaiv/qowaiv-analyzers/blob/main/rules/QW0013.md",
+          "url": "https://qowaiv.org/rules/QW0013.md",
           "tags": "Design;Readability",
           "level": "Warning",
           "enabled": true
@@ -60570,7 +61097,7 @@
           "id": "QW0014",
           "title": "Define global using statements separately",
           "desc": "For design and maintainability reasons, it is key that all global usings statements are grouped.",
-          "url": "https://github.com/Qowaiv/qowaiv-analyzers/blob/main/rules/QW0014.md",
+          "url": "https://qowaiv.org/rules/QW0014.md",
           "tags": "Design;Maintainability",
           "level": "Warning",
           "enabled": true
@@ -60581,7 +61108,7 @@
           "id": "QW0015",
           "title": "Define global using statements in single file",
           "desc": "For design and maintainability reasons, it is key that all global usings statements are grouped.",
-          "url": "https://github.com/Qowaiv/qowaiv-analyzers/blob/main/rules/QW0015.md",
+          "url": "https://qowaiv.org/rules/QW0015.md",
           "tags": "Design;Maintainability",
           "level": "Warning",
           "enabled": true
@@ -60592,7 +61119,7 @@
           "id": "QW0016",
           "title": "Prefer regular over positional properties",
           "desc": "The usage of positional properties, defined in a primary constructor, turns out to be cumbersome for public APIs. Therefor the use of regular properties is preferred in those cases.",
-          "url": "https://github.com/Qowaiv/qowaiv-analyzers/blob/main/rules/QW0016.md",
+          "url": "https://qowaiv.org/rules/QW0016.md",
           "tags": "Design;Maintainability",
           "level": "Warning",
           "enabled": true
@@ -60603,7 +61130,7 @@
           "id": "QW0017",
           "title": "Apply arithmetic operations on non-nullables only",
           "desc": ".NET allows arithmetic operations between nullable value types. The outcome will be null if any of the arguments turns out to be null, which can be confusing or a bug.",
-          "url": "https://github.com/Qowaiv/qowaiv-analyzers/blob/main/rules/QW0017.md",
+          "url": "https://qowaiv.org/rules/QW0017.md",
           "tags": "nullability;arithmetic",
           "level": "Warning",
           "enabled": true
@@ -60614,7 +61141,7 @@
           "id": "QW0018",
           "title": "Use Qowaiv.Clock.TimeProvider",
           "desc": "The purpose of \u0060Qowaiv.Time\u0060 is to provide a time (only) alternative to DateTime. Since .NET 6.0, Microsoft provides TimeOnly.",
-          "url": "https://github.com/Qowaiv/qowaiv-analyzers/blob/main/rules/QW0018.md",
+          "url": "https://qowaiv.org/rules/QW0018.md",
           "tags": "Design",
           "level": "Warning",
           "enabled": true
@@ -60625,7 +61152,7 @@
           "id": "QW0019",
           "title": "Prefer XML to LINQ over DOM",
           "desc": "With the introduction of LINQ (2008) Microsoft provided a new way of creating XML, using XDocument/XElement. Defacto, the use of XmlDocument/XmlElement has become obsolete since then.",
-          "url": "https://github.com/Qowaiv/qowaiv-analyzers/blob/main/rules/QW0019.md",
+          "url": "https://qowaiv.org/rules/QW0019.md",
           "tags": "Performance;Clarity;Obsolete",
           "level": "Warning",
           "enabled": true
@@ -60636,7 +61163,7 @@
           "id": "QW0020",
           "title": "Prefer System.Text.Json over Newtonsoft.Json",
           "desc": "Use System.Text.Json for JSON serialization as it is both faster, with a smaller memory footprint, and built-in in the .NET framework.",
-          "url": "https://github.com/Qowaiv/qowaiv-analyzers/blob/main/rules/QW0020.md",
+          "url": "https://qowaiv.org/rules/QW0020.md",
           "tags": "Performance;Clarity;Obsolete",
           "level": "Warning",
           "enabled": true
@@ -60647,7 +61174,7 @@
           "id": "QW0021",
           "title": "Use leading zeros to define date constants",
           "desc": "Date constants should comply to ISO 8601 to improve readability.",
-          "url": "https://github.com/Qowaiv/qowaiv-analyzers/blob/main/rules/QW0021.md",
+          "url": "https://qowaiv.org/rules/QW0021.md",
           "tags": "Clarity",
           "level": "Warning",
           "enabled": true
@@ -60658,7 +61185,7 @@
           "id": "QW0022",
           "title": "Use compliant GUID literals",
           "desc": "Non-compliant GUID literals will lead to runtime errors.",
-          "url": "https://github.com/Qowaiv/qowaiv-analyzers/blob/main/rules/QW0022.md",
+          "url": "https://qowaiv.org/rules/QW0022.md",
           "tags": "Bug",
           "level": "Error",
           "enabled": true
@@ -60669,7 +61196,7 @@
           "id": "QW0023",
           "title": "Provide GUID values",
           "desc": "Non-compliant GUID literals will lead to runtime errors.",
-          "url": "https://github.com/Qowaiv/qowaiv-analyzers/blob/main/rules/QW0023.md",
+          "url": "https://qowaiv.org/rules/QW0023.md",
           "tags": "Bug",
           "level": "Warning",
           "enabled": true
@@ -60680,7 +61207,7 @@
           "id": "QW0024",
           "title": "Create GUID\u0027s using Guid.Parse or Guid.Empty",
           "desc": "Non-compliant GUID literals will lead to runtime errors.",
-          "url": "https://github.com/Qowaiv/qowaiv-analyzers/blob/main/rules/QW0024.md",
+          "url": "https://qowaiv.org/rules/QW0024.md",
           "tags": "Bug",
           "level": "Warning",
           "enabled": true
@@ -60691,7 +61218,7 @@
           "id": "QW0025",
           "title": "Use compliant UUID literals",
           "desc": "Non-compliant UUID literals will lead to runtime errors.",
-          "url": "https://github.com/Qowaiv/qowaiv-analyzers/blob/main/rules/QW0025.md",
+          "url": "https://qowaiv.org/rules/QW0025.md",
           "tags": "Bug",
           "level": "Error",
           "enabled": true
@@ -60702,7 +61229,7 @@
           "id": "QW0026",
           "title": "Provide UUID values",
           "desc": "Non-compliant UUID literals will lead to runtime errors.",
-          "url": "https://github.com/Qowaiv/qowaiv-analyzers/blob/main/rules/QW0026.md",
+          "url": "https://qowaiv.org/rules/QW0026.md",
           "tags": "Bug",
           "level": "Warning",
           "enabled": true
@@ -60713,7 +61240,7 @@
           "id": "QW0027",
           "title": "Create UUID\u0027s using Uuid.Parse or Uuid.Empty",
           "desc": "Non-compliant UUID literals will lead to runtime errors.",
-          "url": "https://github.com/Qowaiv/qowaiv-analyzers/blob/main/rules/QW0027.md",
+          "url": "https://qowaiv.org/rules/QW0027.md",
           "tags": "Bug",
           "level": "Warning",
           "enabled": true
@@ -60724,7 +61251,7 @@
           "id": "QW0028",
           "title": "Prefer strongly typed identifiers over GUID",
           "desc": "To reduce primitive obsession, use strongly typed identifiers instead of GUID/UUID\u0027s.",
-          "url": "https://github.com/Qowaiv/qowaiv-analyzers/blob/main/rules/QW0028.md",
+          "url": "https://qowaiv.org/rules/QW0028.md",
           "tags": "primitive obsession;GUID;UUID;strongly typed;ID;identifier",
           "level": "Warning",
           "enabled": true
@@ -60735,7 +61262,7 @@
           "id": "QW0029",
           "title": "Prefer strongly typed identifiers over primitives",
           "desc": "To reduce primitive obsession, use strongly typed identifiers instead of primitives such as int\u0027s and string\u0027s.",
-          "url": "https://github.com/Qowaiv/qowaiv-analyzers/blob/main/rules/QW0029.md",
+          "url": "https://qowaiv.org/rules/QW0029.md",
           "tags": "primitive obsession;string;int;long;strongly typed;ID;identifier",
           "level": "Warning",
           "enabled": true
@@ -60746,8 +61273,30 @@
           "id": "QW0030",
           "title": "Prefer single value objects over data annotations",
           "desc": "To reduce primitive obsession, use single value objects instead of data annotations.",
-          "url": "https://github.com/Qowaiv/qowaiv-analyzers/blob/main/rules/QW0030.md",
+          "url": "https://qowaiv.org/rules/QW0030.md",
           "tags": "primitive obsession;SVO;Value Object;Single Value Object;data annotations",
+          "level": "Warning",
+          "enabled": true
+        },
+        {
+          "f": "2.7.0",
+          "lang": "C#",
+          "id": "QW0031",
+          "title": "Use formatted amount literals",
+          "desc": "Numeric literals used with \u0060Qowaiv.Financial.Amount\u0060 should use formatting for improved readability. This includes proper thousand separators and decimal places.",
+          "url": "https://qowaiv.org/rules/QW0031.md",
+          "tags": "Clarity",
+          "level": "Warning",
+          "enabled": true
+        },
+        {
+          "f": "2.8.0",
+          "lang": "C#",
+          "id": "QW0032",
+          "title": "Round converted double values",
+          "desc": "In .NET 11.0, the conversion from double to decimal is correctly rounded instead of being truncated to 15 significant digits. Values like 1.23 now convert to 1.229999999999999982236431606. This changed behavior should be evaluated case by case.",
+          "url": "https://qowaiv.org/rules/QW0032.md",
+          "tags": "Bug",
           "level": "Warning",
           "enabled": true
         },
@@ -60757,7 +61306,7 @@
           "id": "QW0100",
           "title": "Define only one Required attribute",
           "desc": "The compiler cannot enforce single usages for overridden implementations of the [Required] attribute, but would otherwise disallow it.",
-          "url": "https://github.com/Qowaiv/qowaiv-analyzers/blob/main/rules/QW0100.md",
+          "url": "https://qowaiv.org/rules/QW0100.md",
           "tags": "Data Annotations;AttributeUsage;Validation;RequiredAttribute",
           "level": "Warning",
           "enabled": true
@@ -60768,7 +61317,7 @@
           "id": "QW0101",
           "title": "Required attribute cannot invalidate value types",
           "desc": "The implementation of the Required attribute is to check if the value is not null. This is always true for non-nullable value types.",
-          "url": "https://github.com/Qowaiv/qowaiv-analyzers/blob/main/rules/QW0101.md",
+          "url": "https://qowaiv.org/rules/QW0101.md",
           "tags": "Data Annotations;Validation;RequiredAttribute",
           "level": "Warning",
           "enabled": true
@@ -60779,7 +61328,7 @@
           "id": "QW0102",
           "title": "Use compliant validation attributes",
           "desc": "Validation attributes are designed to validate certain member types. When applied on other types, this is invalid, and might even crash.",
-          "url": "https://github.com/Qowaiv/qowaiv-analyzers/blob/main/rules/QW0102.md",
+          "url": "https://qowaiv.org/rules/QW0102.md",
           "tags": "Data Annotations;Validation;ValidationAttribute",
           "level": "Warning",
           "enabled": true
@@ -60790,7 +61339,7 @@
           "id": "QW0103",
           "title": "Decorate validation attributes",
           "desc": "To ensure that validation attributes are only used on properties that can be validated, they should be decorated with the [Validates] attribute, so that QW0102 can enforce usage.",
-          "url": "https://github.com/Qowaiv/qowaiv-analyzers/blob/main/rules/QW0103.md",
+          "url": "https://qowaiv.org/rules/QW0103.md",
           "tags": "Data Annotations;Validation;ValidationAttribute",
           "level": "Warning",
           "enabled": true
@@ -60801,7 +61350,7 @@
           "id": "QW0104",
           "title": "Use validates attribute on validation attributes only",
           "desc": "The [Validates] attribute only has meaning when defined on a validation attribute.",
-          "url": "https://github.com/Qowaiv/qowaiv-analyzers/blob/main/rules/QW0104.md",
+          "url": "https://qowaiv.org/rules/QW0104.md",
           "tags": "Data Annotations;Validation;ValidationAttribute",
           "level": "Warning",
           "enabled": true
@@ -61727,7 +62276,7 @@
     },
     {
       "id": "Roslynator.Analyzers",
-      "v": "5.0.0",
+      "v": "5.0.1",
       "rules": [
         {
           "f": "1.2.0",
@@ -64970,7 +65519,7 @@
     },
     {
       "id": "Roslynator.CodeAnalysis.Analyzers",
-      "v": "5.0.0",
+      "v": "5.0.1",
       "rules": [
         {
           "f": "1.0.0",
@@ -65095,7 +65644,7 @@
     },
     {
       "id": "Roslynator.Formatting.Analyzers",
-      "v": "5.0.0",
+      "v": "5.0.1",
       "rules": [
         {
           "f": "1.0.0",
@@ -65962,7 +66511,7 @@
     },
     {
       "id": "SharpSource",
-      "v": "1.33.3",
+      "v": "1.33.4",
       "rules": [
         {
           "f": "0.1.0",
@@ -66648,7 +67197,7 @@
     },
     {
       "id": "SonarAnalyzer.CSharp",
-      "v": "10.35.0.4138",
+      "v": "10.38.0.16364",
       "rules": [
         {
           "f": "6.4.0.3347",
@@ -66934,7 +67483,7 @@
           "f": "6.4.0.3347",
           "lang": "C#",
           "id": "S1075",
-          "title": "URIs should not be hardcoded",
+          "title": "Paths to user home directories should not be hardcoded",
           "desc": "Hard-coding a URI makes it difficult to test a program for a variety of reasons:",
           "tags": "C#;MainSourceScope;SonarWay",
           "level": "Warning",
@@ -67076,7 +67625,7 @@
           "id": "S1144",
           "title": "Unused private types or members should be removed",
           "desc": "This rule raises an issue when a private/internal type or member is never referenced in the code.",
-          "tags": "C#;MainSourceScope;TestSourceScope;SonarWay",
+          "tags": "C#;MainSourceScope;TestSourceScope;SonarWay;CompilationEnd",
           "level": "Warning",
           "enabled": true
         },
@@ -68039,7 +68588,7 @@
           "lang": "C#",
           "id": "S2325",
           "title": "Methods and properties that don\u0027t access instance data should be static",
-          "desc": "Methods and properties that don\u2019t access instance data should be marked as static for the following reasons:",
+          "desc": "A method or property that does not access instance data can often be static. This makes its independence from a particular object explicit and lets callers use it without creating an instance. Add static when the member\u2019s API and framework contracts allow it.",
           "tags": "C#;MainSourceScope;TestSourceScope;SonarWay",
           "level": "Warning",
           "enabled": true
@@ -69669,7 +70218,7 @@
           "id": "S3904",
           "title": "Assemblies should have version information",
           "desc": "The AssemblyVersion attribute is used to specify the version number of an assembly. An assembly is a compiled unit of code, which can be marked with a version number by applying the attribute to an assembly\u2019s source code file.",
-          "tags": "C#;MainSourceScope;SonarWay",
+          "tags": "C#;MainSourceScope;SonarWay;CompilationEnd",
           "level": "Warning",
           "enabled": true
         },
@@ -69883,7 +70432,7 @@
           "id": "S3990",
           "title": "Assemblies should be marked as CLS compliant",
           "desc": "Assemblies should conform with the Common Language Specification (CLS) in order to be usable across programming languages. To be compliant an assembly has to indicate it with System.CLSCompliantAttribute.",
-          "tags": "C#;MainSourceScope;TestSourceScope",
+          "tags": "C#;MainSourceScope;TestSourceScope;CompilationEnd",
           "level": "Warning",
           "enabled": false
         },
@@ -69893,7 +70442,7 @@
           "id": "S3992",
           "title": "Assemblies should explicitly specify COM visibility",
           "desc": "Assemblies should explicitly indicate whether they are meant to be COM visible or not. If the ComVisibleAttribute is not present, the default is to make the content of the assembly visible to COM clients.",
-          "tags": "C#;MainSourceScope;TestSourceScope",
+          "tags": "C#;MainSourceScope;TestSourceScope;CompilationEnd",
           "level": "Warning",
           "enabled": false
         },
@@ -70213,7 +70762,7 @@
           "id": "S4057",
           "title": "Locales should be set for data types",
           "desc": "When you create a DataTable or DataSet, you should set the locale explicitly. By default, the locale for these types is the current culture. For data that is stored in a database or file and is shared globally, the locale should ordinarily be set to the invariant culture (CultureInfo.InvariantCulture).",
-          "tags": "C#;MainSourceScope;TestSourceScope",
+          "tags": "C#;MainSourceScope;TestSourceScope;CompilationEnd",
           "level": "Warning",
           "enabled": false
         },
@@ -70378,7 +70927,7 @@
           "id": "S4211",
           "title": "Members should not have conflicting transparency annotations",
           "desc": "Transparency attributes in the .NET Framework, designed to protect security-critical operations, can lead to ambiguities and vulnerabilities when declared at different levels such as both for the class and a method.",
-          "tags": "C#;MainSourceScope;SonarWay",
+          "tags": "C#;MainSourceScope;SonarWay;CompilationEnd",
           "level": "Warning",
           "enabled": true
         },
@@ -70953,7 +71502,7 @@
           "id": "S5693",
           "title": "HTTP request content length should be limited",
           "desc": "Enforcing a maximum HTTP request content length limits how much data the server must accept per request, which helps control resource use and reduces the risk of denial-of-service attacks.",
-          "tags": "C#;MainSourceScope;TestSourceScope;SonarWay",
+          "tags": "C#;MainSourceScope;TestSourceScope;SonarWay;CompilationEnd",
           "level": "Warning",
           "enabled": true
         },
@@ -71567,7 +72116,7 @@
           "lang": "C#",
           "id": "S6964",
           "title": "Value type property used as input in a controller action should be nullable, required or annotated with the JsonRequiredAttribute to avoid under-posting.",
-          "desc": "\u0022Under-posting\u0022 refers to a situation where a client sends less data than expected to the server during an HTTP request, for example when the client omits some properties from the request body that the server expects to receive.",
+          "desc": "When a request omits a non-nullable value-type property, it can receive its default value, such as 0 for an int. The handler then cannot distinguish missing input from an explicit zero. Make the property nullable when absence is allowed, or require its presence with validation supported by your input format and serializer.",
           "tags": "C#;MainSourceScope;SonarWay",
           "level": "Warning",
           "enabled": true
@@ -71693,6 +72242,46 @@
           "enabled": true
         },
         {
+          "f": "10.36.0.15337",
+          "lang": "C#",
+          "id": "S9414",
+          "title": "Local variable declarations and assignments should be joined",
+          "desc": "This rule raises an issue when a local variable is declared without initialization and the immediately following statement unconditionally assigns a value to it.",
+          "tags": "C#;MainSourceScope;TestSourceScope;SonarWay",
+          "level": "Warning",
+          "enabled": true
+        },
+        {
+          "f": "10.36.0.15337",
+          "lang": "C#",
+          "id": "S9415",
+          "title": "Local functions should be marked \u0022static\u0022 when they don\u0027t capture variables",
+          "desc": "This rule raises an issue when a local function does not capture any variables from its enclosing scope and is not marked as static.",
+          "tags": "C#;MainSourceScope;TestSourceScope;SonarWay",
+          "level": "Warning",
+          "enabled": true
+        },
+        {
+          "f": "10.36.0.15337",
+          "lang": "C#",
+          "id": "S9422",
+          "title": "Lock object fields should use \u0022System.Threading.Lock\u0022 type",
+          "desc": "This rule raises an issue when a private field used in a lock statement is declared with type object instead of System.Threading.Lock, and its other uses allow a safe conversion.",
+          "tags": "C#;MainSourceScope;TestSourceScope;SonarWay",
+          "level": "Warning",
+          "enabled": true
+        },
+        {
+          "f": "10.38.0.16364",
+          "lang": "C#",
+          "id": "S9426",
+          "title": "Available cancellation tokens should be passed to \u0022await foreach\u0022 via \u0022WithCancellation\u0022",
+          "desc": "Enumerating an IAsyncEnumerable\u003CT\u003E with await foreach does not automatically propagate a CancellationToken that is available in the enclosing scope. When the sequence is received from elsewhere, for example as a parameter, a field or the result of a library call, the only way to hand the token to it is WithCancellation(token), which passes it to GetAsyncEnumerator(token).",
+          "tags": "C#;MainSourceScope;TestSourceScope;SonarWay",
+          "level": "Warning",
+          "enabled": true
+        },
+        {
           "f": "1.19.0",
           "lang": "C#",
           "id": "S9999-cpd",
@@ -71797,7 +72386,7 @@
     },
     {
       "id": "SonarAnalyzer.VisualBasic",
-      "v": "10.35.0.4138",
+      "v": "10.38.0.16364",
       "rules": [
         {
           "f": "6.4.0.3347",
@@ -72013,7 +72602,7 @@
           "f": "6.5.0.3766",
           "lang": "Visual Basic",
           "id": "S1075",
-          "title": "URIs should not be hardcoded",
+          "title": "Paths to user home directories should not be hardcoded",
           "desc": "Hard-coding a URI makes it difficult to test a program for a variety of reasons:",
           "tags": "Visual Basic;MainSourceScope;SonarWay",
           "level": "Warning",
@@ -73264,7 +73853,7 @@
           "id": "S3904",
           "title": "Assemblies should have version information",
           "desc": "The AssemblyVersion attribute is used to specify the version number of an assembly. An assembly is a compiled unit of code, which can be marked with a version number by applying the attribute to an assembly\u2019s source code file.",
-          "tags": "Visual Basic;MainSourceScope;SonarWay",
+          "tags": "Visual Basic;MainSourceScope;SonarWay;CompilationEnd",
           "level": "Warning",
           "enabled": true
         },
@@ -73338,7 +73927,7 @@
           "id": "S3990",
           "title": "Assemblies should be marked as CLS compliant",
           "desc": "Assemblies should conform with the Common Language Specification (CLS) in order to be usable across programming languages. To be compliant an assembly has to indicate it with System.CLSCompliantAttribute.",
-          "tags": "Visual Basic;MainSourceScope;TestSourceScope",
+          "tags": "Visual Basic;MainSourceScope;TestSourceScope;CompilationEnd",
           "level": "Warning",
           "enabled": false
         },
@@ -73348,7 +73937,7 @@
           "id": "S3992",
           "title": "Assemblies should explicitly specify COM visibility",
           "desc": "Assemblies should explicitly indicate whether they are meant to be COM visible or not. If the ComVisibleAttribute is not present, the default is to make the content of the assembly visible to COM clients.",
-          "tags": "Visual Basic;MainSourceScope;TestSourceScope",
+          "tags": "Visual Basic;MainSourceScope;TestSourceScope;CompilationEnd",
           "level": "Warning",
           "enabled": false
         },
@@ -73828,7 +74417,7 @@
           "id": "S5693",
           "title": "HTTP request content length should be limited",
           "desc": "Enforcing a maximum HTTP request content length limits how much data the server must accept per request, which helps control resource use and reduces the risk of denial-of-service attacks.",
-          "tags": "Visual Basic;MainSourceScope;TestSourceScope;SonarWay",
+          "tags": "Visual Basic;MainSourceScope;TestSourceScope;SonarWay;CompilationEnd",
           "level": "Warning",
           "enabled": true
         },
@@ -73880,7 +74469,7 @@
           "id": "S6145",
           "title": "\u0022Option Strict\u0022 should be enabled",
           "desc": "There are several compilations options available for Visual Basic source code and Option Strict defines compiler behavior for implicit data type conversions. Specifying Option Strict Off will allow:",
-          "tags": "Visual Basic;MainSourceScope;TestSourceScope;SonarWay",
+          "tags": "Visual Basic;MainSourceScope;TestSourceScope;SonarWay;CompilationEnd",
           "level": "Warning",
           "enabled": true
         },
@@ -73890,7 +74479,7 @@
           "id": "S6146",
           "title": "\u0022Option Explicit\u0022 should be enabled",
           "desc": "There are several compilations options available for Visual Basic source code and Option Explicit defines compiler behavior for implicit variable declarations. Specifying Option Explicit Off will allow creating a variable by it\u2019s first usage. This behavior can lead to unexpected runtime errors due to typos in variable names.",
-          "tags": "Visual Basic;MainSourceScope;TestSourceScope;SonarWay",
+          "tags": "Visual Basic;MainSourceScope;TestSourceScope;SonarWay;CompilationEnd",
           "level": "Warning",
           "enabled": true
         },
@@ -76932,7 +77521,7 @@
     },
     {
       "id": "xunit.analyzers",
-      "v": "2.1.0",
+      "v": "2.3.0",
       "rules": [
         {
           "f": "0.1.0",
@@ -77631,6 +78220,46 @@
           "title": "Test methods with a Timeout should reference TestContext.Current.CancellationToken",
           "url": "https://xunit.net/xunit.analyzers/rules/xUnit1069",
           "tags": null,
+          "level": "Warning",
+          "enabled": true
+        },
+        {
+          "f": "2.2.0",
+          "lang": "C#",
+          "id": "xUnit1070",
+          "title": "Cultured test methods cannot have null cultures",
+          "url": "https://xunit.net/xunit.analyzers/rules/xUnit1070",
+          "tags": null,
+          "level": "Error",
+          "enabled": true
+        },
+        {
+          "f": "2.2.0",
+          "lang": "C#",
+          "id": "xUnit1071",
+          "title": "Cultured test methods should not have duplicate cultures",
+          "url": "https://xunit.net/xunit.analyzers/rules/xUnit1071",
+          "tags": null,
+          "level": "Warning",
+          "enabled": true
+        },
+        {
+          "f": "2.2.0",
+          "lang": "C#",
+          "id": "xUnit1072",
+          "title": "Test methods from referenced assemblies are not supported in Native AOT",
+          "url": "https://xunit.net/xunit.analyzers/rules/xUnit1072",
+          "tags": null,
+          "level": "Warning",
+          "enabled": true
+        },
+        {
+          "f": "2.3.0",
+          "lang": "C#",
+          "id": "xUnit1073",
+          "title": "Collection definition is never used",
+          "url": "https://xunit.net/xunit.analyzers/rules/xUnit1073",
+          "tags": "CompilationEnd",
           "level": "Warning",
           "enabled": true
         },
