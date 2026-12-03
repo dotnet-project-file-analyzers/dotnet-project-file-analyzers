@@ -26,7 +26,7 @@
   </ItemGroup>
 
   <ItemGroup Label="Build dependencies">
-    <PackageReference PrivateAssets="all" Include="Microsoft.Build.Tasks.Core" Version="18.4.0" />
+    <PackageReference PrivateAssets="all" Include="Microsoft.Build.Tasks.Core" Version="18.12.2" />
     <PackageReference Include="System.Security.Cryptography.Pkcs" Version="11.0.0" />
     <PackageReference Include="System.Security.Cryptography.Xml" Version="11.0.0" />
   </ItemGroup>

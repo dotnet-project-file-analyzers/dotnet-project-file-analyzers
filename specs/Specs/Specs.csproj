@@ -48,7 +48,7 @@
   </ItemGroup>
 
   <ItemGroup Label="Build tools">
-    <PackageReference PrivateAssets="all" Include="Microsoft.Build.Tasks.Core" Version="18.4.0" />
+    <PackageReference PrivateAssets="all" Include="Microsoft.Build.Tasks.Core" Version="18.12.2" />
   </ItemGroup>
 
   <PropertyGroup>
