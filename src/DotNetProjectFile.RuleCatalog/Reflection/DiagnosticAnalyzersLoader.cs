@@ -27,7 +27,7 @@ public sealed class DiagnosticAnalyzersLoader : IDisposable
                 using var stream = location.OpenRead();
                 Context.LoadFromStream(stream);
             }
-            catch (FileLoadException x) when (x.Message.EndsWith("Assembly with same name is already loaded"))
+            catch (FileLoadException x) when (x.Message.Contains("is already loaded"))
             {
                 // It can occur that an assembly is already as a dependency.
             }
@@ -40,15 +40,27 @@ public sealed class DiagnosticAnalyzersLoader : IDisposable
         return
         [
             .. Context.Assemblies
-                .SelectMany(Types)
-                .Where(IsDiagnosticAnalyzer)
-                .Select(Analyzers)
-                .OfType<DiagnosticAnalyzer>()
+            .SelectMany(Types)
+            .Where(IsDiagnosticAnalyzer)
+            .Select(Analyzers)
+            .OfType<DiagnosticAnalyzer>(),
         ];
     }
 
+    private static readonly string[] RoslynAssemblies =
+    [
+        "Microsoft.CodeAnalysis",
+        "Microsoft.CodeAnalysis.CSharp",
+        "Microsoft.CodeAnalysis.VisualBasic",
+    ];
+
     private static IEnumerable<Type> Types(Assembly assembly)
     {
+        if (RoslynAssemblies.Contains(assembly.GetName().Name))
+        {
+            return [];
+        }
+
         try
         {
             return assembly.GetTypes();
