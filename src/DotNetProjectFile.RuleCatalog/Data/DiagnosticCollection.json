@@ -74945,8 +74945,8 @@
       ]
     },
     {
-      "id": "StyleCop.Analyzers.Unstable",
-      "v": "1.2.0.556",
+      "id": "StyleCop.Analyzers",
+      "v": "1.3.180",
       "rules": [
         {
           "f": "1.0.0",
@@ -74966,7 +74966,7 @@
           "id": "SA0001",
           "title": "XML comment analysis disabled",
           "desc": "XML comment analysis can only be performed when the project is configured to parse documentation comments. To enable this functionality, update the project to produce an XML documentation file as part of the build.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA0001.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA0001.html",
           "tags": "CompilationEnd",
           "level": "Warning",
           "enabled": true
@@ -74977,7 +74977,7 @@
           "id": "SA0002",
           "title": "Invalid settings file",
           "desc": "Various errors in the stylecop.json file can prevent the file from being loaded by the analyzers. In this case, the default settings are used instead.\r\n\r\n{0}",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA0002.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA0002.html",
           "tags": "CompilationEnd",
           "level": "Warning",
           "enabled": true
@@ -74988,7 +74988,7 @@
           "id": "SA1000",
           "title": "Keywords should be spaced correctly",
           "desc": "The spacing around a C# keyword is incorrect.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1000.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1000.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -74999,7 +74999,7 @@
           "id": "SA1001",
           "title": "Commas should be spaced correctly",
           "desc": "The spacing around a comma is incorrect, within a C# code file.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1001.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1001.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -75010,7 +75010,7 @@
           "id": "SA1002",
           "title": "Semicolons should be spaced correctly",
           "desc": "The spacing around a semicolon is incorrect, within a C# code file.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1002.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1002.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -75021,7 +75021,7 @@
           "id": "SA1003",
           "title": "Symbols should be spaced correctly",
           "desc": "The spacing around an operator symbol is incorrect, within a C# code file.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1003.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1003.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -75032,7 +75032,7 @@
           "id": "SA1004",
           "title": "Documentation lines should begin with single space",
           "desc": "A line within a documentation header above a C# element does not begin with a single space.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1004.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1004.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -75043,7 +75043,7 @@
           "id": "SA1005",
           "title": "Single line comments should begin with single space",
           "desc": "A single-line comment within a C# code file does not begin with a single space.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1005.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1005.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -75054,7 +75054,7 @@
           "id": "SA1006",
           "title": "Preprocessor keywords should not be preceded by space",
           "desc": "A C# preprocessor-type keyword is preceded by space.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1006.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1006.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -75065,7 +75065,7 @@
           "id": "SA1007",
           "title": "Operator keyword should be followed by space",
           "desc": "The operator keyword within a C# operator overload method is not followed by any whitespace.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1007.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1007.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -75076,7 +75076,7 @@
           "id": "SA1008",
           "title": "Opening parenthesis should be spaced correctly",
           "desc": "An opening parenthesis within a C# statement is not spaced correctly.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1008.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1008.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -75087,7 +75087,7 @@
           "id": "SA1009",
           "title": "Closing parenthesis should be spaced correctly",
           "desc": "A closing parenthesis within a C# statement is not spaced correctly.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1009.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1009.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -75098,7 +75098,7 @@
           "id": "SA1010",
           "title": "Opening square brackets should be spaced correctly",
           "desc": "An opening square bracket within a C# statement is not spaced correctly.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1010.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1010.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -75109,7 +75109,7 @@
           "id": "SA1011",
           "title": "Closing square brackets should be spaced correctly",
           "desc": "A closing square bracket within a C# statement is not spaced correctly.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1011.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1011.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -75120,7 +75120,7 @@
           "id": "SA1012",
           "title": "Opening braces should be spaced correctly",
           "desc": "An opening brace within a C# element is not spaced correctly.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1012.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1012.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -75131,7 +75131,7 @@
           "id": "SA1013",
           "title": "Closing braces should be spaced correctly",
           "desc": "A closing brace within a C# element is not spaced correctly.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1013.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1013.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -75142,7 +75142,7 @@
           "id": "SA1014",
           "title": "Opening generic brackets should be spaced correctly",
           "desc": "An opening generic bracket within a C# element is not spaced correctly.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1014.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1014.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -75153,7 +75153,7 @@
           "id": "SA1015",
           "title": "Closing generic brackets should be spaced correctly",
           "desc": "A closing generic bracket within a C# element is not spaced correctly.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1015.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1015.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -75164,7 +75164,7 @@
           "id": "SA1016",
           "title": "Opening attribute brackets should be spaced correctly",
           "desc": "An opening attribute bracket within a C# element is not spaced correctly.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1016.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1016.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -75175,7 +75175,7 @@
           "id": "SA1017",
           "title": "Closing attribute brackets should be spaced correctly",
           "desc": "A closing attribute bracket within a C# element is not spaced correctly.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1017.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1017.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -75186,7 +75186,7 @@
           "id": "SA1018",
           "title": "Nullable type symbols should be spaced correctly",
           "desc": "A nullable type symbol within a C# element is not spaced correctly.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1018.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1018.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -75197,7 +75197,7 @@
           "id": "SA1019",
           "title": "Member access symbols should be spaced correctly",
           "desc": "The spacing around a member access symbol is incorrect, within a C# code file.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1019.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1019.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -75208,7 +75208,7 @@
           "id": "SA1020",
           "title": "Increment decrement symbols should be spaced correctly",
           "desc": "An increment or decrement symbol within a C# element is not spaced correctly.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1020.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1020.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -75219,7 +75219,7 @@
           "id": "SA1021",
           "title": "Negative signs should be spaced correctly",
           "desc": "A negative sign within a C# element is not spaced correctly.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1021.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1021.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -75230,7 +75230,7 @@
           "id": "SA1022",
           "title": "Positive signs should be spaced correctly",
           "desc": "A positive sign within a C# element is not spaced correctly.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1022.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1022.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -75241,7 +75241,7 @@
           "id": "SA1023",
           "title": "Dereference and access of symbols should be spaced correctly",
           "desc": "A dereference symbol or an access-of symbol within a C# element is not spaced correctly.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1023.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1023.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -75252,7 +75252,7 @@
           "id": "SA1024",
           "title": "Colons Should Be Spaced Correctly",
           "desc": "A colon within a C# element is not spaced correctly.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1024.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1024.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -75263,7 +75263,7 @@
           "id": "SA1025",
           "title": "Code should not contain multiple whitespace in a row",
           "desc": "The code contains multiple whitespace characters in a row.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1025.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1025.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -75274,7 +75274,7 @@
           "id": "SA1026",
           "title": "Code should not contain space after new or stackalloc keyword in implicitly typed array allocation",
           "desc": "An implicitly typed array allocation within a C# code file is not spaced correctly.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1026.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1026.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -75285,7 +75285,7 @@
           "id": "SA1027",
           "title": "Use tabs correctly",
           "desc": "The code contains a tab or space character which is not consistent with the current project settings.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1027.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1027.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -75296,7 +75296,7 @@
           "id": "SA1028",
           "title": "Code should not contain trailing whitespace",
           "desc": "There should not be any whitespace at the end of a line of code.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1028.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1028.html",
           "tags": "Unnecessary",
           "level": "Warning",
           "enabled": true
@@ -75307,7 +75307,7 @@
           "id": "SA1100",
           "title": "Do not prefix calls with base unless local implementation exists",
           "desc": "A call to a member from an inherited class begins with \u0027base.\u0027, and the local class does not contain an override or implementation of the member.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1100.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1100.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -75318,7 +75318,7 @@
           "id": "SA1101",
           "title": "Prefix local calls with this",
           "desc": "A call to an instance member of the local class or a base class is not prefixed with \u0027this.\u0027, within a C# code file.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1101.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1101.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -75329,7 +75329,7 @@
           "id": "SA1102",
           "title": "Query clause should follow previous clause",
           "desc": "A C# query clause does not begin on the same line as the previous clause, or on the next line.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1102.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1102.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -75340,7 +75340,7 @@
           "id": "SA1103",
           "title": "Query clauses should be on separate lines or all on one line",
           "desc": "The clauses within a C# query expression are not all placed on the same line, and each clause is not placed on its own line.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1103.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1103.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -75351,7 +75351,7 @@
           "id": "SA1104",
           "title": "Query clause should begin on new line when previous clause spans multiple lines",
           "desc": "A clause within a C# query expression begins on the same line as the previous clause, when the previous clause spans across multiple lines.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1104.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1104.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -75362,7 +75362,7 @@
           "id": "SA1105",
           "title": "Query clauses spanning multiple lines should begin on own line",
           "desc": "A clause within a C# query expression spans across multiple lines, and does not begin on its own line.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1105.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1105.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -75373,7 +75373,7 @@
           "id": "SA1106",
           "title": "Code should not contain empty statements",
           "desc": "The C# code contains an extra semicolon.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1106.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1106.html",
           "tags": "Unnecessary",
           "level": "Warning",
           "enabled": true
@@ -75384,7 +75384,7 @@
           "id": "SA1107",
           "title": "Code should not contain multiple statements on one line",
           "desc": "The C# code contains more than one statement on a single line.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1107.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1107.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -75395,7 +75395,7 @@
           "id": "SA1108",
           "title": "Block statements should not contain embedded comments",
           "desc": "A C# statement contains a comment between the declaration of the statement and the opening brace of the statement.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1108.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1108.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -75406,7 +75406,7 @@
           "id": "SA1109",
           "title": "Block statements should not contain embedded regions",
           "desc": "A C# statement contains a region tag between the declaration of the statement and the opening brace of the statement.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1109.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1109.html",
           "tags": "NotConfigurable",
           "level": "Warning",
           "enabled": false
@@ -75417,7 +75417,7 @@
           "id": "SA1110",
           "title": "Opening parenthesis or bracket should be on declaration line",
           "desc": "The opening parenthesis or bracket is not placed on the same line as the method/indexer/attribute/array name.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1110.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1110.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -75428,7 +75428,7 @@
           "id": "SA1111",
           "title": "Closing parenthesis should be on line of last parameter",
           "desc": "The closing parenthesis or bracket in a call to or declaration of a C# method/indexer/attribute/array/constructor/delegate is not placed on the same line as the last parameter.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1111.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1111.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -75439,7 +75439,7 @@
           "id": "SA1112",
           "title": "Closing parenthesis should be on line of opening parenthesis",
           "desc": "The closing parenthesis or bracket in a call to a C# method or indexer, or the declaration of a method or indexer, is not placed on the same line as the opening bracket when the element does not take any parameters.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1112.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1112.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -75450,7 +75450,7 @@
           "id": "SA1113",
           "title": "Comma should be on the same line as previous parameter",
           "desc": "A comma between two parameters in a call to a C# method or indexer, or in the declaration of a method or indexer, is not placed on the same line as the previous parameter.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1113.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1113.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -75461,7 +75461,7 @@
           "id": "SA1114",
           "title": "Parameter list should follow declaration",
           "desc": "The start of the parameter list for a method/constructor/indexer/array/operator call or declaration does not begin on the same line as the opening bracket, or on the line after the opening bracket.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1114.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1114.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -75472,7 +75472,7 @@
           "id": "SA1115",
           "title": "Parameter should follow comma",
           "desc": "A parameter within a C# method or indexer call or declaration does not begin on the same line as the previous parameter, or on the next line.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1115.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1115.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -75483,7 +75483,7 @@
           "id": "SA1116",
           "title": "Split parameters should start on line after declaration",
           "desc": "The parameters to a C# method or indexer call or declaration span across multiple lines, but the first parameter does not start on the line after the opening bracket.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1116.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1116.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -75494,7 +75494,7 @@
           "id": "SA1117",
           "title": "Parameters should be on same line or separate lines",
           "desc": "The parameters to a C# method or indexer call or declaration are not all on the same line or each on a separate line.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1117.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1117.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -75505,7 +75505,7 @@
           "id": "SA1118",
           "title": "Parameter should not span multiple lines",
           "desc": "A parameter to a C# method/indexer/attribute/array, other than the first parameter, spans across multiple lines. If the parameter is short, place the entire parameter on a single line. Otherwise, save the contents of the parameter in a temporary variable and pass the temporary variable as a parameter.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1118.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1118.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -75516,7 +75516,7 @@
           "id": "SA1119",
           "title": "Statement should not use unnecessary parenthesis",
           "desc": "A C# statement contains parenthesis which are unnecessary and should be removed.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1119.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1119.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -75527,7 +75527,7 @@
           "id": "SA1119_p",
           "title": "Statement should not use unnecessary parenthesis",
           "desc": "A C# statement contains parenthesis which are unnecessary and should be removed.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1119.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1119.html",
           "tags": "Unnecessary;NotConfigurable",
           "level": "Hidden",
           "enabled": true
@@ -75538,7 +75538,7 @@
           "id": "SA1120",
           "title": "Comments should contain text",
           "desc": "The C# comment does not contain any comment text.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1120.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1120.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -75549,7 +75549,7 @@
           "id": "SA1121",
           "title": "Use built-in type alias",
           "desc": "The code uses one of the basic C# types, but does not use the built-in alias for the type.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1121.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1121.html",
           "tags": "Unnecessary",
           "level": "Warning",
           "enabled": true
@@ -75560,7 +75560,7 @@
           "id": "SA1122",
           "title": "Use string.Empty for empty strings",
           "desc": "The C# code includes an empty string, written as \u0022\u0022.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1122.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1122.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -75571,7 +75571,7 @@
           "id": "SA1123",
           "title": "Do not place regions within elements",
           "desc": "The C# code contains a region within the body of a code element.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1123.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1123.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -75582,7 +75582,7 @@
           "id": "SA1124",
           "title": "Do not use regions",
           "desc": "The C# code contains a region.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1124.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1124.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -75593,7 +75593,7 @@
           "id": "SA1125",
           "title": "Use shorthand for nullable types",
           "desc": "The Nullable\u003CT\u003E type has been defined not using the C# shorthand. For example, Nullable\u003CDateTime\u003E has been used instead of the preferred DateTime?",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1125.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1125.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -75604,7 +75604,7 @@
           "id": "SA1126",
           "title": "Prefix calls correctly",
           "desc": "A call to a member is not prefixed with the \u0027this.\u0027, \u0027base.\u0027, \u0027object.\u0027 or \u0027typename.\u0027 prefix to indicate the intended method call, within a C# code file.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1126.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1126.html",
           "tags": "NotConfigurable",
           "level": "Warning",
           "enabled": false
@@ -75615,7 +75615,7 @@
           "id": "SA1127",
           "title": "Generic type constraints should be on their own line",
           "desc": "Each type constraint clause for a generic type parameter should be listed on a line of code by itself.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1127.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1127.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -75626,7 +75626,7 @@
           "id": "SA1128",
           "title": "Put constructor initializers on their own line",
           "desc": "A constructor initializer, including the colon character, should be on its own line.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1128.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1128.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -75637,7 +75637,7 @@
           "id": "SA1129",
           "title": "Do not use default value type constructor",
           "desc": "When creating a new instance of a value type T, the syntax \u0027default(T)\u0027 is functionally equivalent to the syntax \u0027new T()\u0027. To avoid confusion regarding the behavior of the resulting instance, the first form is preferred.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1129.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1129.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -75648,7 +75648,7 @@
           "id": "SA1130",
           "title": "Use lambda syntax",
           "desc": "Lambda expressions are more succinct and easier to read than anonymous methods, so they should are preferred whenever the two are functionally equivalent.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1130.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1130.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -75659,7 +75659,7 @@
           "id": "SA1131",
           "title": "Use readable conditions",
           "desc": "When a comparison is made between a variable and a literal, the variable should be placed on the left-hand-side to maximize readability.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1131.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1131.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -75670,7 +75670,7 @@
           "id": "SA1132",
           "title": "Do not combine fields",
           "desc": "Each field should be declared on its own line, in order to clearly see each field of a type and allow for proper documentation of the behavior of each field.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1132.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1132.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -75681,7 +75681,7 @@
           "id": "SA1133",
           "title": "Do not combine attributes",
           "desc": "Each attribute usage should be placed in its own set of square brackets for maximum readability.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1133.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1133.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -75692,7 +75692,7 @@
           "id": "SA1134",
           "title": "Attributes should not share line",
           "desc": "Each attribute should be placed on its own line of code.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1134.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1134.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -75703,7 +75703,7 @@
           "id": "SA1135",
           "title": "Using directives should be qualified",
           "desc": "All using directives should be qualified.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1135.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1135.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -75714,7 +75714,7 @@
           "id": "SA1136",
           "title": "Enum values should be on separate lines",
           "desc": "Enum values should be placed on their own lines for maximum readability.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1136.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1136.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -75725,7 +75725,7 @@
           "id": "SA1137",
           "title": "Elements should have the same indentation",
           "desc": "Elements at the same level in the syntax tree should have the same indentation.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1137.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1137.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -75736,7 +75736,7 @@
           "id": "SA1139",
           "title": "Use literal suffix notation instead of casting",
           "desc": "Use literal suffix notation instead of casting, in order to improve readability, avoid bugs related to illegal casts and ensure that optimal IL is produced.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1139.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1139.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -75747,7 +75747,7 @@
           "id": "SA1141",
           "title": "Use tuple syntax",
           "desc": "Use tuple syntax instead of the underlying ValueTuple implementation type.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1141.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1141.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -75758,7 +75758,18 @@
           "id": "SA1142",
           "title": "Refer to tuple fields by name",
           "desc": "A field of a tuple was referenced by its metadata name when a field name is available.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1142.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1142.html",
+          "tags": null,
+          "level": "Warning",
+          "enabled": true
+        },
+        {
+          "f": "1.3.180",
+          "lang": "C#",
+          "id": "SA1143",
+          "title": "Conditional expressions must be formatted consistently",
+          "desc": "A conditional expression should occupy one line, use indented lines beginning with \u0027?\u0027 and \u0027:\u0027, or use aligned lines for chained conditions.",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1143.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -75769,7 +75780,7 @@
           "id": "SA1200",
           "title": "Using directives should be placed correctly",
           "desc": "A C# using directive is placed outside of a namespace element.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1200.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1200.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -75780,7 +75791,7 @@
           "id": "SA1201",
           "title": "Elements should appear in the correct order",
           "desc": "An element within a C# code file is out of order in relation to the other elements in the code.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1201.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1201.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -75791,7 +75802,7 @@
           "id": "SA1202",
           "title": "Elements should be ordered by access",
           "desc": "An element within a C# code file is out of order in relation to other elements in the code.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1202.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1202.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -75802,7 +75813,7 @@
           "id": "SA1203",
           "title": "Constants should appear before fields",
           "desc": "A constant field is placed beneath a non-constant field.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1203.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1203.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -75813,7 +75824,7 @@
           "id": "SA1204",
           "title": "Static elements should appear before instance elements",
           "desc": "A static element is positioned beneath an instance element.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1204.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1204.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -75824,7 +75835,7 @@
           "id": "SA1205",
           "title": "Partial elements should declare access",
           "desc": "The partial element does not have an access modifier defined.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1205.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1205.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -75835,7 +75846,7 @@
           "id": "SA1206",
           "title": "Declaration keywords should follow order",
           "desc": "The keywords within the declaration of an element do not follow a standard ordering scheme.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1206.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1206.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -75846,7 +75857,7 @@
           "id": "SA1207",
           "title": "Protected should come before internal",
           "desc": "The keyword \u0027{0}\u0027 is positioned after the keyword \u0027{1}\u0027 within the declaration of a {0} {1} C# element.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1207.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1207.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -75857,7 +75868,7 @@
           "id": "SA1208",
           "title": "System using directives should be placed before other using directives",
           "desc": "A using directive which declares a member of the \u0027System\u0027 namespace appears after a using directive which declares a member of a different namespace, within a C# code file.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1208.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1208.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -75868,7 +75879,7 @@
           "id": "SA1209",
           "title": "Using alias directives should be placed after other using directives",
           "desc": "A using-alias directive is positioned before a regular using directive.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1209.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1209.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -75879,7 +75890,7 @@
           "id": "SA1210",
           "title": "Using directives should be ordered alphabetically by namespace",
           "desc": "The using directives within a C# code file are not sorted alphabetically by namespace.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1210.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1210.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -75890,7 +75901,7 @@
           "id": "SA1211",
           "title": "Using alias directives should be ordered alphabetically by alias name",
           "desc": "The using-alias directives within a C# code file are not sorted alphabetically by alias name.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1211.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1211.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -75901,7 +75912,7 @@
           "id": "SA1212",
           "title": "Property accessors should follow order",
           "desc": "A get accessor appears after a set accessor within a property or indexer.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1212.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1212.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -75912,7 +75923,7 @@
           "id": "SA1213",
           "title": "Event accessors should follow order",
           "desc": "An add accessor appears after a remove accessor within an event.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1213.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1213.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -75923,7 +75934,7 @@
           "id": "SA1214",
           "title": "Readonly fields should appear before non-readonly fields",
           "desc": "A readonly field is positioned beneath a non-readonly field.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1214.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1214.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -75934,7 +75945,7 @@
           "id": "SA1216",
           "title": "Using static directives should be placed at the correct location",
           "desc": "A using static directive is positioned before a regular or after an alias using directive.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1216.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1216.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -75945,7 +75956,7 @@
           "id": "SA1217",
           "title": "Using static directives should be ordered alphabetically",
           "desc": "All using static directives should be ordered alphabetically.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1217.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1217.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -75956,7 +75967,7 @@
           "id": "SA1300",
           "title": "Element should begin with upper-case letter",
           "desc": "The name of a C# element does not begin with an upper-case letter.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1300.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1300.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -75967,7 +75978,7 @@
           "id": "SA1301",
           "title": "Element should begin with lower-case letter",
           "desc": "There are currently no situations in which this rule will fire.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1301.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1301.html",
           "tags": "NotConfigurable",
           "level": "Warning",
           "enabled": false
@@ -75978,7 +75989,7 @@
           "id": "SA1302",
           "title": "Interface names should begin with I",
           "desc": "The name of a C# interface does not begin with the capital letter I.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1302.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1302.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -75989,7 +76000,7 @@
           "id": "SA1303",
           "title": "Const field names should begin with upper-case letter",
           "desc": "The name of a constant C# field should begin with an upper-case letter.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1303.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1303.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -76000,7 +76011,7 @@
           "id": "SA1304",
           "title": "Non-private readonly fields should begin with upper-case letter",
           "desc": "The name of a non-private readonly C# field should being with an upper-case letter.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1304.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1304.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -76009,9 +76020,9 @@
           "f": "1.0.0",
           "lang": "C#",
           "id": "SA1305",
-          "title": "Field names should not use Hungarian notation",
-          "desc": "The name of a field or variable in C# uses Hungarian notation.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1305.md",
+          "title": "Names should not use Hungarian notation",
+          "desc": "The name of a field, variable, or parameter in C# uses Hungarian notation.",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1305.html",
           "tags": null,
           "level": "Warning",
           "enabled": false
@@ -76022,7 +76033,7 @@
           "id": "SA1306",
           "title": "Field names should begin with lower-case letter",
           "desc": "The name of a field in C# does not begin with a lower-case letter.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1306.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1306.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -76033,7 +76044,7 @@
           "id": "SA1307",
           "title": "Accessible fields should begin with upper-case letter",
           "desc": "The name of a public or internal field in C# does not begin with an upper-case letter.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1307.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1307.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -76044,7 +76055,7 @@
           "id": "SA1308",
           "title": "Variable names should not be prefixed",
           "desc": "A field name in C# is prefixed with \u0027m_\u0027, \u0027s_\u0027, or \u0027t_\u0027.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1308.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1308.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -76055,7 +76066,7 @@
           "id": "SA1309",
           "title": "Field names should not begin with underscore",
           "desc": "A field name in C# begins with an underscore.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1309.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1309.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -76066,7 +76077,7 @@
           "id": "SA1310",
           "title": "Field names should not contain underscore",
           "desc": "A field name in C# contains an underscore.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1310.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1310.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -76077,7 +76088,7 @@
           "id": "SA1311",
           "title": "Static readonly fields should begin with upper-case letter",
           "desc": "The name of a static readonly field does not begin with an upper-case letter.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1311.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1311.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -76088,7 +76099,7 @@
           "id": "SA1312",
           "title": "Variable names should begin with lower-case letter",
           "desc": "The name of a variable in C# does not begin with a lower-case letter.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1312.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1312.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -76099,7 +76110,7 @@
           "id": "SA1313",
           "title": "Parameter names should begin with lower-case letter",
           "desc": "The name of a parameter in C# does not begin with a lower-case letter.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1313.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1313.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -76110,7 +76121,18 @@
           "id": "SA1314",
           "title": "Type parameter names should begin with T",
           "desc": "The name of a C# type parameter does not begin with the capital letter T.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1314.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1314.html",
+          "tags": null,
+          "level": "Warning",
+          "enabled": true
+        },
+        {
+          "f": "1.3.180",
+          "lang": "C#",
+          "id": "SA1315",
+          "title": "Parameter names should match inherited names",
+          "desc": "Parameter names in methods that override a base method or implement an interface member should match the inherited parameter names.",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1315.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -76121,7 +76143,18 @@
           "id": "SA1316",
           "title": "Tuple element names should use correct casing",
           "desc": "Element names within a tuple type should have the correct casing.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1316.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1316.html",
+          "tags": null,
+          "level": "Warning",
+          "enabled": true
+        },
+        {
+          "f": "1.3.180",
+          "lang": "C#",
+          "id": "SA1317",
+          "title": "Identifier should be named only with Latin letters",
+          "desc": "Letters in an identifier should be basic Latin letters (A-Z or a-z).",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1317.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -76132,7 +76165,7 @@
           "id": "SA1400",
           "title": "Access modifier should be declared",
           "desc": "The access modifier for a C# element has not been explicitly defined.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1400.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1400.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -76143,7 +76176,7 @@
           "id": "SA1401",
           "title": "Fields should be private",
           "desc": "A field within a C# class has an access modifier other than private.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1401.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1401.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -76154,7 +76187,7 @@
           "id": "SA1402",
           "title": "File may only contain a single type",
           "desc": "A C# code file contains more than one unique type.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1402.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1402.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -76165,7 +76198,7 @@
           "id": "SA1403",
           "title": "File may only contain a single namespace",
           "desc": "A C# code file contains more than one namespace.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1403.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1403.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -76176,7 +76209,7 @@
           "id": "SA1404",
           "title": "Code analysis suppression should have justification",
           "desc": "A Code Analysis SuppressMessage attribute does not include a justification.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1404.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1404.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -76187,7 +76220,7 @@
           "id": "SA1405",
           "title": "Debug.Assert should provide message text",
           "desc": "A call to Debug.Assert in C# code does not include a descriptive message.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1405.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1405.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -76198,7 +76231,7 @@
           "id": "SA1406",
           "title": "Debug.Fail should provide message text",
           "desc": "A call to Debug.Fail in C# code does not include a descriptive message.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1406.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1406.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -76207,9 +76240,9 @@
           "f": "1.0.0",
           "lang": "C#",
           "id": "SA1407",
-          "title": "Arithmetic expressions should declare precedence",
-          "desc": "A C# statement contains a complex arithmetic expression which omits parenthesis around operators.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1407.md",
+          "title": "Arithmetic, bitwise, and shift expressions should declare precedence",
+          "desc": "A C# statement contains a complex expression with arithmetic, bitwise, or shift operators which omits parentheses to make precedence explicit.",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1407.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -76220,7 +76253,7 @@
           "id": "SA1408",
           "title": "Conditional expressions should declare precedence",
           "desc": "A C# statement contains a complex conditional expression which omits parenthesis around operators.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1408.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1408.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -76231,7 +76264,7 @@
           "id": "SA1409",
           "title": "Remove unnecessary code",
           "desc": "A C# file contains code which is unnecessary and can be removed without changing the overall logic of the code.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1409.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1409.html",
           "tags": "NotConfigurable",
           "level": "Warning",
           "enabled": false
@@ -76242,7 +76275,7 @@
           "id": "SA1410",
           "title": "Remove delegate parenthesis when possible",
           "desc": "A call to a C# anonymous method does not contain any method parameters, yet the statement still includes parenthesis.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1410.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1410.html",
           "tags": "Unnecessary",
           "level": "Warning",
           "enabled": true
@@ -76253,7 +76286,7 @@
           "id": "SA1411",
           "title": "Attribute constructor should not use unnecessary parenthesis",
           "desc": "TODO.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1411.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1411.html",
           "tags": "Unnecessary",
           "level": "Warning",
           "enabled": true
@@ -76264,7 +76297,7 @@
           "id": "SA1412",
           "title": "Store files as UTF-8 with byte order mark",
           "desc": "Source files should be saved using the UTF-8 encoding with a byte order mark.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1412.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1412.html",
           "tags": null,
           "level": "Warning",
           "enabled": false
@@ -76273,9 +76306,9 @@
           "f": "1.1.118",
           "lang": "C#",
           "id": "SA1413",
-          "title": "Use trailing comma in multi-line initializers",
-          "desc": "A multi-line initializer in a C# code file should use a comma on the last line.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1413.md",
+          "title": "Use trailing comma in multi-line initializers and lists",
+          "desc": "A multi-line initializer, enum, switch expression or property pattern in a C# code file should use a comma on the last line.",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1413.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -76286,7 +76319,7 @@
           "id": "SA1414",
           "title": "Tuple types in signatures should have element names",
           "desc": "Tuple types appearing in member declarations should have explicitly named tuple elements.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1414.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1414.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -76297,7 +76330,7 @@
           "id": "SA1500",
           "title": "Braces for multi-line statements should not share line",
           "desc": "The opening or closing brace within a C# statement, element, or expression is not placed on its own line.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1500.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1500.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -76308,7 +76341,7 @@
           "id": "SA1501",
           "title": "Statement should not be on a single line",
           "desc": "A C# statement containing opening and closing braces is written completely on a single line.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1501.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1501.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -76319,7 +76352,7 @@
           "id": "SA1502",
           "title": "Element should not be on a single line",
           "desc": "A C# element containing opening and closing braces is written completely on a single line.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1502.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1502.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -76330,7 +76363,7 @@
           "id": "SA1503",
           "title": "Braces should not be omitted",
           "desc": "The opening and closing braces for a C# statement have been omitted.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1503.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1503.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -76341,7 +76374,7 @@
           "id": "SA1504",
           "title": "All accessors should be single-line or multi-line",
           "desc": "Within a C# property, indexer or event, at least one of the child accessors is written on a single line, and at least one of the child accessors is written across multiple lines.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1504.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1504.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -76352,7 +76385,7 @@
           "id": "SA1505",
           "title": "Opening braces should not be followed by blank line",
           "desc": "An opening brace within a C# element, statement, or expression is followed by a blank line.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1505.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1505.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -76363,7 +76396,7 @@
           "id": "SA1506",
           "title": "Element documentation headers should not be followed by blank line",
           "desc": "An element documentation header above a C# element is followed by a blank line.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1506.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1506.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -76374,7 +76407,7 @@
           "id": "SA1507",
           "title": "Code should not contain multiple blank lines in a row",
           "desc": "The C# code contains multiple blank lines in a row.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1507.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1507.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -76385,7 +76418,7 @@
           "id": "SA1508",
           "title": "Closing braces should not be preceded by blank line",
           "desc": "A closing brace within a C# element, statement, or expression is preceded by a blank line.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1508.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1508.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -76396,7 +76429,7 @@
           "id": "SA1509",
           "title": "Opening braces should not be preceded by blank line",
           "desc": "An opening brace within a C# element, statement, or expression is preceded by a blank line.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1509.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1509.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -76407,7 +76440,7 @@
           "id": "SA1510",
           "title": "Chained statement blocks should not be preceded by blank line",
           "desc": "Chained C# statements are separated by a blank line.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1510.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1510.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -76418,7 +76451,7 @@
           "id": "SA1511",
           "title": "While-do footer should not be preceded by blank line",
           "desc": "The while footer at the bottom of a do-while statement is separated from the statement by a blank line.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1511.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1511.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -76429,7 +76462,7 @@
           "id": "SA1512",
           "title": "Single-line comments should not be followed by blank line",
           "desc": "A single-line comment within C# code is followed by a blank line.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1512.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1512.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -76440,7 +76473,7 @@
           "id": "SA1513",
           "title": "Closing brace should be followed by blank line",
           "desc": "A closing brace within a C# element, statement, or expression is not followed by a blank line.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1513.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1513.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -76451,7 +76484,7 @@
           "id": "SA1514",
           "title": "Element documentation header should be preceded by blank line",
           "desc": "An element documentation header above a C# element is not preceded by a blank line.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1514.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1514.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -76462,7 +76495,7 @@
           "id": "SA1515",
           "title": "Single-line comment should be preceded by blank line",
           "desc": "A single-line comment within C# code is not preceded by a blank line.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1515.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1515.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -76473,7 +76506,7 @@
           "id": "SA1516",
           "title": "Elements should be separated by blank line",
           "desc": "Adjacent C# elements are not separated by a blank line.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1516.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1516.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -76484,7 +76517,7 @@
           "id": "SA1517",
           "title": "Code should not contain blank lines at start of file",
           "desc": "The code file has blank lines at the start.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1517.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1517.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -76495,7 +76528,7 @@
           "id": "SA1518",
           "title": "Use line endings correctly at end of file",
           "desc": "Code should not contain blank lines at the end of the file.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1518.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1518.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -76506,7 +76539,7 @@
           "id": "SA1519",
           "title": "Braces should not be omitted from multi-line child statement",
           "desc": "The opening and closing braces for a multi-line C# statement have been omitted.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1519.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1519.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -76517,7 +76550,7 @@
           "id": "SA1520",
           "title": "Use braces consistently",
           "desc": "The opening and closing braces of a chained if/else if/else construct were included for some clauses, but omitted for others.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1520.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1520.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -76528,7 +76561,7 @@
           "id": "SA1600",
           "title": "Elements should be documented",
           "desc": "A C# code element is missing a documentation header.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1600.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1600.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -76539,7 +76572,7 @@
           "id": "SA1601",
           "title": "Partial elements should be documented",
           "desc": "A C# partial element is missing a documentation header.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1601.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1601.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -76550,7 +76583,7 @@
           "id": "SA1602",
           "title": "Enumeration items should be documented",
           "desc": "An item within a C# enumeration is missing an Xml documentation header.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1602.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1602.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -76561,7 +76594,7 @@
           "id": "SA1603",
           "title": "Documentation should contain valid XML",
           "desc": "The XML within a C# element\u2019s document header is badly formed.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1603.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1603.html",
           "tags": "NotConfigurable",
           "level": "Warning",
           "enabled": false
@@ -76572,7 +76605,7 @@
           "id": "SA1604",
           "title": "Element documentation should have summary",
           "desc": "The XML header documentation for a C# element is missing a \u003Csummary\u003E tag.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1604.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1604.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -76583,7 +76616,7 @@
           "id": "SA1605",
           "title": "Partial element documentation should have summary",
           "desc": "The \u003Csummary\u003E or \u003Ccontent\u003E tag within the documentation header for a C# code element is missing or empty.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1605.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1605.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -76594,7 +76627,7 @@
           "id": "SA1606",
           "title": "Element documentation should have summary text",
           "desc": "The \u003Csummary\u003E tag within the documentation header for a C# code element is empty.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1606.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1606.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -76605,7 +76638,7 @@
           "id": "SA1607",
           "title": "Partial element documentation should have summary text",
           "desc": "The \u003Csummary\u003E or \u003Ccontent\u003E tag within the documentation header for a C# code element is empty.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1607.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1607.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -76616,7 +76649,7 @@
           "id": "SA1608",
           "title": "Element documentation should not have default summary",
           "desc": "The \u003Csummary\u003E tag within an element\u0027s XML header documentation contains the default text generated by Visual Studio during the creation of the element.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1608.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1608.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -76627,7 +76660,7 @@
           "id": "SA1609",
           "title": "Property documentation should have value",
           "desc": "The XML header documentation for a C# property does not contain a \u003Cvalue\u003E tag.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1609.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1609.html",
           "tags": null,
           "level": "Warning",
           "enabled": false
@@ -76638,7 +76671,7 @@
           "id": "SA1610",
           "title": "Property documentation should have value text",
           "desc": "The XML header documentation for a C# property contains an empty \u003Cvalue\u003E tag.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1610.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1610.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -76649,7 +76682,7 @@
           "id": "SA1611",
           "title": "Element parameters should be documented",
           "desc": "A C# method, constructor, delegate or indexer element is missing documentation for one or more of its parameters.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1611.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1611.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -76660,7 +76693,7 @@
           "id": "SA1612",
           "title": "Element parameter documentation should match element parameters",
           "desc": "The documentation describing the parameters to a C# method, constructor, delegate or indexer element does not match the actual parameters on the element.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1612.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1612.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -76671,7 +76704,7 @@
           "id": "SA1613",
           "title": "Element parameter documentation should declare parameter name",
           "desc": "A \u003Cparam\u003E tag within a C# element\u0027s documentation header is missing a name attribute containing the name of the parameter.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1613.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1613.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -76682,7 +76715,7 @@
           "id": "SA1614",
           "title": "Element parameter documentation should have text",
           "desc": "A \u003Cparam\u003E tag within a C# element\u0027s documentation header is empty.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1614.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1614.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -76693,7 +76726,7 @@
           "id": "SA1615",
           "title": "Element return value should be documented",
           "desc": "A C# element is missing documentation for its return value.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1615.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1615.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -76704,7 +76737,7 @@
           "id": "SA1616",
           "title": "Element return value documentation should have text",
           "desc": "The \u003Creturns\u003E tag within a C# element\u0027s documentation header is empty.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1616.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1616.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -76715,7 +76748,7 @@
           "id": "SA1617",
           "title": "Void return value should not be documented",
           "desc": "A C# code element does not contain a return value, or returns void, but the documentation header for the element contains a \u003Creturns\u003E tag.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1617.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1617.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -76726,7 +76759,7 @@
           "id": "SA1618",
           "title": "Generic type parameters should be documented",
           "desc": "A generic C# element is missing documentation for one or more of its generic type parameters.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1618.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1618.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -76737,7 +76770,7 @@
           "id": "SA1619",
           "title": "Generic type parameters should be documented partial class",
           "desc": "A generic, partial C# element is missing documentation for one or more of its generic type parameters, and the documentation for the element contains a \u003Csummary\u003E tag.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1619.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1619.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -76748,7 +76781,7 @@
           "id": "SA1620",
           "title": "Generic type parameter documentation should match type parameters",
           "desc": "The \u003Ctypeparam\u003E tags within the Xml header documentation for a generic C# element do not match the generic type parameters on the element.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1620.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1620.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -76759,7 +76792,7 @@
           "id": "SA1621",
           "title": "Generic type parameter documentation should declare parameter name",
           "desc": "A \u003Ctypeparam\u003E tag within the XML header documentation for a generic C# element is missing a name attribute, or contains an empty name attribute.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1621.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1621.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -76770,7 +76803,7 @@
           "id": "SA1622",
           "title": "Generic type parameter documentation should have text",
           "desc": "A \u003Ctypeparam\u003E tag within the Xml header documentation for a generic C# element is empty.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1622.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1622.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -76781,7 +76814,7 @@
           "id": "SA1623",
           "title": "Property summary documentation should match accessors",
           "desc": "The documentation text within a C# property\u2019s \u003Csummary\u003E tag does not match the accessors within the property.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1623.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1623.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -76792,7 +76825,7 @@
           "id": "SA1624",
           "title": "Property summary documentation should omit accessor with restricted access",
           "desc": "The documentation text within a C# property\u2019s \u003Csummary\u003E tag takes into account all of the accessors within the property, but one of the accessors has limited access.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1624.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1624.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -76801,9 +76834,9 @@
           "f": "1.0.0",
           "lang": "C#",
           "id": "SA1625",
-          "title": "Element documentation should not be copied and pasted",
-          "desc": "The Xml documentation for a C# element contains two or more identical entries, indicating that the documentation has been copied and pasted. This can sometimes indicate invalid or poorly written documentation.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1625.md",
+          "title": "Element documentation should not contain duplicate entries",
+          "desc": "The Xml documentation for a C# element contains two or more identical entries.",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1625.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -76814,7 +76847,7 @@
           "id": "SA1626",
           "title": "Single-line comments should not use documentation style slashes",
           "desc": "The C# code contains a single-line comment which begins with three forward slashes in a row.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1626.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1626.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -76825,7 +76858,7 @@
           "id": "SA1627",
           "title": "Documentation text should not be empty",
           "desc": "The XML header documentation for a C# code element contains an empty tag.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1627.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1627.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -76836,7 +76869,7 @@
           "id": "SA1628",
           "title": "Documentation text should begin with a capital letter",
           "desc": "A section of the XML header documentation for a C# element does not begin with a capital letter.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1628.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1628.html",
           "tags": "NotConfigurable",
           "level": "Warning",
           "enabled": false
@@ -76846,8 +76879,8 @@
           "lang": "C#",
           "id": "SA1629",
           "title": "Documentation text should end with a period",
-          "desc": "A section of the XML header documentation for a C# element does not end with a period.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1629.md",
+          "desc": "A section of the XML header documentation for a C# element does not end with a period, exclamation mark, or question mark.",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1629.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -76858,7 +76891,7 @@
           "id": "SA1630",
           "title": "Documentation text should contain whitespace",
           "desc": "A section of the XML header documentation for a C# element does not contain any whitespace between words.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1630.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1630.html",
           "tags": "NotConfigurable",
           "level": "Warning",
           "enabled": false
@@ -76869,7 +76902,7 @@
           "id": "SA1631",
           "title": "Documentation should meet character percentage",
           "desc": "A section of the Xml header documentation for a C# element does not contain enough alphabetic characters.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1631.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1631.html",
           "tags": "NotConfigurable",
           "level": "Warning",
           "enabled": false
@@ -76880,7 +76913,7 @@
           "id": "SA1632",
           "title": "Documentation text should meet minimum character length",
           "desc": "A section of the Xml header documentation for a C# element is too short.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1632.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1632.html",
           "tags": "NotConfigurable",
           "level": "Warning",
           "enabled": false
@@ -76891,7 +76924,7 @@
           "id": "SA1633",
           "title": "File should have header",
           "desc": "A C# code file is missing a standard file header.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1633.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1633.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -76902,7 +76935,7 @@
           "id": "SA1634",
           "title": "File header should show copyright",
           "desc": "The file header at the top of a C# code file is missing a copyright tag.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1634.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1634.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -76913,7 +76946,7 @@
           "id": "SA1635",
           "title": "File header should have copyright text",
           "desc": "The file header at the top of a C# code file is missing copyright text.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1635.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1635.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -76924,7 +76957,7 @@
           "id": "SA1636",
           "title": "File header copyright text should match",
           "desc": "The file header at the top of a C# code file does not contain the appropriate copyright text.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1636.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1636.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -76935,7 +76968,7 @@
           "id": "SA1637",
           "title": "File header should contain file name",
           "desc": "The file header at the top of a C# code file is missing the file name.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1637.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1637.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -76946,7 +76979,7 @@
           "id": "SA1638",
           "title": "File header file name documentation should match file name",
           "desc": "The file attribute within copyright tag of the file header at the top of a C# code file does not contain the name of the file.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1638.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1638.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -76957,7 +76990,7 @@
           "id": "SA1639",
           "title": "File header should have summary",
           "desc": "The file header at the top of a C# code file does not contain a filled-in summary tag.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1639.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1639.html",
           "tags": null,
           "level": "Warning",
           "enabled": false
@@ -76968,7 +77001,7 @@
           "id": "SA1640",
           "title": "File header should have valid company text",
           "desc": "The file header at the top of a C# code file does not contain company name text.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1640.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1640.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -76979,7 +77012,7 @@
           "id": "SA1641",
           "title": "File header company name text should match",
           "desc": "The file header at the top of a C# code file does not contain the appropriate company name text.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1641.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1641.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -76990,7 +77023,7 @@
           "id": "SA1642",
           "title": "Constructor summary documentation should begin with standard text",
           "desc": "The XML documentation header for a C# constructor does not contain the appropriate summary text.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1642.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1642.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -77001,7 +77034,7 @@
           "id": "SA1643",
           "title": "Destructor summary documentation should begin with standard text",
           "desc": "The XML documentation header for a C# finalizer does not contain the appropriate summary text.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1643.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1643.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -77012,7 +77045,7 @@
           "id": "SA1644",
           "title": "Documentation headers should not contain blank lines",
           "desc": "A section within the XML documentation header for a C# element contains blank lines.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1644.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1644.html",
           "tags": "NotConfigurable",
           "level": "Warning",
           "enabled": false
@@ -77023,7 +77056,7 @@
           "id": "SA1645",
           "title": "Included documentation file does not exist",
           "desc": "An included XML documentation file does not exist.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1645.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1645.html",
           "tags": "NotConfigurable",
           "level": "Warning",
           "enabled": false
@@ -77034,7 +77067,7 @@
           "id": "SA1646",
           "title": "Included documentation XPath does not exist",
           "desc": "An included XML documentation link contains an invalid path.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1646.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1646.html",
           "tags": "NotConfigurable",
           "level": "Warning",
           "enabled": false
@@ -77045,7 +77078,7 @@
           "id": "SA1647",
           "title": "Include node does not contain valid file and path",
           "desc": "An include tag within an XML documentation header does not contain valid file and path attribute.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1647.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1647.html",
           "tags": "NotConfigurable",
           "level": "Warning",
           "enabled": false
@@ -77056,7 +77089,7 @@
           "id": "SA1648",
           "title": "inheritdoc should be used with inheriting class",
           "desc": "\u003Cinheritdoc\u003E has been used on an element that doesn\u0027t inherit from a base class or implement an interface.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1648.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1648.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -77067,7 +77100,7 @@
           "id": "SA1649",
           "title": "File name should match first type name",
           "desc": "The file name of a C# code file does not match the first type declared in the file.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1649.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1649.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -77078,7 +77111,7 @@
           "id": "SA1650",
           "title": "Element documentation should be spelled correctly",
           "desc": "The element documentation for the element contains one or more spelling mistakes or unrecognized words.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1650.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1650.html",
           "tags": "NotConfigurable",
           "level": "Warning",
           "enabled": false
@@ -77089,7 +77122,7 @@
           "id": "SA1651",
           "title": "Do not use placeholder elements",
           "desc": "The element documentation contains a \u003Cplaceholder\u003E element.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SA1651.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1651.html",
           "tags": null,
           "level": "Warning",
           "enabled": true
@@ -77107,12 +77140,34 @@
           "enabled": true
         },
         {
+          "f": "1.3.180",
+          "lang": "C#",
+          "id": "SA1653",
+          "title": "Only one partial declaration should contain summary documentation",
+          "desc": "Only one declaration of a partial type should contain \u003Csummary\u003E documentation. Use \u003Ccontent\u003E for distinct summaries or remove duplicates.",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1653.html",
+          "tags": null,
+          "level": "Warning",
+          "enabled": true
+        },
+        {
+          "f": "1.3.180",
+          "lang": "C#",
+          "id": "SA1654",
+          "title": "Properly encode generic brackets",
+          "desc": "Generic type arguments in cref attributes should use braces instead of escaped angle brackets.",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SA1654.html",
+          "tags": null,
+          "level": "Warning",
+          "enabled": true
+        },
+        {
           "f": "1.0.0",
           "lang": "C#",
           "id": "SX1101",
           "title": "Do not prefix local calls with \u0027this.\u0027",
           "desc": "A call to an instance member of the local class or a base class is prefixed with \u0060this.\u0060.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SX1101.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SX1101.html",
           "tags": "Unnecessary",
           "level": "Warning",
           "enabled": false
@@ -77123,7 +77178,7 @@
           "id": "SX1309",
           "title": "Field names should begin with underscore",
           "desc": "A field name in C# does not begin with an underscore.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SX1309.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SX1309.html",
           "tags": null,
           "level": "Warning",
           "enabled": false
@@ -77134,10 +77189,453 @@
           "id": "SX1309S",
           "title": "Static field names should begin with underscore",
           "desc": "A static field name in C# does not begin with an underscore.",
-          "url": "https://github.com/DotNetAnalyzers/StyleCopAnalyzers/blob/master/documentation/SX1309S.md",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SX1309S.html",
           "tags": null,
           "level": "Warning",
           "enabled": false
+        },
+        {
+          "f": "1.3.180",
+          "lang": "C#",
+          "id": "SX1412",
+          "title": "Store files as UTF-8 without byte order mark",
+          "desc": "Source files should be saved using UTF-8 encoding without a byte order mark.",
+          "url": "https://dotnetanalyzers.github.io/StyleCopAnalyzers/SX1412.html",
+          "tags": null,
+          "level": "Warning",
+          "enabled": false
+        }
+      ]
+    },
+    {
+      "id": "TUnit.Analyzers",
+      "v": "0.1.984",
+      "rules": [
+        {
+          "f": "0.1.424",
+          "lang": "C#",
+          "id": "TUnit0001",
+          "title": "Invalid Data for Tests",
+          "desc": "The arguments for this test don\u0027t match the method argument types.",
+          "tags": null,
+          "level": "Error",
+          "enabled": true
+        },
+        {
+          "f": "0.1.424",
+          "lang": "C#",
+          "id": "TUnit0002",
+          "title": "No data provided for test",
+          "desc": "No data provided for test.",
+          "tags": null,
+          "level": "Error",
+          "enabled": true
+        },
+        {
+          "f": "0.1.424",
+          "v": "0.1.916",
+          "lang": "C#",
+          "id": "TUnit0003",
+          "title": "No data provided for test",
+          "desc": "No data provided for test.",
+          "tags": null,
+          "level": "Error",
+          "enabled": true
+        },
+        {
+          "f": "0.1.424",
+          "lang": "C#",
+          "id": "TUnit0004",
+          "title": "No method found",
+          "desc": "No method found.",
+          "tags": null,
+          "level": "Error",
+          "enabled": true
+        },
+        {
+          "f": "0.1.424",
+          "lang": "C#",
+          "id": "TUnit0005",
+          "title": "The parameter is not defined as nullable",
+          "desc": "The parameter is not defined as nullable.",
+          "tags": null,
+          "level": "Warning",
+          "enabled": true
+        },
+        {
+          "f": "0.1.424",
+          "lang": "C#",
+          "id": "TUnit0006",
+          "title": "Data source doesn\u0027t match method argument type",
+          "desc": "Data source doesn\u0027t match method argument type.",
+          "tags": null,
+          "level": "Error",
+          "enabled": true
+        },
+        {
+          "f": "0.1.424",
+          "lang": "C#",
+          "id": "TUnit0007",
+          "title": "Method must be static",
+          "desc": "Method must be static.",
+          "tags": null,
+          "level": "Error",
+          "enabled": true
+        },
+        {
+          "f": "0.1.424",
+          "lang": "C#",
+          "id": "TUnit0008",
+          "title": "Method must be public",
+          "desc": "Method must be public.",
+          "tags": null,
+          "level": "Error",
+          "enabled": true
+        },
+        {
+          "f": "0.1.424",
+          "lang": "C#",
+          "id": "TUnit0009",
+          "title": "Method cannot be abstract",
+          "desc": "Method cannot be abstract.",
+          "tags": null,
+          "level": "Error",
+          "enabled": true
+        },
+        {
+          "f": "0.1.424",
+          "lang": "C#",
+          "id": "TUnit0010",
+          "title": "Method should be parameterless",
+          "desc": "Method should be parameterless.",
+          "tags": null,
+          "level": "Error",
+          "enabled": true
+        },
+        {
+          "f": "0.1.424",
+          "lang": "C#",
+          "id": "TUnit0011",
+          "title": "Method returns void",
+          "desc": "Method returns void.",
+          "tags": null,
+          "level": "Error",
+          "enabled": true
+        },
+        {
+          "f": "0.1.424",
+          "v": "0.1.916",
+          "lang": "C#",
+          "id": "TUnit0012",
+          "title": "There is no argument for the data source",
+          "desc": "There is no argument for the data source.",
+          "tags": null,
+          "level": "Error",
+          "enabled": true
+        },
+        {
+          "f": "0.1.424",
+          "lang": "C#",
+          "id": "TUnit0013",
+          "title": "A data source method must only have 1 matching parameter",
+          "desc": "A data source method must only have 1 matching parameter.",
+          "tags": null,
+          "level": "Error",
+          "enabled": true
+        },
+        {
+          "f": "0.1.424",
+          "lang": "C#",
+          "id": "TUnit0014",
+          "title": "Method should have a \u0060Test\u0060 attribute or be made \u0060private\u0060 or \u0060protected\u0060",
+          "desc": "Method should have a \u0060Test\u0060 attribute or be made \u0060private\u0060 or \u0060protected\u0060.",
+          "tags": null,
+          "level": "Warning",
+          "enabled": true
+        },
+        {
+          "f": "0.1.424",
+          "lang": "C#",
+          "id": "TUnit0015",
+          "title": "Missing TimeoutAttribute cancellation token parameter",
+          "desc": "Missing TimeoutAttribute cancellation token parameter.",
+          "tags": null,
+          "level": "Error",
+          "enabled": true
+        },
+        {
+          "f": "0.1.424",
+          "lang": "C#",
+          "id": "TUnit0016",
+          "title": "Method must not be static",
+          "desc": "Method must not be static.",
+          "tags": null,
+          "level": "Error",
+          "enabled": true
+        },
+        {
+          "f": "0.1.424",
+          "lang": "C#",
+          "id": "TUnit0017",
+          "title": "Explicit attribute cannot be on both method and class",
+          "desc": "Explicit attribute cannot be on both method and class.",
+          "tags": null,
+          "level": "Error",
+          "enabled": true
+        },
+        {
+          "f": "0.1.424",
+          "lang": "C#",
+          "id": "TUnit0018",
+          "title": "Test methods should not assign instance data",
+          "desc": "Test methods should not assign instance data. Consider making this static if you need to store it. And beware of race conditions if you haven\u0027t marked tests with [NotInParallel].",
+          "tags": null,
+          "level": "Warning",
+          "enabled": true
+        },
+        {
+          "f": "0.1.424",
+          "lang": "C#",
+          "id": "TUnit0019",
+          "title": "Missing \u0060Test\u0060 Attribute",
+          "desc": "Missing \u0060Test\u0060 Attribute.",
+          "tags": null,
+          "level": "Error",
+          "enabled": true
+        },
+        {
+          "f": "0.1.424",
+          "v": "0.1.458",
+          "lang": "C#",
+          "id": "TUnit0020",
+          "title": "\u0060DataDrivenTest\u0060 must be paired with \u0060Arguments\u0060 attributes.",
+          "desc": "\u0060DataDrivenTest\u0060 must have an \u0060Arguments\u0060 attribute, or vice versa.",
+          "tags": null,
+          "level": "Error",
+          "enabled": true
+        },
+        {
+          "f": "0.1.424",
+          "v": "0.1.458",
+          "lang": "C#",
+          "id": "TUnit0021",
+          "title": "\u0060DataSourceDrivenTest\u0060 must be paired with either \u0060MethodDataSource\u0060, \u0060EnumerableMethodDataSource\u0060 or \u0060ClassDataSource\u0060 attributes.",
+          "desc": "\u0060DataSourceDrivenTest\u0060 must have a \u0060MethodDataSource\u0060, \u0060EnumerableMethodDataSource\u0060 or \u0060ClassDataSource\u0060 attribute, or vice versa.",
+          "tags": null,
+          "level": "Error",
+          "enabled": true
+        },
+        {
+          "f": "0.1.424",
+          "v": "0.1.458",
+          "lang": "C#",
+          "id": "TUnit0022",
+          "title": "\u0060CombinativeTest\u0060 must be paired with \u0060CombinativeValues\u0060 attributes.",
+          "desc": "\u0060CombinativeTest\u0060 parameters must have \u0060CombinativeValues\u0060 attributes on them, or vice versa.",
+          "tags": null,
+          "level": "Error",
+          "enabled": true
+        },
+        {
+          "f": "0.1.424",
+          "lang": "C#",
+          "id": "TUnit0023",
+          "title": "Member should be disposed within a clean up method",
+          "desc": "Member should be disposed within a clean up method",
+          "tags": null,
+          "level": "Warning",
+          "enabled": true
+        },
+        {
+          "f": "0.1.424",
+          "v": "0.1.458",
+          "lang": "C#",
+          "id": "TUnit0024",
+          "title": "Wrong \u0060Category\u0060 attribute",
+          "desc": "Test methods should use \u0060TUnit.Core.CategoryAttribute\u0060 instead of \u0060System.ComponentModel.CategoryAttribute\u0060",
+          "tags": null,
+          "level": "Error",
+          "enabled": true
+        },
+        {
+          "f": "0.1.424",
+          "lang": "C#",
+          "id": "TUnit0025",
+          "title": "Invalid arguments count",
+          "desc": "The number of arguments doesn\u0027t match the number of parameters",
+          "tags": null,
+          "level": "Error",
+          "enabled": true
+        },
+        {
+          "f": "0.1.424",
+          "lang": "C#",
+          "id": "TUnit0026",
+          "title": "Not an IEnumerable",
+          "desc": "Not an IEnumerable",
+          "tags": null,
+          "level": "Error",
+          "enabled": true
+        },
+        {
+          "f": "0.1.424",
+          "lang": "C#",
+          "id": "TUnit0027",
+          "title": "Unknown Parameters",
+          "desc": "The specified parameters aren\u0027t allowed for this method.",
+          "tags": null,
+          "level": "Error",
+          "enabled": true
+        },
+        {
+          "f": "0.1.424",
+          "lang": "C#",
+          "id": "TUnit0028",
+          "title": "AttributeUsage Overridden",
+          "desc": "Do not override TUnit\u0027s AttributeUsage settings.",
+          "tags": null,
+          "level": "Error",
+          "enabled": true
+        },
+        {
+          "f": "0.1.424",
+          "lang": "C#",
+          "id": "TUnit0029",
+          "title": "Duplicate Attribute when only 1 is allowed",
+          "desc": "Duplicate Attribute when only 1 is allowed.",
+          "tags": null,
+          "level": "Error",
+          "enabled": true
+        },
+        {
+          "f": "0.1.424",
+          "lang": "C#",
+          "id": "TUnit0030",
+          "title": "Class doesn\u0027t pick up tests from the base class",
+          "desc": "Use an [InheritsTests] attribute to pick up tests from the base class.",
+          "tags": null,
+          "level": "Warning",
+          "enabled": true
+        },
+        {
+          "f": "0.1.424",
+          "lang": "C#",
+          "id": "TUnit0031",
+          "title": "Async void methods are not allowed",
+          "desc": "Async void methods are not allowed.",
+          "tags": null,
+          "level": "Error",
+          "enabled": true
+        },
+        {
+          "f": "0.1.424",
+          "lang": "C#",
+          "id": "TUnit0032",
+          "title": "Conflicting DependsOn and NotInParallel attributes",
+          "desc": "Conflicting DependsOn and NotInParallel attributes.",
+          "tags": null,
+          "level": "Error",
+          "enabled": true
+        },
+        {
+          "f": "0.1.424",
+          "lang": "C#",
+          "id": "TUnit0033",
+          "title": "Conflicting DependsOn attributes",
+          "desc": "Conflicting DependsOn attributes.",
+          "tags": null,
+          "level": "Error",
+          "enabled": true
+        },
+        {
+          "f": "0.1.428",
+          "lang": "C#",
+          "id": "TUnit0034",
+          "title": "Do not declare a main method",
+          "desc": "Do not declare a main method.",
+          "tags": null,
+          "level": "Error",
+          "enabled": true
+        },
+        {
+          "f": "0.1.457",
+          "lang": "C#",
+          "id": "TUnit0035",
+          "title": "ClassDataSource expects a matching parameter",
+          "desc": "ClassDataSource expects a matching parameter.",
+          "tags": null,
+          "level": "Error",
+          "enabled": true
+        },
+        {
+          "f": "0.1.458",
+          "lang": "C#",
+          "id": "TUnit0036",
+          "title": "Type must be public",
+          "desc": "Type must be public..",
+          "tags": null,
+          "level": "Error",
+          "enabled": true
+        },
+        {
+          "f": "0.1.458",
+          "lang": "C#",
+          "id": "TUnit0037",
+          "title": "Constructor should be parameterless",
+          "desc": "Constructor should be parameterless.",
+          "tags": null,
+          "level": "Error",
+          "enabled": true
+        },
+        {
+          "f": "0.1.458",
+          "lang": "C#",
+          "id": "TUnit0038",
+          "title": "No data source provided",
+          "desc": "No data source provided.",
+          "tags": null,
+          "level": "Error",
+          "enabled": true
+        },
+        {
+          "f": "0.1.479",
+          "lang": "C#",
+          "id": "TUnit0039",
+          "title": "Single parameter of \u0060TestContext\u0060 required",
+          "desc": "Single parameter of \u0060TestContext\u0060 required.",
+          "tags": null,
+          "level": "Error",
+          "enabled": true
+        },
+        {
+          "f": "0.1.479",
+          "lang": "C#",
+          "id": "TUnit0040",
+          "title": "Single parameter of \u0060ClassHookContext\u0060 required",
+          "desc": "Single parameter of \u0060ClassHookContext\u0060 required.",
+          "tags": null,
+          "level": "Error",
+          "enabled": true
+        },
+        {
+          "f": "0.1.479",
+          "lang": "C#",
+          "id": "TUnit0041",
+          "title": "Single parameter of \u0060AssemblyHookContext\u0060 required",
+          "desc": "Single parameter of \u0060AssemblyHookContext\u0060 required.",
+          "tags": null,
+          "level": "Error",
+          "enabled": true
+        },
+        {
+          "f": "0.1.491",
+          "lang": "C#",
+          "id": "TUnit0042",
+          "title": "Global hooks should not be mixed with test classes to avoid confusion. Place them in their own class.",
+          "desc": "Global hooks should not be mixed with test classes to avoid confusion. Place them in their own class.",
+          "tags": null,
+          "level": "Warning",
+          "enabled": true
         }
       ]
     },
