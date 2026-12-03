@@ -7,6 +7,7 @@ public sealed class DefinePackageInfo() : MsBuildProjectFileAnalyzer(
     Rule.DefineAuthors,
     Rule.DefineTags,
     Rule.DefineRepositoryUrl,
+    Rule.DefineRepositoryType,
     Rule.DefineUrl,
     Rule.DefineCopyright,
     Rule.DefineReleaseNotes,
@@ -41,6 +42,7 @@ public sealed class DefinePackageInfo() : MsBuildProjectFileAnalyzer(
         if (!HasSourceLinkEnabled(context))
         {
             Analyze(context, available, Rule.DefineRepositoryUrl, typeof(RepositoryUrl));
+            Analyze(context, available, Rule.DefineRepositoryType, typeof(RepositoryType));
         }
         Analyze(context, available, Rule.DefineUrl, typeof(PackageProjectUrl));
         Analyze(context, available, Rule.DefineCopyright, typeof(Copyright));

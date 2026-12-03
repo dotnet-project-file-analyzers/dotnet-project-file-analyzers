@@ -806,6 +806,19 @@ public static partial class Rule
         tags: ["Configuration", "NuGet", "package", "symbols"],
         category: Category.Configuration);
 
+    public static DiagnosticDescriptor DefineRepositoryType => New(
+        id: 0221,
+        title: "Define the repository type explicitly",
+        message: "Define the <RepositoryType> node explicitly or define the <IsPackable> node with value 'false'",
+        description:
+            "To ensure proper repository identification, " +
+            "explicitly define the <RepositoryType> node or " +
+            "disable package generation by defining the " +
+            "<IsPackable> node with value 'false'.",
+        tags: ["Configuration", "package", "compatibility", "semantic versioning"],
+        category: Category.Reliability,
+        severity: DiagnosticSeverity.Warning);
+
     public static DiagnosticDescriptor EnablePackageValidation => New(
         id: 0240,
         title: "Enable package validation",

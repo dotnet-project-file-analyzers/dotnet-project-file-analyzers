@@ -31,6 +31,7 @@
     <PackageId>CompliantCSharpPackage</PackageId>
     <PackageTags>analyzer; cool things</PackageTags>
     <RepositoryUrl>https://github.com/dotnet-project-file-analyzers/dotnet-project-file-analyzers</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
     <PackageProjectUrl>https://github.com/dotnet-project-file-analyzers/dotnet-project-file-analyzers</PackageProjectUrl>
     <PackageOutputPath>$(MSBuildThisFileDirectory)../artifacts</PackageOutputPath>
     <Copyright>Copyright © Corniel Nobel 2023-current</Copyright>

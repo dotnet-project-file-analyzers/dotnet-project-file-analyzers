@@ -8,7 +8,7 @@ public class Reports
        .ForProject("WithLicenseUrl.cs")
        .HasIssue(
             Issue.WRN("Proj0211", "Replace deprecated <PackageLicenseUrl> with <PackageLicenseExpression> or <PackageLicenseFile> node")
-                .WithSpan(30, 4, 30, 101));
+                .WithSpan(31, 4, 31, 101));
 }
 
 public class Guards
