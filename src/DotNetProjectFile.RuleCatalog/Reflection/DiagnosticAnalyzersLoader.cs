@@ -27,7 +27,7 @@ public sealed class DiagnosticAnalyzersLoader : IDisposable
                 using var stream = location.OpenRead();
                 Context.LoadFromStream(stream);
             }
-            catch (FileLoadException x) when (x.Message.EndsWith("Assembly with same name is already loaded"))
+            catch (FileLoadException x) when (x.Message.Contains("is already loaded"))
             {
                 // It can occur that an assembly is already as a dependency.
             }
@@ -40,10 +40,10 @@ public sealed class DiagnosticAnalyzersLoader : IDisposable
         return
         [
             .. Context.Assemblies
-                .SelectMany(Types)
-                .Where(IsDiagnosticAnalyzer)
-                .Select(Analyzers)
-                .OfType<DiagnosticAnalyzer>()
+            .SelectMany(Types)
+            .Where(IsDiagnosticAnalyzer)
+            .Select(Analyzers)
+            .OfType<DiagnosticAnalyzer>(),
         ];
     }
 
@@ -63,7 +63,8 @@ public sealed class DiagnosticAnalyzersLoader : IDisposable
         }
     }
 
-    private static Assembly? OnResolveDependency(AssemblyLoadContext context, AssemblyName name) => null;
+    private static Assembly? OnResolveDependency(AssemblyLoadContext context, AssemblyName name)
+        => AssemblyLoadContext.Default.Assemblies.FirstOrDefault(a => a.GetName().Name == name.Name);
 
     private static DiagnosticAnalyzer? Analyzers(Type type)
     {
@@ -95,3 +96,4 @@ public sealed class DiagnosticAnalyzersLoader : IDisposable
 
     private bool IsDisposed;
 }
+

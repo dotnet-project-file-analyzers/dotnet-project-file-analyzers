@@ -22,7 +22,7 @@ public class Collects
     private static readonly NuGetVersion Placeholder = new(999, 99, 9);
 
     [Test]
-    [Arguments("1.19.0")]
+    [Arguments("1.20.0")]
     [Explicit("Only run this just before shipping a new package")]
     public async Task Set_DotNetProjectFile_Analyzers_version(string v)
     {
