@@ -6714,7 +6714,7 @@
           "enabled": true
         },
         {
-          "f": "999.99.9",
+          "f": "1.20.0",
           "lang": "C#;Visual Basic",
           "id": "Proj4012",
           "title": "Comma separated values should not end with a comma",
