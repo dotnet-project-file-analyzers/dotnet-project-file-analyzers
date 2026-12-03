@@ -6,7 +6,7 @@ public class Reports
     public void missing_CDATA() => new UseCDATAForLargeTexts()
         .ForProject("MissingCDATA.cs")
         .HasIssue(Issue.WRN("Proj1701", "Add <![CDATA[ and ]]> around this text")
-        .WithSpan(17, 24, 23, 04));
+        .WithSpan(18, 24, 24, 04));
 }
 
 public class Guards

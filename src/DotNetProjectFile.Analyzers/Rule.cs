@@ -808,10 +808,13 @@ public static partial class Rule
 
     public static DiagnosticDescriptor DefineRepositoryType => New(
         id: 0221,
-        title: "Define repository type",
-        message: "The <RepositoryType> node should be defined",
+        title: "Define the repository type explicitly",
+        message: "Define the <RepositoryType> node explicitly or define the <IsPackable> node with value 'false'",
         description:
-            "To ensure proper repository identification, the <RepositoryType> node should be defined.",
+            "To ensure proper repository identification, " +
+            "explicitly define the <RepositoryType> node or " +
+            "disable package generation by defining the " +
+            "<IsPackable> node with value 'false'.",
         tags: ["Configuration", "package", "compatibility", "semantic versioning"],
         category: Category.Reliability,
         severity: DiagnosticSeverity.Warning);

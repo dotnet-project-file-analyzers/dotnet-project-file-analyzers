@@ -13,6 +13,7 @@
     <PackageDescription>Awesome library</PackageDescription>
     <PackageTags>analyzer; coolthings</PackageTags>
     <RepositoryUrl>https://github.com/dotnet-project-file-analyzers/dotnet-project-file-analyzers</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
     <PackageProjectUrl>https://github.com/dotnet-project-file-analyzers/dotnet-project-file-analyzers</PackageProjectUrl>
     <Copyright>Copyright © Corniel Nobel 2023-current</Copyright>
     <PackageReleaseNotes>

@@ -29,7 +29,6 @@
 
   <PropertyGroup Label="Package settings">
     <IncludeBuildOutput>false</IncludeBuildOutput>
-    <RepositoryType>git</RepositoryType>
     <PackageId>DotNetProjectFile.Analyzers</PackageId>
     <PackageProjectUrl>https://dotnet-project-file-analyzers.github.io</PackageProjectUrl>
     <RepositoryUrl>https://github.com/dotnet-project-file-analyzers/dotnet-project-file-analyzers</RepositoryUrl>

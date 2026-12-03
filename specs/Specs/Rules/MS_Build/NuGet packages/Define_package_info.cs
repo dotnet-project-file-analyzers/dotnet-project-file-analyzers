@@ -12,6 +12,7 @@ public class Reports_on_missing
            Issue.WRN("Proj0203", "Define the <Authors> node explicitly or define the <IsPackable> node with value 'false'"),
            Issue.WRN("Proj0204", "Define the <PackageTags> node explicitly or define the <IsPackable> node with value 'false'"),
            Issue.WRN("Proj0205", "Define the <RepositoryUrl> node explicitly or define the <IsPackable> node with value 'false'"),
+           Issue.WRN("Proj0221", "Define the <RepositoryType> node explicitly or define the <IsPackable> node with value 'false'"),
            Issue.WRN("Proj0206", "Define the <PackageProjectUrl> node explicitly or define the <IsPackable> node with value 'false'"),
            Issue.WRN("Proj0207", "Define the <Copyright> node explicitly or define the <IsPackable> node with value 'false'"),
            Issue.WRN("Proj0208", "Define the <PackageReleaseNotes> node explicitly or define the <IsPackable> node with value 'false'"),
@@ -51,6 +52,36 @@ public class Reports_on_missing
        .ForProject("NoRepositoryUrl.cs")
        .HasIssue(
            Issue.WRN("Proj0205", "Define the <RepositoryUrl> node explicitly or define the <IsPackable> node with value 'false'"));
+
+    [Test]
+    public void repository_type() => new DefinePackageInfo()
+       .ForInlineCsproj("""
+        <Project Sdk="Microsoft.NET.Sdk">
+
+          <PropertyGroup>
+            <TargetFramework>net10.0</TargetFramework>
+            <IsPackable>true</IsPackable>
+            <Version>1.0.0</Version>
+            <Description>Some package</Description>
+            <Authors>.NET Project Files Analyzer community</Authors>
+            <PackageId>Unit.Test</PackageId>
+            <PackageTags>Unit Test</PackageTags>
+            <ProductName>Unit Test</ProductName>
+            <RepositoryUrl>https://github.com/dotnet-project-file-analyzers/dotnet-project-file-analyzers</RepositoryUrl>
+            <PackageProjectUrl>https://dotnet-project-file-analyzers.github.io</PackageProjectUrl>
+            <Copyright>Copyright © Corniel Nobel 2023-current</Copyright>
+            <PackageReleaseNotes>Not yet.</PackageReleaseNotes>
+            <PackageReadmeFile>README.md</PackageReadmeFile>
+            <PackageLicenseExpression>MIT</PackageLicenseExpression>
+            <PackageIcon>logo_128x128.png</PackageIcon>
+            <PackageIconUrl>https://raw.githubusercontent.com/dotnet-project-file-analyzers/dotnet-project-file-analyzers/main/design/logo_128x128.png</PackageIconUrl>
+            <PackageRequireLicenseAcceptance>true</PackageRequireLicenseAcceptance>
+          </PropertyGroup>
+
+        </Project>
+        """)
+       .HasIssue(
+           Issue.WRN("Proj0221", "Define the <RepositoryType> node explicitly or define the <IsPackable> node with value 'false'"));
 
     [Test]
     public void url() => new DefinePackageInfo()
@@ -133,6 +164,7 @@ public class Guards
             <PackageTags>Unit Test</PackageTags>
             <ProductName>Unit Test</ProductName>
             <RepositoryUrl>https://github.com/dotnet-project-file-analyzers/dotnet-project-file-analyzers</RepositoryUrl>
+            <RepositoryType>git</RepositoryType>
           </PropertyGroup>
 
           <ItemGroup>
@@ -164,6 +196,7 @@ public class Guards
             <PackageTags>Unit Test</PackageTags>
             <ProductName>Unit Test</ProductName>
             <RepositoryUrl>https://github.com/dotnet-project-file-analyzers/dotnet-project-file-analyzers</RepositoryUrl>
+            <RepositoryType>git</RepositoryType>
           </PropertyGroup>
 
           <ItemGroup>
