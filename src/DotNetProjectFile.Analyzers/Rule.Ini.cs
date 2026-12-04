@@ -60,6 +60,16 @@ public static partial class Rule
             tags: ["INI", ".editorconfig", ".globalconfig", "comma"],
             category: Category.CodeSmell);
 
+        public static DiagnosticDescriptor RemoveSpaceAfterComma => New(
+            id: 4013,
+            title: "Comma separated values should not have a space after the comma",
+            message: "Remove space after comma",
+            description:
+                "Spaces after the comma in comma separated values are redundant " +
+                "and can lead to inconsistent values.",
+            tags: ["INI", ".editorconfig", ".globalconfig", "comma"],
+            category: Category.CodeSmell);
+
         public static DiagnosticDescriptor RemoveSectionHeader => New(
             id: 4025,
             title: "Remove section header",
