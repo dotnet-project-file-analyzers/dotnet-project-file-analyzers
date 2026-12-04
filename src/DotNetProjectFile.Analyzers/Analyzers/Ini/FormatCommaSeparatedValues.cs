@@ -18,15 +18,17 @@ public sealed class FormatCommaSeparatedValues()
     /// <inheritdoc />
     protected override void Register(IniFileAnalysisContext context)
     {
-        foreach (var value in context.File.Entries.Select(entry => entry.Value).OfType<IniValue>())
+        foreach (var entry in context.File.Entries.Where(entry => !IsFreeText(entry.Key)))
         {
-            if (value.Text is { Length: >= 1 } text
+            if (entry.Value is { Text: { Length: >= 1 } text } value
                 && value.Tokens.FirstOrNone(token => token.Kind is Kind.ValueToken) is { } valueToken)
             {
                 Report(text, valueToken.End - text.Length, context);
             }
         }
     }
+
+    private static bool IsFreeText(IniKey? key) => key?.Text.IsMatch("file_header_template") is true;
 
     private static void Report(string text, int start, IniFileAnalysisContext context)
     {
