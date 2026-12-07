@@ -1,4 +1,4 @@
-﻿name: Build
+name: Build
 on: 
   push:
     branches:
@@ -64,7 +64,7 @@ jobs:
     needs: build
     steps:
       - name: Setup dotnet
-        uses: actions/setup-dotnet@v6.0.0
+        uses: actions/setup-dotnet@v6.1.0
 
       - name: Download Artifact
         uses: actions/download-artifact@v8
