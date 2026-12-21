@@ -25,11 +25,11 @@
       },
       "NuGet.Common": {
         "type": "Direct",
-        "requested": "[8.0.0, )",
-        "resolved": "8.0.0",
-        "contentHash": "mRAZBFV3VhWtsmJk2L83bnJeEnB/9uOV8KcH3saSrcsdNCw9A0dMuFd1bImQpG7xp1VoU3erZ0NdMqTJ3RB//A==",
+        "requested": "[8.0.1, )",
+        "resolved": "8.0.1",
+        "contentHash": "58ZIr7qG9gTioJmTIvt/cJ/70+RnSBouBni5p8yNk3WdeHQAhIdOp6LF87mTlWfq6e65ymgvRfX7IVoxq7CQ7w==",
         "dependencies": {
-          "NuGet.Frameworks": "8.0.0"
+          "NuGet.Frameworks": "8.0.1"
         }
       },
       "NuGet.Frameworks": {
