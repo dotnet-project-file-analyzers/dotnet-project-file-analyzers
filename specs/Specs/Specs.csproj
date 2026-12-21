@@ -36,8 +36,8 @@
   <ItemGroup Label="Test tools">
     <PackageReference Include="AwesomeAssertions" Version="9.6.0" />
     <PackageReference Include="CodeAnalysis.TestTools" Version="5.1.0" />
-    <PackageReference Include="NuGet.Common" Version="8.0.0" />
-    <PackageReference Include="NuGet.Frameworks" Version="8.0.0" />
+    <PackageReference Include="NuGet.Common" Version="8.0.1" />
+    <PackageReference Include="NuGet.Frameworks" Version="8.0.1" />
     <PackageReference Include="NuGet.Packaging" Version="8.0.0" />
     <PackageReference Include="NuGet.Protocol" Version="8.0.0" />
     <PackageReference Include="System.Security.Cryptography.Pkcs" Version="11.0.0" />

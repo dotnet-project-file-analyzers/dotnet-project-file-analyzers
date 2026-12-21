@@ -15,8 +15,8 @@
 
   <ItemGroup>
     <PackageReference Include="Microsoft.CodeAnalysis.Common" Version="5.9.0" />
-    <PackageReference Include="NuGet.Common" Version="8.0.0" />
-    <PackageReference Include="NuGet.Frameworks" Version="8.0.0" />
+    <PackageReference Include="NuGet.Common" Version="8.0.1" />
+    <PackageReference Include="NuGet.Frameworks" Version="8.0.1" />
     <PackageReference Include="NuGet.Packaging" Version="8.0.0" />
     <PackageReference Include="NuGet.Protocol" Version="8.0.0" />
     <PackageReference Include="Qowaiv" Version="11.1.0" />
