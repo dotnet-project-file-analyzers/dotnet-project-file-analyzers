@@ -5,7 +5,6 @@ global using DotNetProjectFile.Analyzers.MsBuild;
 global using Microsoft.CodeAnalysis;
 global using Microsoft.CodeAnalysis.Diagnostics;
 global using TUnit.Core;
-global using TUnit.Core.Interfaces;
 global using Specs.TestTools;
 global using System;
 global using System.Collections.Generic;
