@@ -5,7 +5,6 @@ using System.IO;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using System.Text.RegularExpressions;
-using VerifyTests;
 
 namespace Design_specs;
 
@@ -124,15 +123,7 @@ public partial class Rules
     {
         var config = GetGlobalconfigContent();
 
-        var settings = new VerifySettings();
-        settings.UseDirectory(GetOutputPath());
-        settings.UseFileName("globalconfig");
-        settings.AutoVerify(fileName => !File.Exists(fileName));
-        
-        VerifierSettings.UseUtf8NoBom();
-        VerifierSettings.FixNewlinesOnRead();
-
-        await VerifyTUnit.Verifier.Verify(config, settings);
+        await Snapshot.Verify(config, GetOutputPath(), "globalconfig");
     }
 
     private static string GetOutputPath([CallerFilePath] string? path = null)

@@ -40,11 +40,10 @@
     <PackageReference Include="NuGet.Frameworks" Version="8.0.1" />
     <PackageReference Include="NuGet.Packaging" Version="8.0.0" />
     <PackageReference Include="NuGet.Protocol" Version="8.0.0" />
+    <PackageReference Include="Qowaiv.TestTools" Version="11.2.1" />
     <PackageReference Include="System.Security.Cryptography.Pkcs" Version="11.0.0" />
     <PackageReference Include="System.Security.Cryptography.Xml" Version="11.0.0" />
     <PackageReference Include="TUnit" Version="1.90.6" />
-    <PackageReference Include="Verify" Version="[31.28.0]" />
-    <PackageReference Include="Verify.TUnit" Version="[31.28.0]" />
   </ItemGroup>
 
   <ItemGroup Label="Build tools">

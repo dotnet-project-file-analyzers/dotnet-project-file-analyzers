@@ -1,8 +1,9 @@
 using DotNetProjectFile.CodeAnalysis;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.Text;
+using Qowaiv.TestTools.IO;
+using System.IO;
 using System.Threading;
-using VerifyTests;
 
 namespace CodeAnalysis.ProjectFiles_specs;
 
@@ -14,13 +15,15 @@ public class MsBuildProject
         const string saved = "<Project><PropertyGroup><A>1</A></PropertyGroup></Project>";
         const string edited = "<Project><PropertyGroup><A>2</A></PropertyGroup></Project>";
 
-        using var file = await TempFile.CreateText(saved, ".csproj");
+        using var directory = new TemporaryDirectory();
+        var file = directory.CreateFile("Project.csproj");
+        await File.WriteAllTextAsync(file.FullName, saved);
         var files = new ProjectFiles();
 
-        files.MsBuildProject(new BufferText(file.Path, saved))!.Text.ToString().Should().Be(saved);
+        files.MsBuildProject(new BufferText(file.FullName, saved))!.Text.ToString().Should().Be(saved);
 
         // Like an IDE: the buffer changes, the file on disk does not (yet).
-        files.MsBuildProject(new BufferText(file.Path, edited))!.Text.ToString().Should().Be(edited);
+        files.MsBuildProject(new BufferText(file.FullName, edited))!.Text.ToString().Should().Be(edited);
     }
 }
 
