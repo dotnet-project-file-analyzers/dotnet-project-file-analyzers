@@ -255,6 +255,7 @@ reported to the [GitHub repository](https://github.com/dotnet-project-file-analy
 * [**Proj4010** Sections should contain at least one key-value pair](rules/Proj4010.md)
 * [**Proj4011** Define INI key once](rules/Proj4011.md)
 * [**Proj4012** Comma separated values should not end with a comma](rules/Proj4012.md)
+* [**Proj4013** Comma separated values should not have a space after the comma](rules/Proj4013.md)
 
 ## .globalconfig
 * [**Proj4025** Remove section header](rules/Proj4025.md)

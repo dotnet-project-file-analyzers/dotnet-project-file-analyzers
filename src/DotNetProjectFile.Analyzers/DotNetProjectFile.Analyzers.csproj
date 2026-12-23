@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <Import Project="../../props/common.props" />
 
@@ -91,6 +91,7 @@ v1.*
 - Fixed bug in file cache that could cause analyzers to analyze older versions of a file (mostly when working inside an IDE).
 - Fixed bug causing crashes when absolute paths were resolved in the analyzers.
 - Proj0221: Define <RepositoryType> in for packages. (NEW RULE)
+- Proj4013: Comma separated values should not have a space after the comma. (NEW RULE)
 ]]>
     </ToBeReleased>
     <PackageReleaseNotes>

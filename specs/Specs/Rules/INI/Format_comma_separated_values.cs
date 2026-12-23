@@ -1,11 +1,11 @@
 using DotNetProjectFile.Analyzers.Ini;
 
-namespace Rules.INI.Remove_trailing_comma;
+namespace Rules.INI.Format_comma_separated_values;
 
 public class Reports
 {
     [Test]
-    public void on_trailing_comma() => new RemoveTrailingComma()
+    public void on_trailing_comma() => new FormatCommaSeparatedValues()
         .ForInlineGlobalconfig("""
         is_global = true
 
@@ -15,7 +15,7 @@ public class Reports
             Issue.WRN("Proj4012", "Remove trailing comma").WithSpan(02, 55, 02, 56));
 
     [Test]
-    public void on_trailing_comma_before_comment_and_whitespace() => new RemoveTrailingComma()
+    public void on_trailing_comma_before_comment_and_whitespace() => new FormatCommaSeparatedValues()
         .ForInlineGlobalconfig("""
         is_global = true
 
@@ -25,7 +25,7 @@ public class Reports
             Issue.WRN("Proj4012", "Remove trailing comma").WithSpan(02, 55, 02, 56));
 
     [Test]
-    public void on_trailing_comma_in_ini_file() => new RemoveTrailingComma()
+    public void on_trailing_comma_in_ini_file() => new FormatCommaSeparatedValues()
         .ForInlineIni("""
         [section]
         key = public,private,
@@ -37,7 +37,7 @@ public class Reports
 public class Guards
 {
     [Test]
-    public void comma_separated_values_without_trailing_comma() => new RemoveTrailingComma()
+    public void comma_separated_values_without_trailing_comma() => new FormatCommaSeparatedValues()
         .ForInlineEditorconfig("""
         root = true
 
@@ -48,7 +48,7 @@ public class Guards
         .HasNoIssues();
 
     [Test]
-    public void values_without_commas() => new RemoveTrailingComma()
+    public void values_without_commas() => new FormatCommaSeparatedValues()
         .ForInlineGlobalconfig("""
         is_global = true
 

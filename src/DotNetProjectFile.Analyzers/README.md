@@ -205,6 +205,7 @@ The package contains analyzers that analyze .NET project files.
 * [**Proj4010** Sections should contain at least one key-value pair](https://dotnet-project-file-analyzers.github.io/rules/Proj4010.html)
 * [**Proj4011** Define INI keys once](https://dotnet-project-file-analyzers.github.io/rules/Proj4011.html)
 * [**Proj4012** Comma separated values should not end with a comma](https://dotnet-project-file-analyzers.github.io/rules/Proj4012.html)
+* [**Proj4013** Comma separated values should not have a space after the comma](https://dotnet-project-file-analyzers.github.io/rules/Proj4013.html)
 
 ## .globalconfig
 * [**Proj4025** Remove section header](https://dotnet-project-file-analyzers.github.io/rules/Proj4025.html)
