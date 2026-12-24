@@ -18,13 +18,15 @@ public readonly struct WarningPragmas(IReadOnlyCollection<WarningPragma> warning
         => w.DiagnosticId == diagnosticId
         && w.Location.SourceSpan.Start < location.SourceSpan.Start).IsDisabled;
 
-    public static WarningPragmas New<TProjectFile>(TProjectFile project) where TProjectFile : ProjectFile, XmlAnalysisNode
-        => new([.. project.Element
-            .DescendantNodes()
-            .OfType<XComment>()
-            .Select(c => WarningPragma.New(c, project))
-            .OfType<WarningPragma>()
-            .OrderByDescending(p => p.Location.SourceSpan.Start)]);
+    public static WarningPragmas New<TProjectFile>(TProjectFile project) where TProjectFile : ProjectFile, XmlAnalysisNode => new(
+    [
+        .. project.Element
+        .DescendantNodes()
+        .OfType<XComment>()
+        .Select(c => WarningPragma.New(c, project))
+        .OfType<WarningPragma>()
+        .OrderByDescending(p => p.Location.SourceSpan.Start),
+    ]);
 
     /// <inheritdoc />
     public IEnumerator<WarningPragma> GetEnumerator() => Warnings.GetEnumerator();

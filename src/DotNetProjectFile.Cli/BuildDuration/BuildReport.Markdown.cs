@@ -52,12 +52,14 @@ public sealed partial record BuildReport
         Table(
             sb,
             [new("Measurement"), new("Duration", Right: true), new("%", Right: true)],
-            [.. measurements.Select(m => new[]
-            {
-                m.Name,
-                Cell(m.Duration),
-                PercentageCell(m.Duration, TotalDuration),
-            })]);
+            [
+                .. measurements.Select(m => new[]
+                {
+                    m.Name,
+                    Cell(m.Duration),
+                    PercentageCell(m.Duration, TotalDuration),
+                }),
+            ]);
 
         var note = "Total is the duration of `dotnet build`. Besides restoring and building, it includes starting up, and evaluating the projects to restore. NuGet restore is the sum of the durations NuGet reported per project, and excludes evaluating the project graph. Depending on the number of MSBuild nodes, projects restore and compile in parallel, and analyzers and generators run concurrently, so the NuGet restore, compilation, analyzer, and generator totals can exceed the build duration.";
 
@@ -89,7 +91,8 @@ public sealed partial record BuildReport
             Table(
                 sb,
                 [new("Project"), new("Duration", Right: true), new("%", Right: true)],
-                [.. Restores
+                [
+                    .. Restores
                     .OrderByDescending(restore => restore.Duration)
                     .ThenBy(restore => restore.Project, StringComparer.OrdinalIgnoreCase)
                     .Select(restore => new[]
@@ -97,7 +100,8 @@ public sealed partial record BuildReport
                         restore.Project,
                         restore.Duration.Format(),
                         PercentageCell(restore.Duration, NuGetRestoreDuration),
-                    })]);
+                    }),
+                ]);
         }
 
         if (frameworks.Length > 1)
@@ -121,27 +125,29 @@ public sealed partial record BuildReport
             Table(
                 sb,
                 [.. columns],
-                [.. frameworks.Select(framework =>
-                {
-                    var compilations = For(framework).ToArray();
-                    var compilation = compilations.Select(c => c.Duration).Sum();
-
-                    var cells = new List<string>
+                [
+                    .. frameworks.Select(framework =>
                     {
-                        Display(framework),
-                        compilations.Select(c => c.Project).Distinct(StringComparer.OrdinalIgnoreCase).Count().ToString(CultureInfo.InvariantCulture),
-                        compilation.Format(),
-                        PercentageCell(compilation, TotalCompilationDuration),
-                        Cell(compilations.Select(c => c.TotalAnalyzerDuration).Sum()),
-                    };
+                        var compilations = For(framework).ToArray();
+                        var compilation = compilations.Select(c => c.Duration).Sum();
 
-                    if (HasGenerators)
-                    {
-                        cells.Add(Cell(compilations.Select(c => c.TotalGeneratorDuration).Sum()));
-                    }
+                        var cells = new List<string>
+                        {
+                            Display(framework),
+                            compilations.Select(c => c.Project).Distinct(StringComparer.OrdinalIgnoreCase).Count().ToString(CultureInfo.InvariantCulture),
+                            compilation.Format(),
+                            PercentageCell(compilation, TotalCompilationDuration),
+                            Cell(compilations.Select(c => c.TotalAnalyzerDuration).Sum()),
+                        };
 
-                    return cells.ToArray();
-                })]);
+                        if (HasGenerators)
+                        {
+                            cells.Add(Cell(compilations.Select(c => c.TotalGeneratorDuration).Sum()));
+                        }
+
+                        return cells.ToArray();
+                    }),
+                ]);
         }
 
         sb.AppendLine().AppendLine("## Compilations").AppendLine();
@@ -170,7 +176,8 @@ public sealed partial record BuildReport
         Table(
             sb,
             [.. compilationColumns],
-            [.. Compilations
+            [
+                .. Compilations
                 .OrderByDescending(c => c.Duration)
                 .ThenBy(c => c.Project, StringComparer.OrdinalIgnoreCase)
                 .Select(c =>
@@ -192,7 +199,8 @@ public sealed partial record BuildReport
                     }
 
                     return cells.ToArray();
-                })]);
+                }),
+            ]);
 
         if (compiled.Values.Any(count => count > 1))
         {

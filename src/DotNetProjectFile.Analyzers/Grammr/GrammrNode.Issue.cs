@@ -60,6 +60,6 @@ public abstract partial class GrammrNode
                 SourceTree.Path.ToString(),
                 SourceTree.SourceText.TextSpan(span),
                 span),
-            messageArgs)
+            messageArgs),
     ];
 }

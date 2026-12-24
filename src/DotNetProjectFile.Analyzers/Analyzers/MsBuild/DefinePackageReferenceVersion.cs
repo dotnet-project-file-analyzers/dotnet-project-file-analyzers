@@ -33,6 +33,6 @@ public sealed class DefinePackageReferenceVersion()
         .OfType<PackageVersion>()
         .Where(r => r.Version is { Length: > 0 })
         .Where(r => r.IncludeOrUpdate is { Length: > 0 })
-        .Select(r => r.IncludeOrUpdate)
+        .Select(r => r.IncludeOrUpdate),
     ];
 }

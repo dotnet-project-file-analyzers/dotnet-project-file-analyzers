@@ -106,12 +106,14 @@ public static class Licenses
     /// Lazy, as only packages that ship a license file need text matching,
     /// and building the n-grams for all license texts is expensive.
     /// </remarks>
-    private static readonly Lazy<(NGramsCollection NGrams, SingleLicense License)[]> LicenseTextLookup = new(()
-        => [.. All
+    private static readonly Lazy<(NGramsCollection NGrams, SingleLicense License)[]> LicenseTextLookup = new(() =>
+    [
+        .. All
         .OfType<SingleLicense>()
         .Where(license => license.BaseLicense is null)
         .SelectMany(license => (license.SpdxInfo?.LicenseTexts ?? []).Select(text => (Text: text, License: license)))
-        .Select(pair => (PrepareLicenseText(pair.Text).GetNGrams(LicenseTextLookupNGramSize), pair.License))]);
+        .Select(pair => (PrepareLicenseText(pair.Text).GetNGrams(LicenseTextLookupNGramSize), pair.License)),
+    ]);
 
     private static readonly ImmutableArray<string> GenericLicenseUrlDomains =
     [
