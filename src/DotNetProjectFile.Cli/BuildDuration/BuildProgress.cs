@@ -141,8 +141,7 @@ public sealed class BuildProgress(string buildTarget, Stopwatch stopwatch)
     }
 
     [Pure]
-    private static string Fit(string text, int width)
-        => text.Length > width
+    private static string Fit(string text, int width) => text.Length > width
         ? string.Concat(text.AsSpan(0, width - 3), "...")
         : text.PadRight(width);
 

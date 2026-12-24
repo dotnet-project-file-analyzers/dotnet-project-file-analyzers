@@ -38,8 +38,8 @@ public sealed class ResourceFileInfo(IOFile info)
 
     private static CultureInfo TryCulture(string name)
         => name.Split('.') is {Length: > 1 } parts && Cultures.TryGetValue(parts[^1], out var culture)
-        ? culture
-        : CultureInfo.InvariantCulture;
+            ? culture
+            : CultureInfo.InvariantCulture;
 
     private static FrozenDictionary<string, CultureInfo> Cultures
         => field ??= CultureInfo

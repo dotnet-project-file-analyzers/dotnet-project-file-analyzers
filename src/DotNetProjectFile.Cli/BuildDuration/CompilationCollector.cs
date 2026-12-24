@@ -246,17 +246,17 @@ public sealed class CompilationCollector
                 && Generators.Count == 0
                 && TotalAnalyzerDuration == TimeSpan.Zero
                 && TotalGeneratorDuration == TimeSpan.Zero
-                ? null
-                : new()
-                {
-                    Project = name.Success ? name.Groups["project"].Value : Name ?? string.Empty,
-                    TargetFramework = name.Success ? name.Groups["tfm"].Value : string.Empty,
-                    Duration = finished - started,
-                    TotalAnalyzerDuration = TotalAnalyzerDuration,
-                    TotalGeneratorDuration = TotalGeneratorDuration,
-                    Analyzers = Analyzers.ToImmutable(),
-                    Generators = Generators.ToImmutable(),
-                };
+                    ? null
+                    : new()
+                    {
+                        Project = name.Success ? name.Groups["project"].Value : Name ?? string.Empty,
+                        TargetFramework = name.Success ? name.Groups["tfm"].Value : string.Empty,
+                        Duration = finished - started,
+                        TotalAnalyzerDuration = TotalAnalyzerDuration,
+                        TotalGeneratorDuration = TotalGeneratorDuration,
+                        Analyzers = Analyzers.ToImmutable(),
+                        Generators = Generators.ToImmutable(),
+                    };
         }
 
         /// <summary>Gets the name of the compilation, when it is sent to, or received from, the compiler server.</summary>

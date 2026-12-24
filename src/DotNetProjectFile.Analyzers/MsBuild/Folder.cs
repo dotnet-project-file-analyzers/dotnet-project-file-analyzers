@@ -7,6 +7,6 @@ public sealed class Folder(XElement element, Node parent, MsBuildProject project
 
     public override IODirectory Value
         => Include is { }
-        ? Project.Path.Directory.SubDirectory(Include)
-        : IODirectory.Empty;
+            ? Project.Path.Directory.SubDirectory(Include)
+            : IODirectory.Empty;
 }

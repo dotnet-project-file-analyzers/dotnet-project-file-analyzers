@@ -32,6 +32,6 @@ public sealed class TUnitUsage() : MsBuildProjectFileAnalyzer(
 
     private static XmlAnalysisNode GetOutputType(MsBuildProject project)
         => project.Property<OutputType>() is { } output && output.Project == project
-        ? output
-        : project;
+            ? output
+            : project;
 }

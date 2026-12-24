@@ -26,12 +26,11 @@ internal sealed class NodeFactory
     [Pure]
     public Node Create(XElement element, Node parent, SolutionFile project)
         => Lookup(element).TryGetValue(element.Name.LocalName, out var con)
-        ? con(element, parent, project)
-        : new Unknown(element, parent, project);
+            ? con(element, parent, project)
+            : new Unknown(element, parent, project);
 
     [Pure]
-    private Dictionary<string, CtorFunc> Lookup(XElement element)
-        => element.Depth >= 2
+    private Dictionary<string, CtorFunc> Lookup(XElement element) => element.Depth >= 2
         ? CaseInsensitive
         : CaseSensitive;
 

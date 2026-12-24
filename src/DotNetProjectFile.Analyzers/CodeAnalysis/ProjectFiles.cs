@@ -32,8 +32,8 @@ public sealed partial class ProjectFiles
 
     public MsBuildProject? MsBuildProject(AdditionalText text)
         => AnalyzerTypes.MsBuild(text.Location) is { } type
-        ? MsBuildProjects.TryGetOrUpdate(text, _ => MsBuild.MsBuildProject.Load(type, text, this))
-        : null;
+            ? MsBuildProjects.TryGetOrUpdate(text, _ => MsBuild.MsBuildProject.Load(type, text, this))
+            : null;
 
     public Resource? ResourceFile(IOFile file)
         => ResourceFiles.TryGetOrUpdate(file, Create_ResourceFile);
@@ -49,17 +49,15 @@ public sealed partial class ProjectFiles
         return context.Options.AdditionalFiles
             .Select(a => a.Location)
             .FirstOrDefault(f => f.Name.IsMatch(file)) is { HasValue: true } additional
-
-            ? MsBuildProject(additional)
-
-            : context.Compilation?.Assembly?.Locations
-                .Select(l => IOFile.Parse(l.SourceTree?.FilePath))
-                .Where(file => file.HasValue)
-                .SelectMany(file => file.Directory.AncestorsAndSelf())
-                .Distinct()
-                .Select(dir => MsBuildProject(dir.File(file)))
-                .OfType<MsBuildProject>()
-                .FirstOrDefault();
+                ? MsBuildProject(additional)
+                : context.Compilation?.Assembly?.Locations
+                    .Select(l => IOFile.Parse(l.SourceTree?.FilePath))
+                    .Where(file => file.HasValue)
+                    .SelectMany(file => file.Directory.AncestorsAndSelf())
+                    .Distinct()
+                    .Select(dir => MsBuildProject(dir.File(file)))
+                    .OfType<MsBuildProject>()
+                    .FirstOrDefault();
 
         static string? GetBuildProjectFile(CompilationAnalysisContext context)
         {

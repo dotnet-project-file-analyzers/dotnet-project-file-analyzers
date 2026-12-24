@@ -19,6 +19,6 @@ public sealed class SdkNode(JsonObject root)
         => RollForward is JsonString value
         && value.Text.All(char.IsLetter)
         && Enum.TryParse<RollForwardPolicy>(value.Text, ignoreCase: true, out var policy)
-        ? policy
-        : RollForwardPolicy.None;
+            ? policy
+            : RollForwardPolicy.None;
 }

@@ -8,7 +8,7 @@ public static class GlobalJsonFile
     {
         public SdkNode? SdkNode
             => (file.Value as JsonObject)?.Property<JsonObject>("sdk") is { } sdk
-            ? new SdkNode(sdk)
-            : null;
+                ? new SdkNode(sdk)
+                : null;
     }
 }

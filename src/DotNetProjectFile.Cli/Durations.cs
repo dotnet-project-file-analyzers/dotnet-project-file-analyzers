@@ -13,8 +13,8 @@ public static class Durations
         [Pure]
         public static TimeSpan ParseSeconds(string seconds)
             => seconds.StartsWith('<')
-            ? TimeSpan.FromSeconds(double.Parse(seconds[1..], CultureInfo.InvariantCulture) / 2)
-            : TimeSpan.FromSeconds(double.Parse(seconds, CultureInfo.InvariantCulture));
+                ? TimeSpan.FromSeconds(double.Parse(seconds[1..], CultureInfo.InvariantCulture) / 2)
+                : TimeSpan.FromSeconds(double.Parse(seconds, CultureInfo.InvariantCulture));
 
         /// <summary>Parses a duration like <c>26 ms</c> or <c>13,88 sec</c>.</summary>
         /// <remarks>The number is formatted with the current culture, so it can use a comma.</remarks>
@@ -40,8 +40,8 @@ public static class Durations
         [Pure]
         public string Short()
             => duration.TotalMinutes >= 1
-            ? invariant($"{(int)duration.TotalMinutes}m{duration.Seconds:00}s")
-            : invariant($"{duration.Seconds}s");
+                ? invariant($"{(int)duration.TotalMinutes}m{duration.Seconds:00}s")
+                : invariant($"{duration.Seconds}s");
 
         public string Format()
         {

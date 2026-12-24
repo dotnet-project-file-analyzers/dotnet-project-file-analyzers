@@ -38,8 +38,8 @@ public readonly struct IOFile : IEquatable<IOFile>, IFormattable, IComparable<IO
     public IODirectory Directory
 #pragma warning disable S2365 // Properties should not make collection or array copies
         => HasValue
-        ? new(Parts.Take(Parts.Length - 1).ToArray())
-        : throw new InvalidOperationException("Path is empty");
+            ? new(Parts.Take(Parts.Length - 1).ToArray())
+            : throw new InvalidOperationException("Path is empty");
 #pragma warning restore S2365 // Properties should not make collection or array copies
 
     /// <summary>Creates a <see cref="FileInfo"/> based on the path.</summary>
@@ -67,20 +67,20 @@ public readonly struct IOFile : IEquatable<IOFile>, IFormattable, IComparable<IO
     /// <summary>Gets the extension of the path.</summary>
     public string Extension
         => Parts.Length == 0
-        ? string.Empty
-        : Path.GetExtension(Parts[^1]);
+            ? string.Empty
+            : Path.GetExtension(Parts[^1]);
 
     /// <summary>Gets the name of the file.</summary>
     public string Name
         => Parts.Length == 0
-        ? string.Empty
-        : Parts[^1];
+            ? string.Empty
+            : Parts[^1];
 
     /// <summary>Gets the name of the file without extension.</summary>
     public string NameWithoutExtension
         => Parts.Length == 0
-        ? string.Empty
-        : Path.GetFileNameWithoutExtension(Parts[^1]);
+            ? string.Empty
+            : Path.GetFileNameWithoutExtension(Parts[^1]);
 
     /// <inheritdoc cref="FileInfo.Exists" />
     public bool Exists => Info?.Exists ?? false;
@@ -227,6 +227,6 @@ public readonly struct IOFile : IEquatable<IOFile>, IFormattable, IComparable<IO
 
     public static IOFile Parse(string? str)
         => str?.Trim() is { Length: > 0 } trimmed
-        ? new(IOPath.Split([trimmed]))
-        : Empty;
+            ? new(IOPath.Split([trimmed]))
+            : Empty;
 }

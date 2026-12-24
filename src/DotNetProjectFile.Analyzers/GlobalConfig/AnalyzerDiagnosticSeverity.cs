@@ -26,14 +26,14 @@ public sealed class AnalyzerDiagnosticSeverity(IniEntry entry)
     /// <summary>The parsed value of the entry.</summary>
     public DiagnosticSeverityLevel? Level
         => Enum.TryParse<DiagnosticSeverityLevel>(Value, ignoreCase: true, out var level)
-        ? level
-        : null;
+            ? level
+            : null;
 
     /// <summary>Creates a typed entry.</summary>
     public static AnalyzerDiagnosticSeverity? Create(IniEntry entry)
         => Matches(entry.Key?.Text)
-        ? new(entry)
-        : null;
+            ? new(entry)
+            : null;
 
     private static bool Matches(string? key)
         => key is { }

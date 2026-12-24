@@ -39,8 +39,7 @@ public static class PackageCache
             : @"~/.nuget/packages";
     }
 
-    public static Package? GetPackage(string? name, string? version)
-        => name is { } n
+    public static Package? GetPackage(string? name, string? version) => name is { } n
         ? GetPackage(new(n, version))
         : null;
 
@@ -49,8 +48,8 @@ public static class PackageCache
     /// </remarks>
     public static Package? GetPackage(PackageVersionInfo info)
         => info is { Name.Length: > 0 }
-        ? cache.GetOrAdd(info, i => new(() => Resolve(i))).Value
-        : null;
+            ? cache.GetOrAdd(info, i => new(() => Resolve(i))).Value
+            : null;
 
     private static Package? Resolve(PackageVersionInfo info)
     {

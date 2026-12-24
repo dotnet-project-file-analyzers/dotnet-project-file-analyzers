@@ -24,8 +24,8 @@ internal sealed class NodeFactory
     [Pure]
     public Node Create(XElement element, Node parent, NuGetConfigFile configFile)
         => CaseInsensitive.TryGetValue(element.Name.LocalName, out var con)
-        ? con(element, parent, configFile)
-        : new Unknown(element, parent, configFile);
+            ? con(element, parent, configFile)
+            : new Unknown(element, parent, configFile);
 
     [Pure]
     private static Type[] GetCtorParameterTypes()

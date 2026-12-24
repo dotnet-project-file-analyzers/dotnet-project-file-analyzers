@@ -76,8 +76,8 @@ public readonly struct IODirectory : IEquatable<IODirectory>, IFormattable, ICom
     /// <summary>Gets the parent directory.</summary>
     public IODirectory Parent
         => HasValue
-        ? new([.. Parts.Take(Parts.Length - 1)])
-        : throw new InvalidOperationException("Path is empty");
+            ? new([.. Parts.Take(Parts.Length - 1)])
+            : throw new InvalidOperationException("Path is empty");
 
     /// <summary>Creates a new sub directory.</summary>
     public IODirectory SubDirectory(params string[] paths)
@@ -133,8 +133,8 @@ public readonly struct IODirectory : IEquatable<IODirectory>, IFormattable, ICom
     /// <summary>Gets the name of the directory.</summary>
     public string Name
         => Parts.Length == 0
-        ? string.Empty
-        : Parts[^1];
+            ? string.Empty
+            : Parts[^1];
 
     /// <inheritdoc />
     public int CompareTo(IODirectory other) => string.Compare(ToString(), other.ToString(), true);
@@ -162,8 +162,8 @@ public readonly struct IODirectory : IEquatable<IODirectory>, IFormattable, ICom
 
     public static IODirectory Parse(string? str)
         => str?.Trim() is { Length: > 0 } trimmed
-        ? new(IOPath.Split([trimmed]))
-        : Empty;
+            ? new(IOPath.Split([trimmed]))
+            : Empty;
 
     [Pure]
     private IEnumerable<FileInfo>? IterateFiles(string path)

@@ -17,8 +17,7 @@ public readonly struct WarningPragma(string diagnosticId, bool disable, Location
     public Location Location { get; } = location;
 
     /// <inheritdoc />
-    public override string ToString()
-        => IsDisabled
+    public override string ToString() => IsDisabled
         ? $"#pragma warning disable {DiagnosticId}@{Location.GetLineSpan().StartLinePosition}"
         : $"#pragma warning restore {DiagnosticId}@{Location.GetLineSpan().StartLinePosition}";
 
