@@ -3,7 +3,7 @@
   <Import Project="$(MSBuildThisFileDirectory)CompilerVisible.props" />
 
   <ItemGroup>
-    <GlobalAnalyzerConfigFiles Include="$(MSBuildThisFileDirectory)DotNetProjectFile.globalconfig" />
+    <GlobalAnalyzerConfigFiles Include="$(MSBuildThisFileDirectory)DotNetProjectFile.Analyzers.globalconfig" Visible="false" />
   </ItemGroup>
 
   <PropertyGroup>

@@ -18,7 +18,7 @@
     <!-- globalconfig files -->
     <AdditionalFiles
       Include="@(GlobalAnalyzerConfigFiles)"
-      Exclude="@(AdditionalFiles)"
+      Exclude="@(AdditionalFiles);$(MSBuildThisFileDirectory)DotNetProjectFile.Analyzers.globalconfig"
       AnalyzerType="GlobalConfig" />
 
     <AdditionalFiles
