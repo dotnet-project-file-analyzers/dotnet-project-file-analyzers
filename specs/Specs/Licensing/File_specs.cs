@@ -34,7 +34,7 @@ public class Can_be_determined
     [DiagnosticAnalyzer(LanguageNames.CSharp, LanguageNames.VisualBasic)]
     private sealed class Analyzer() : MsBuildProjectFileAnalyzer(new("XXX", "XXX", "XXX", "XXX", DiagnosticSeverity.Warning, true))
     {
-        public Dictionary<string, LicenseExpression> Detected { get; } = new(StringComparer.OrdinalIgnoreCase);
+        public Dictionary<string, LicenseExpression> Detected { get; } = [with(StringComparer.OrdinalIgnoreCase)];
 
         protected override void Register(ProjectFileAnalysisContext context)
         {

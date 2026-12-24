@@ -7,7 +7,7 @@ namespace DotNetProjectFile.MsBuild;
 /// </summary>
 public static class NodeExtensions
 {
-    private static readonly Regex WhitespaceRegex = new(@"\s+", RegexOptions.Compiled | RegexOptions.ExplicitCapture);
+    private static readonly Regex WhitespaceRegex = new(@"\s+", RegexOptions.Compiled | RegexOptions.ExplicitCapture, TimeSpan.FromSeconds(1));
 
     extension(Node? node)
     {

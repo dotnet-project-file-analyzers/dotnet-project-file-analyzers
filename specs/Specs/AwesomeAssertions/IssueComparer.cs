@@ -10,7 +10,7 @@ internal sealed class IssueComparer : IEqualityComparer<Issue>
         (null, { }) => false,
         ({ }, null) => false,
         _ => x.Id == y.Id
-            && y.Severity == y.Severity
+            && x.Severity == y.Severity
             && x.Message == y.Message
             && (x.Span == default
                 || y.Span == default

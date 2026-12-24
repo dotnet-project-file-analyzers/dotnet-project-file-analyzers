@@ -1,5 +1,3 @@
-using Grammr.Lexers;
-
 namespace Grammr.Lexers;
 
 internal sealed class CharRange(uint min, uint max, string? kind) : Lexer(kind)

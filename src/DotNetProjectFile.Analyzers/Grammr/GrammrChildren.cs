@@ -1,11 +1,11 @@
 namespace Grammr;
 
-[DebuggerTypeProxy(typeof(CollectionDebugView))]
+/// <summary>A collection of <see cref="GrammrNode"/>s.</summary>
 [DebuggerDisplay("Count = {Count}")]
 public sealed class GrammrChildren(int capacity = 0) : IReadOnlyList<GrammrNode>
 {
-    [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-    private readonly List<GrammrNode> Collection = new(capacity);
+    [DebuggerBrowsable(DebuggerBrowsableState.RootHidden)]
+    private readonly List<GrammrNode> Collection = [with(capacity)];
 
     /// <inheritdoc />
     public GrammrNode this[int index] => Collection[index];

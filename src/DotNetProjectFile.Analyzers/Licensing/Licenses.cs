@@ -115,35 +115,6 @@ public static class Licenses
         .Select(pair => (PrepareLicenseText(pair.Text).GetNGrams(LicenseTextLookupNGramSize), pair.License)),
     ]);
 
-    private static readonly ImmutableArray<string> GenericLicenseUrlDomains =
-    [
-        "opensource.org/licenses/",
-        "licenses.nuget.org/",
-        "spdx.org/licenses/",
-    ];
-
-    private static readonly Dictionary<string, string> AdditionalLicenseUrlsRaw = new()
-    {
-        ["http://go.microsoft.com/fwlink/?LinkId=329770"] = "MIT",
-        ["https://github.com/dotnet/standard/blob/master/LICENSE.TXT"] = "MIT",
-        ["https://github.com/dotnet/corefx/blob/master/LICENSE.TXT"] = "MIT",
-        ["https://github.com/dotnet/coreclr/blob/master/LICENSE.TXT"] = "MIT",
-        ["https://github.com/dotnet/roslyn/blob/master/License.txt"] = "MIT",
-        ["https://github.com/dotnet/core-setup/blob/master/LICENSE.TXT"] = "MIT",
-        ["https://github.com/Microsoft/visualfsharp/blob/master/License.txt"] = "MIT",
-        ["https://raw.githubusercontent.com/aspnet/AspNetCore/2.0.0/LICENSE.txt"] = "Apache-2.0",
-        ["https://raw.githubusercontent.com/aspnet/Home/2.0.0/LICENSE.txt"] = "Apache-2.0",
-        ["https://www.gnu.org/licenses/lgpl.html"] = "LGPL-3.0-only",
-        ["https://www.gnu.org/licenses/agpl.html"] = "AGPL-3.0-only",
-        ["https://www.gnu.org/licenses/gpl.html"] = "GPL-3.0-only",
-        ["https://www.gnu.org/licenses/fdl.html"] = "GFDL-1.3-only",
-        ["https://www.opensource.org/licenses/bsd-license.php"] = "BSD-2-Clause",
-    };
-
-    private static readonly FrozenDictionary<string, LicenseExpression> AdditionalLicenseUrls
-        = AdditionalLicenseUrlsRaw
-        .ToFrozenDictionary(x => SimplifyUrl(x.Key), x => FromExpression(x.Value), StringComparer.OrdinalIgnoreCase);
-
     private static readonly FrozenDictionary<string, LicenseExpression> SpdxLicenseUrls
         = All
         .OfType<SingleLicense>()
@@ -204,7 +175,7 @@ public static class Licenses
             _ => Unknown,
         };
 
-        LicenseExpression? TryGenericLicenseUrlDomains(string url)
+        static LicenseExpression? TryGenericLicenseUrlDomains(string url)
             => GenericLicenseUrlDomains
             .Select(url.TrimStart)
             .Where(trimmed => trimmed != url)
@@ -264,4 +235,31 @@ public static class Licenses
             return Unknown;
         }
     }
+
+    private static readonly ImmutableArray<string> GenericLicenseUrlDomains =
+    [
+        "opensource.org/licenses/",
+        "licenses.nuget.org/",
+        "spdx.org/licenses/",
+    ];
+
+    private static readonly FrozenDictionary<string, LicenseExpression> AdditionalLicenseUrls = new Dictionary<string, string>()
+    {
+#pragma warning disable S5332 // Clear-text protocols should not be used
+        ["http://go.microsoft.com/fwlink/?LinkId=329770"] = "MIT",
+        ["https://github.com/dotnet/standard/blob/master/LICENSE.TXT"] = "MIT",
+        ["https://github.com/dotnet/corefx/blob/master/LICENSE.TXT"] = "MIT",
+        ["https://github.com/dotnet/coreclr/blob/master/LICENSE.TXT"] = "MIT",
+        ["https://github.com/dotnet/roslyn/blob/master/License.txt"] = "MIT",
+        ["https://github.com/dotnet/core-setup/blob/master/LICENSE.TXT"] = "MIT",
+        ["https://github.com/Microsoft/visualfsharp/blob/master/License.txt"] = "MIT",
+        ["https://raw.githubusercontent.com/aspnet/AspNetCore/2.0.0/LICENSE.txt"] = "Apache-2.0",
+        ["https://raw.githubusercontent.com/aspnet/Home/2.0.0/LICENSE.txt"] = "Apache-2.0",
+        ["https://www.gnu.org/licenses/lgpl.html"] = "LGPL-3.0-only",
+        ["https://www.gnu.org/licenses/agpl.html"] = "AGPL-3.0-only",
+        ["https://www.gnu.org/licenses/gpl.html"] = "GPL-3.0-only",
+        ["https://www.gnu.org/licenses/fdl.html"] = "GFDL-1.3-only",
+        ["https://www.opensource.org/licenses/bsd-license.php"] = "BSD-2-Clause",
+    }
+    .ToFrozenDictionary(x => SimplifyUrl(x.Key), x => FromExpression(x.Value), StringComparer.OrdinalIgnoreCase);
 }

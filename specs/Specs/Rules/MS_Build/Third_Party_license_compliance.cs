@@ -462,9 +462,9 @@ public class Explore
             })
             .OfType<NuSpecFile>();
 
-        foreach (var url in urls)
+        foreach (var data in urls.Select(u => u.Metadata))
         {
-            Console.WriteLine($"{url.Metadata.Id} v{url.Metadata.Version}: {url.Metadata.License}");
+            Console.WriteLine($"{data.Id} v{data.Version}: {data.License}");
         }
     }
 }

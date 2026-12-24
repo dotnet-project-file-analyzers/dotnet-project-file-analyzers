@@ -187,7 +187,7 @@ public readonly struct IODirectory : IEquatable<IODirectory>, IFormattable, ICom
         if (Path.IsPathRooted(path) && Path.GetPathRoot(path) is { Length: > 0 } pathRoot)
         {
             start = new(pathRoot);
-            path = path.Substring(pathRoot.Length);
+            path = path[pathRoot.Length..];
         }
 
         IEnumerable<DirectoryInfo> enumerator = new RootDirectory(start);

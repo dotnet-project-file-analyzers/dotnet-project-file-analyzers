@@ -35,7 +35,7 @@ public sealed class GlobalConfiguration : IReadOnlyCollection<GlobalConfiguratio
     [Pure]
     public GlobalConfiguration Override(params GlobalConfigurationEntry[] overrides)
     {
-        var updated = new GlobalConfiguration(new(Lookup)) { Root = Root };
+        var updated = new GlobalConfiguration([with(Lookup)]) { Root = Root };
 
         foreach (var o in overrides)
         {

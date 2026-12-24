@@ -103,4 +103,4 @@ public class TryGetOrUpdate
     }
 }
 
-file record Entry(int Value = 42);
+file sealed record Entry(int Value = 42);

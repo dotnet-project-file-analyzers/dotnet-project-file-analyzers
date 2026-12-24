@@ -275,6 +275,7 @@ internal static partial class JsonFileParser
         return null;
     }
 
+#pragma warning disable S3218 // Inner class members should not shadow outer class "static" or type members
     internal static class Kind
     {
         public const string Whitespace = nameof(Whitespace);

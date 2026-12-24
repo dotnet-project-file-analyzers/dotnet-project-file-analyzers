@@ -1,3 +1,5 @@
+#pragma warning disable S1075 // Paths to user home directories should not be hardcoded
+
 using DotNetProjectFile.IO;
 using DotNetProjectFile.Licensing;
 using System.Collections.Frozen;
@@ -118,17 +120,17 @@ public class Generator
             ];
         }
 
-        string GetCurrentDirectoryPath([CallerFilePath] string? path = null)
+        static string GetCurrentDirectoryPath([CallerFilePath] string? path = null)
             => path is { Length: > 0 }
             ? Path.GetDirectoryName(path) ?? Directory.GetCurrentDirectory()
             : Directory.GetCurrentDirectory();
 
-        IODirectory GetCurrentDirectory([CallerFilePath] string? path = null)
+        static IODirectory GetCurrentDirectory([CallerFilePath] string? path = null)
             => IODirectory.Parse(GetCurrentDirectoryPath(path));
 
-        IEnumerable<License> GetAdditionalLicenses()
-        {
-            yield return new License
+        static IEnumerable<License> GetAdditionalLicenses() =>
+        [
+            new License
             {
                 LicenseId = "NET_Library_EULA_ENU",
                 Name = ".NET Library License Terms",
@@ -140,8 +142,8 @@ public class Generator
                     "https://www.microsoft.com/web/webpi/eula/net_library_eula_enu.htm",
                     "https://go.microsoft.com/fwlink/?LinkID=320539",
                 ],
-            };
-        }
+            },
+        ];
     }
 
     public sealed record LicenseList

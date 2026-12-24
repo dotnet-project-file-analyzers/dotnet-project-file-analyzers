@@ -1,13 +1,13 @@
 namespace DotNetProjectFile.CodeAnalysis;
 
 /// <summary>Represents a fixed set of #pragma warning's for a MS Build project file.</summary>
-[DebuggerTypeProxy(typeof(CollectionDebugView))]
 [DebuggerDisplay("Count = {Count}")]
 public readonly struct WarningPragmas(IReadOnlyCollection<WarningPragma> warnings) : IReadOnlyCollection<WarningPragma>
 {
+    /// <summary>No warning pragma's.</summary>
     public static readonly WarningPragmas None = new([]);
 
-    [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+    [DebuggerBrowsable(DebuggerBrowsableState.RootHidden)]
     private readonly IReadOnlyCollection<WarningPragma> Warnings = warnings;
 
     /// <inheritdoc />

@@ -83,7 +83,7 @@ public abstract class Node : XmlAnalysisNode
 
     internal Node Create(XElement element) => Factory.Create(element, this, Solution);
 
-    protected T? Convert<T>(string? value)
+    protected static T? Convert<T>(string? value)
         => TypeConverters.TryConvert<T>(value);
 
     /// <inheritdoc />
