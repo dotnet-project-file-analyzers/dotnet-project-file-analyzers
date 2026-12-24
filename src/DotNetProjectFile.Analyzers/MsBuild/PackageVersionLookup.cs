@@ -43,9 +43,9 @@ public sealed class PackageVersionLookup
 
     private sealed class Entries
     {
-        public readonly Dictionary<string, PackageReference> References = [with(StringComparer.Ordinal)];
+        public readonly Dictionary<string, PackageReference> References = new(StringComparer.Ordinal);
 
-        public readonly Dictionary<string, PackageVersion> Versions = [with(StringComparer.Ordinal)];
+        public readonly Dictionary<string, PackageVersion> Versions = new(StringComparer.Ordinal);
     }
 }
 

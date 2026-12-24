@@ -5,7 +5,7 @@ namespace Grammr;
 public sealed class GrammrChildren(int capacity = 0) : IReadOnlyList<GrammrNode>
 {
     [DebuggerBrowsable(DebuggerBrowsableState.RootHidden)]
-    private readonly List<GrammrNode> Collection = [with(capacity)];
+    private readonly List<GrammrNode> Collection = new(capacity);
 
     /// <inheritdoc />
     public GrammrNode this[int index] => Collection[index];
