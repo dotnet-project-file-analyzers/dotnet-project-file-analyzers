@@ -13,4 +13,5 @@ public static class MsBuildDefaults
     public static readonly bool RestorePackagesWithLockFile = false;
     public static readonly bool RestoreLockedMode = false;
     public static readonly bool ContinuousIntegrationBuild = false;
+    public static readonly bool CentralPackageTransitivePinningEnabled = false;
 }

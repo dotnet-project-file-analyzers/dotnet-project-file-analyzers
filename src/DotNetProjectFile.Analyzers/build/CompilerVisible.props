@@ -15,6 +15,7 @@
     These variables are read by the analyzers to make decisions about them.
     -->
   <ItemGroup>
+    <CompilerVisibleProperty Include="CentralPackageTransitivePinningEnabled" />
     <CompilerVisibleProperty Include="Configuration" />
     <CompilerVisibleProperty Include="DevelopmentDependency" />
     <CompilerVisibleProperty Include="EnableNETAnalyzers" />

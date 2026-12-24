@@ -89,6 +89,7 @@
       <![CDATA[
 v1.21.0
 - Proj0221: Define <RepositoryType> for packages. (NEW RULE)
+- Proj0810: Do not report transitive dependencies when transitive pinning is enabled. (FP)
 - File cache updates older versions of a file (mostly when working inside an IDE). (BUG)
 - Support absolute paths when resolved in the analyzers. (BUG)
 - .net.csproj resolves .globalconfig files. (BUG)

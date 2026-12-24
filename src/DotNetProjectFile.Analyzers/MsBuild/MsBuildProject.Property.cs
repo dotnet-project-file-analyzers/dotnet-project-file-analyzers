@@ -4,6 +4,18 @@ namespace DotNetProjectFile.MsBuild;
 
 public sealed partial class MsBuildProject
 {
+    /// <summary>Gets the target framework(s) for the MSBuild project.</summary>
+    /// <remarks>
+    /// <see cref="MsBuild.TargetFrameworks"/> prevails over
+    /// <see cref="TargetFramework"/>.
+    /// </remarks>
+    public IReadOnlyCollection<string> TargetFrameworks => this switch
+    {
+        _ when Property<TargetFrameworks>()?.Value is { Count: > 0 } many => many,
+        _ when Property<TargetFramework>()?.Value is { Length: > 0 } single => [single],
+        _ => [],
+    };
+
     public bool IsPackable()
         => isPackable
         ??= Property<IsPackable>()?.Value
