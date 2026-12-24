@@ -87,10 +87,11 @@
     </ToBeDecided>
     <ToBeReleased>
       <![CDATA[
-v1.*
-- Fixed bug in file cache that could cause analyzers to analyze older versions of a file (mostly when working inside an IDE).
-- Fixed bug causing crashes when absolute paths were resolved in the analyzers.
-- Proj0221: Define <RepositoryType> in for packages. (NEW RULE)
+v1.21.0
+- Proj0221: Define <RepositoryType> for packages. (NEW RULE)
+- File cache updates older versions of a file (mostly when working inside an IDE). (BUG)
+- Support absolute paths when resolved in the analyzers. (BUG)
+- .net.csproj resolves .globalconfig files. (BUG)
 ]]>
     </ToBeReleased>
     <PackageReleaseNotes>

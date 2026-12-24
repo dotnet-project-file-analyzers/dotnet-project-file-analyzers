@@ -35,6 +35,19 @@
 
   </ItemGroup>
 
+  <!--
+    The .NET SDK discovers .globalconfig files in the directories above @(Compile) items.
+    A .net.csproj has no compilation items, so discover the .globalconfig files from the
+    project directory and its parents here to apply their severities to reported findings.
+  -->
+  <ItemGroup Condition="'$(DiscoverGlobalAnalyzerConfigFiles)' != 'false'">
+    <_SdkProjectFile Include="$(MSBuildProjectFullPath)" />
+    <_GlobalConfigDirectory Include="@(_SdkProjectFile->GetPathsOfAllDirectoriesAbove())" />
+    <GlobalAnalyzerConfigFiles
+      Include="@(_GlobalConfigDirectory->'%(FullPath)'->Distinct()->Combine('.globalconfig')->Exists())"
+      Exclude="@(GlobalAnalyzerConfigFiles)" />
+  </ItemGroup>
+
   <ItemGroup>
     <AdditionalFiles Visible="false" Exclude="@(AdditionalFiles)" AnalyzerType="MSBuildProject" Include="**/*.??proj" />
     <AdditionalFiles Visible="false" Exclude="@(AdditionalFiles)" AnalyzerType="SLNX"           Include="**/*.slnx" />
