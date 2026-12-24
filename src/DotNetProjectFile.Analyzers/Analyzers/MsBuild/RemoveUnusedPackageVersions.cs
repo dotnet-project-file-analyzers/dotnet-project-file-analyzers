@@ -10,48 +10,69 @@ namespace DotNetProjectFile.Analyzers.MsBuild;
 [DiagnosticAnalyzer(LanguageNames.CSharp, LanguageNames.VisualBasic)]
 public sealed class RemoveUnusedPackageVersions() : MsBuildProjectFileAnalyzer(Rule.RemoveUnusedPackageVersions)
 {
+    /// <inheritdoc />
     public override ImmutableArray<AnalyzerType> ApplicableTo => ProjectFileTypes.SDK;
 
     /// <inheritdoc />
     protected override void Register(ProjectFileAnalysisContext context)
     {
-        if (DirectoryPackagesProps(context) is not { } packages) { return; }
+        if (!context.ManagePackageVersionsCentrally
+            || context.File.DirectoryPackagesProps is not { } packages) { return; }
 
-        var usages = PackageUsages(context);
+        var usages = PackageUsages(context, packages);
 
-        foreach (var version in packages.ItemGroups
-            .Children<PackageVersion>(i => i.Include is { Length: > 0 } && !usages.Contains(i.Include)))
+        foreach (var version in packages.ItemGroups.Children<PackageVersion>(NotUsed))
         {
             context.ReportDiagnostic(Descriptor, version, version.IncludeOrUpdate);
         }
+
+        bool NotUsed(PackageVersion package)
+            => package.Include is { Length: > 0 }
+            && !usages.Contains(package.Include);
     }
 
-    private static HashSet<string> PackageUsages(ProjectFileAnalysisContext context)
+    private static HashSet<string> PackageUsages(ProjectFileAnalysisContext context, MsBuildProject packages)
     {
-        HashSet<string> usages = [];
+        HashSet<string> usages = new(StringComparer.OrdinalIgnoreCase);
+        var pinTransitive = context.CentralPackageTransitivePinningEnabled
+            || packages.Property<CentralPackageTransitivePinningEnabled>() is { Value: true };
+        var lookup = new PackageVersionLookup();
 
         foreach (var text in context.Options.AdditionalFiles)
         {
             if (ProjectFiles.Global.MsBuildProject(text) is { } project)
             {
-                foreach (var reference in project.ItemGroups
-                    .Children<PackageReference>(i => i.Include is { Length: > 0 })
-                    .Select(r => r.Include))
+                foreach (var reference in project.ItemGroups.Children<PackageReference>(i => i.Include is { Length: > 0 }))
                 {
-                    usages.Add(reference!);
+                    usages.Add(reference.Include!);
+                }
+
+                if (pinTransitive)
+                {
+                    AddTransitiveUsages(project, usages, lookup);
                 }
             }
         }
         return usages;
     }
 
-    /// <remarks>
-    /// If Directory.Packages.props exists, and CPM is enabled.
-    /// </remarks>
-    private static MsBuildProject? DirectoryPackagesProps(ProjectFileAnalysisContext context)
-        => context.File.DirectoryPackagesProps is { } packages
-        && (context.ManagePackageVersionsCentrally
-            || packages.Property<ManagePackageVersionsCentrally>() is { Value: true })
-            ? packages
-            : null;
+    /// <summary>Adds transitive dependencies that are pinned by &lt;PackageVersion&gt; elements.</summary>
+    private static void AddTransitiveUsages(
+        MsBuildProject project,
+        HashSet<string> usages,
+        PackageVersionLookup lookup)
+    {
+        var tfm = project.TargetFrameworks;
+
+        foreach (var reference in project
+            .WalkBackward()
+            .OfType<PackageReferenceBase>()
+            .Where(r => r is not PackageVersion && r.IncludeOrUpdate is { Length: > 0 }))
+        {
+            foreach (var package in reference.ResolveCachedPackageDependencyTree(true, tfm, lookup))
+            {
+                usages.Add(package.Name);
+            }
+        }
+    }
 }
