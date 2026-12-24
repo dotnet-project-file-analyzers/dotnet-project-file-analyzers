@@ -4,6 +4,7 @@ namespace DotNetProjectFile.NuGet.Packaging;
 
 public sealed record NuspecDependency
 {
+    [PrimitiveRequired]
     [XmlAttribute("id")]
     public string? Id { get; init; }
 

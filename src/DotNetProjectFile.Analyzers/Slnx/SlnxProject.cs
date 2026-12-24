@@ -5,6 +5,7 @@ public sealed class SlnxProject(XElement element, Node parent, SolutionFile solu
 {
     public string? Path => Attribute();
 
+    [PrimitiveRequired]
     public string? Id => Attribute();
 
     /// <summary>Gets the local name `Project`.</summary>

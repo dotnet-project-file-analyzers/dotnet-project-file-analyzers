@@ -6,6 +6,7 @@ namespace DotNetProjectFile.Licensing;
 
 public sealed record SpdxLicenseInfo
 {
+    [PrimitiveRequired]
     public required string Id { get; init; }
 
     public required string Name { get; init; }

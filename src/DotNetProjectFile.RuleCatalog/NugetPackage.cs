@@ -10,6 +10,7 @@ namespace DotNetProjectFile.RuleCatalog;
 public sealed record NugetPackage : IComparable<NugetPackage>
 {
     /// <summary>Gets the ID of the package.</summary>
+    [PrimitiveRequired]
     [JsonPropertyName("id")]
     public required string Id { get; init; }
 

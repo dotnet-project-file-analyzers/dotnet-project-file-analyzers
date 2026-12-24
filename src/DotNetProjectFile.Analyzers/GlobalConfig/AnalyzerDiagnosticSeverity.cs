@@ -16,6 +16,7 @@ public sealed class AnalyzerDiagnosticSeverity(IniEntry entry)
     public IniKey Key => Entry.Key!;
 
     /// <summary>Gets the diagnostic ID.</summary>
+    [PrimitiveRequired]
     public string DiagnosticId => Entry.Key!.Text is { Length: > MinimumLength } text
         ? text[Prefix.Length..^Suffix.Length]
         : string.Empty;
