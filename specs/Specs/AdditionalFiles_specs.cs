@@ -13,6 +13,9 @@ public class Resolves
 
         var result = ctx.Analyzer.Build().Results.Single();
         result.Properties.Should().Contain(KeyValuePair.Create("IsDotNetProjectFileSdk", "false"));
+        result.Should().HaveEditorConfigFiles(
+            Full("../.globalconfig"),
+            Full("../src/DotNetProjectFile.Analyzers/build/DotNetProjectFile.Analyzers.globalconfig"));
         result.Should().HaveAdditionalFiles(
 
             new ProjectItem
@@ -86,6 +89,9 @@ public class Resolves
 
         var result = ctx.Analyzer.Build().Results.Single();
         result.Properties.Should().Contain(KeyValuePair.Create("IsDotNetProjectFileSdk", "true"));
+        result.Should().HaveEditorConfigFiles(
+            Full("../.globalconfig"),
+            Full("../src/DotNetProjectFile.Analyzers/build/DotNetProjectFile.Analyzers.globalconfig"));
         result.Should().HaveAdditionalFiles(
 
             new ProjectItem
@@ -167,15 +173,6 @@ public class Resolves
                 {
                     Visible = "true",
                     AnalyzerType = "DirectoryPackagesProps",
-                },
-            },
-            new ProjectItem
-            {
-                ItemSpec = Full("../src/DotNetProjectFile.Analyzers/build/DotNetProjectFile.globalconfig"),
-                Metadata = new Meta
-                {
-                    Link = "DotNetProjectFile.globalconfig",
-                    AnalyzerType = "GlobalConfig",
                 },
             },
             new ProjectItem

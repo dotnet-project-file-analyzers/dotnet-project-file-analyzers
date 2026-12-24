@@ -36,6 +36,18 @@ public sealed class AnalyzerResultAssertions(IAnalyzerResult subject)
         => HaveItems("Content", expected);
 
     [DebuggerStepThrough]
+    public AndConstraint<AnalyzerResultAssertions> HaveEditorConfigFiles(params string[] expected)
+    {
+        var items = Subject.Items.OfType("EditorConfigFiles")
+           .Select(x => x.ItemSpec)
+           .ToArray();
+
+        items.Should().Contain(expected);
+
+        return new(this);
+    }
+
+    [DebuggerStepThrough]
     public AndConstraint<AnalyzerResultAssertions> HaveAdditionalFiles(params Specs.TestTools.ProjectItem[] expected)
         => HaveItems("AdditionalFiles", expected);
 
