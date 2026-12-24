@@ -10,6 +10,7 @@ namespace DotNetProjectFile.RuleCatalog;
 public sealed record NugetPackage : IComparable<NugetPackage>
 {
     /// <summary>Gets the ID of the package.</summary>
+    [PrimitiveRequired("No constraint known")]
     [JsonPropertyName("id")]
     public required string Id { get; init; }
 
@@ -32,13 +33,13 @@ public sealed record NugetPackage : IComparable<NugetPackage>
     [Pure]
     public int CompareTo(NugetPackage? other)
         => other is null
-        ? +1
-        : Id.CompareTo(other.Id, StringComparison.Ordinal);
+            ? +1
+            : Id.CompareTo(other.Id, StringComparison.Ordinal);
 
     /// <inheritdoc />
     [Pure]
     public override string ToString()
         => Version is null
-        ? Id
-        : $"{Id} v{Version}";
+            ? Id
+            : $"{Id} v{Version}";
 }

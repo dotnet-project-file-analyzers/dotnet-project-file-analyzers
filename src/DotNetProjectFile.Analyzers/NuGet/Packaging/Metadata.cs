@@ -4,6 +4,7 @@ namespace DotNetProjectFile.NuGet.Packaging;
 
 public sealed record Metadata
 {
+    [PrimitiveRequired]
     [XmlElement("id")]
     public string? Id { get; init; }
 

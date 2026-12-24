@@ -23,8 +23,8 @@ internal static class GlobParser
 
     public static Segment? Parse(ref SourceReader reader)
         => Segement(ref reader) is { } segment
-        ? segment
-        : null;
+            ? segment
+            : null;
 
     private static Segment? Segement(ref SourceReader reader)
     {

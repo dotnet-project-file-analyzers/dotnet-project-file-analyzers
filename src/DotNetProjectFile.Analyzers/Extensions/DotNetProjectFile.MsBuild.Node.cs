@@ -7,7 +7,7 @@ namespace DotNetProjectFile.MsBuild;
 /// </summary>
 public static class NodeExtensions
 {
-    private static readonly Regex WhitespaceRegex = new(@"\s+", RegexOptions.Compiled | RegexOptions.ExplicitCapture);
+    private static readonly Regex WhitespaceRegex = new(@"\s+", RegexOptions.Compiled | RegexOptions.ExplicitCapture, TimeSpan.FromSeconds(1));
 
     extension(Node? node)
     {
@@ -34,8 +34,8 @@ public static class NodeExtensions
             [return: NotNullIfNotNull(nameof(condition))]
             static string? NormalizeRegex(string? condition)
                 => condition is null
-                ? null
-                : WhitespaceRegex.Replace(condition, string.Empty);
+                    ? null
+                    : WhitespaceRegex.Replace(condition, string.Empty);
         }
 
         private static bool IsAnyCondition(string? condition, HashSet<string> conditions)

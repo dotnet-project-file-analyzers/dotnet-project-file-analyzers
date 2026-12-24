@@ -14,8 +14,7 @@ public sealed class IniSection(SliceSpan span, GrammrTree tree) : GrammrNode(spa
         .Select(e => new KeyValuePair<string, string?>(e.Key!.Text, e.Value?.Text));
 
     [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-    private string DebuggerDisplay
-        => Header is null
+    private string DebuggerDisplay => Header is null
         ? $"Header = <null>, Entries = {Children.Count}"
         : $"Header = [{Header.Text}], Entries = {Children.Count}";
 }

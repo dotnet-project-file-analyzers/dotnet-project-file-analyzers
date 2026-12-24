@@ -47,8 +47,8 @@ public sealed class MsBuildProps(AnalyzerOptions options)
     private string? Prop([CallerMemberName] string? propertyName = null)
         => Options.AnalyzerConfigOptionsProvider.GlobalOptions
             .TryGetValue($"build_property.{propertyName}", out var value)
-            ? value
-            : null;
+                ? value
+                : null;
 
     private readonly AnalyzerOptions Options = options;
 }

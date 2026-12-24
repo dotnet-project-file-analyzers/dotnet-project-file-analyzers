@@ -13,7 +13,7 @@ public static class Program
         {
             public static readonly Argument<FileInfo> BuildTarget = new("solution-or-project")
             {
-                Description = "Solution or MSBuild project to build"
+                Description = "Solution or MSBuild project to build",
             };
 
             public static readonly Option<string> TargetFramework = new("--framework", "-f", "--tfm")

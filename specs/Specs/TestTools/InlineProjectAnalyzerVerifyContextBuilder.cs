@@ -68,7 +68,7 @@ internal sealed class InlineProjectAnalyzerVerifyContextBuilder
     private static string GetHash(string content)
     {
         var input = Encoding.UTF8.GetBytes(content);
-        var output = SHA1.HashData(input);
+        var output = SHA256.HashData(input);
         var str = Convert.ToHexString(output);
         return str;
     }

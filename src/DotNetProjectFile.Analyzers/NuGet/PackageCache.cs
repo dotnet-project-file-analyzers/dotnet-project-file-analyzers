@@ -39,18 +39,18 @@ public static class PackageCache
             : @"~/.nuget/packages";
     }
 
-    public static Package? GetPackage(string? name, string? version)
-        => name is { } n
+    public static Package? GetPackage(string? name, string? version) => name is { } n
         ? GetPackage(new(n, version))
         : null;
 
+    /// <summary>Gets the package based on its version.</summary>
     /// <remarks>
     /// Only requests for the same package (version) wait for each other.
     /// </remarks>
     public static Package? GetPackage(PackageVersionInfo info)
         => info is { Name.Length: > 0 }
-        ? cache.GetOrAdd(info, i => new(() => Resolve(i))).Value
-        : null;
+            ? cache.GetOrAdd(info, i => new(() => Resolve(i))).Value
+            : null;
 
     private static Package? Resolve(PackageVersionInfo info)
     {

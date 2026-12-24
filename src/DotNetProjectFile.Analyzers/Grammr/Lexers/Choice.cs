@@ -19,8 +19,8 @@ internal sealed class Choice(IEnumerable<Lexer> lexers, bool isOptional = false)
 
     public override Lexer optional
         => IsOptional
-        ? this
-        : (field ??= new Choice(Lexers, true));
+            ? this
+            : (field ??= new Choice(Lexers, true));
 
     private static IEnumerable<Lexer> Flatten(Lexer l) => l is Choice s ? s.Lexers : [l];
 

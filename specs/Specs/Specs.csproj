@@ -9,7 +9,7 @@
     <RootNamespace>Specs</RootNamespace>
     <EnforceExtendedAnalyzerRules>true</EnforceExtendedAnalyzerRules>
     <OutputType>Exe</OutputType>
-    <NoWarn>RS1038;RS1041</NoWarn>
+    <NoWarn>RS1038;RS1041;S5332</NoWarn>
   </PropertyGroup>
 
   <PropertyGroup Condition="$([MSBuild]::IsOsPlatform('Windows'))">

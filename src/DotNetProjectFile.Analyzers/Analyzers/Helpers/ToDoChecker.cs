@@ -52,8 +52,8 @@ public static class ToDoChecker
 {
     public static string? IsIssue(string text)
         => Issue.Match(text) is { Success: true } match
-        ? match.Groups[nameof(Issue)].Value
-        : null;
+            ? match.Groups[nameof(Issue)].Value
+            : null;
 
     private static readonly Regex Issue = new("(^|\\W)(?<Issue>(TO[- ]?DO('?S)?)|(FIX[- ]?ME))($|\\W)", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant | RegexOptions.ExplicitCapture, TimeSpan.FromSeconds(2));
 }

@@ -1,5 +1,3 @@
-using Grammr.Lexers;
-
 namespace Grammr.Lexers;
 
 internal sealed class CharRange(uint min, uint max, string? kind) : Lexer(kind)
@@ -21,8 +19,8 @@ internal sealed class CharRange(uint min, uint max, string? kind) : Lexer(kind)
     public override int? Match(Chars span)
         => span.EOS
         || (span[0] - Min) > Range
-        ? null
-        : 1;
+            ? null
+            : 1;
 
     public override string ToString() => $"[{(char)Min}-{(char)(Min + Range)}]";
 }

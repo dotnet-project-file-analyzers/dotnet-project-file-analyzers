@@ -96,4 +96,3 @@ public sealed class DiagnosticAnalyzersLoader : IDisposable
 
     private bool IsDisposed;
 }
-

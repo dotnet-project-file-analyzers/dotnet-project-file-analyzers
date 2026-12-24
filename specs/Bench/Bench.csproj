@@ -1,12 +1,13 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <Import Project="../../props/common.props" />
-  
+
   <PropertyGroup>
     <TargetFramework>net11.0</TargetFramework>
     <OutputType>exe</OutputType>
     <EnforceExtendedAnalyzerRules>true</EnforceExtendedAnalyzerRules>
     <NoWarn>CA1822;RS1038;RS1041</NoWarn>
+    <IsTestCode>true</IsTestCode>
   </PropertyGroup>
 
   <ItemGroup>
@@ -16,8 +17,8 @@
   <ItemGroup>
     <PackageReference Include="BenchmarkDotNet" Version="0.16.0-preview.2" />
     <PackageReference Include="CodeAnalysis.TestTools" Version="5.1.0" />
-    <PackageReference Include="DotNet.Glob" Version="3.1.3" />
-    <PackageReference Include="Glob" Version="1.1.9" />
+    <PackageReference Include="DotNet.Glob" Version="3.1.3" NoWarn="Proj0501" />
+    <PackageReference Include="Glob" Version="1.1.9" NoWarn="Proj0501" />
     <PackageReference Include="Microsoft.CodeAnalysis" Version="5.9.0" />
     <PackageReference Include="Microsoft.CodeAnalysis.Common" Version="5.9.0" />
     <PackageReference Include="Microsoft.CodeAnalysis.Workspaces.MSBuild" Version="5.9.0" />
@@ -35,9 +36,9 @@
     <!-- #pragma warning disable Proj0014 -->
     <ProjectReference Include="../../src/DotNetProjectFile.Analyzers/DotNetProjectFile.Analyzers.csproj" PrivateAssets="all" ExcludeAssets="runtime" ReferenceOutputAssembly="false" OutputItemType="Analyzer" SetTargetFramework="TargetFramework=netstandard2.0" />
   </ItemGroup>
-  
+
   <ItemGroup>
-   <ProjectReference Include="../TestData/TestData.csproj" />
+    <ProjectReference Include="../TestData/TestData.csproj" />
   </ItemGroup>
 
 </Project>

@@ -64,8 +64,8 @@ public readonly struct Language : IEquatable<Language>
     /// <summary>Parses the language.</summary>
     public static Language Parse(string? str)
         => lookup.TryGetValue((str ?? string.Empty).Trim().Replace(" ", string.Empty), out var lang)
-        ? lang
-        : None;
+            ? lang
+            : None;
 
     /// <inheritdoc />
     public override bool Equals(object? obj) => obj is Language other && Equals(other);

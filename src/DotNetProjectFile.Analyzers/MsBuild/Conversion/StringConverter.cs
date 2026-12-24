@@ -11,6 +11,6 @@ internal sealed class StringConverter : TypeConverter
 
     public override object? ConvertFrom(ITypeDescriptorContext context, CultureInfo culture, object value)
         => value is null || value is string
-        ? value as string
-        : base.ConvertFrom(context, culture, value);
+            ? value as string
+            : base.ConvertFrom(context, culture, value);
 }

@@ -40,11 +40,11 @@ public sealed class SuppressNuGetViolationsPerCase() : MsBuildProjectFileAnalyze
 
     private static DiagnosticDescriptor? Issue(string ruleId)
         => ruleId.ToUpperInvariant() is "NU1701" or "NU1702" or "NU1703"
-        ? Rule.SuppressNuGetIssuesPerPackage
-        : Advisory(ruleId);
+            ? Rule.SuppressNuGetIssuesPerPackage
+            : Advisory(ruleId);
 
     private static DiagnosticDescriptor? Advisory(string ruleId)
         => ruleId.ToUpperInvariant() is "NU1901" or "NU1902" or "NU1903" or "NU1904"
-        ? Rule.SuppressNuGetAdvisoriesPerVulnerability
-        : null;
+            ? Rule.SuppressNuGetAdvisoriesPerVulnerability
+            : null;
 }

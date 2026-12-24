@@ -25,8 +25,8 @@ internal sealed class Reg(Regex pattern, string? kind) : Lexer(kind)
     [Pure]
     public override int? Match(SourceReader reader)
         => reader.Match(Pattern) is { Success: true } match && match.Index == reader.Start
-        ? match.Length
-        : null;
+            ? match.Length
+            : null;
 
     /// <inheritdoc />
     [Pure]

@@ -8,8 +8,8 @@ internal sealed class Str(string val, string? kind) : Lexer(kind)
     [Pure]
     public override int? Match(Chars span)
         => span.StartsWith(Value)
-        ? Value.Length
-        : null;
+            ? Value.Length
+            : null;
 
     /// <inheritdoc />
     [Pure]

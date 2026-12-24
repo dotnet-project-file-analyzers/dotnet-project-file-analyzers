@@ -33,7 +33,7 @@ public sealed class RemoveUnusedPackageVersions() : MsBuildProjectFileAnalyzer(R
 
     private static HashSet<string> PackageUsages(ProjectFileAnalysisContext context, MsBuildProject packages)
     {
-        HashSet<string> usages = new(StringComparer.OrdinalIgnoreCase);
+        var usages = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         var pinTransitive = context.CentralPackageTransitivePinningEnabled
             || packages.Property<CentralPackageTransitivePinningEnabled>() is { Value: true };
         var lookup = new PackageVersionLookup();

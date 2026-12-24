@@ -24,8 +24,7 @@ public sealed class NGramsCollection
     /// </summary>
     /// <param name="ngram">The n-gram to search for.</param>
     /// <returns>The number of occurrences.</returns>
-    public int GetCount(ulong ngram)
-        => Entries.TryGetValue(ngram, out var cnt)
+    public int GetCount(ulong ngram) => Entries.TryGetValue(ngram, out var cnt)
         ? cnt
         : 0;
 

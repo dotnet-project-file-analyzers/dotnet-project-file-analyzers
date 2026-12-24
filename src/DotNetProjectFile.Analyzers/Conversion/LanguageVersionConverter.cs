@@ -11,6 +11,6 @@ public sealed class LanguageVersionConverter : TypeConverter
 
     public override object ConvertFrom(ITypeDescriptorContext context, CultureInfo culture, object value)
         => value is string str
-        ? LanguageVersion.Parse(str)
-        : LanguageVersion.None;
+            ? LanguageVersion.Parse(str)
+            : LanguageVersion.None;
 }

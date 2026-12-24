@@ -24,8 +24,8 @@ public sealed class GlobalConfiguration : IReadOnlyCollection<GlobalConfiguratio
     /// <summary>Gets the entry if available.</summary>
     public GlobalConfigurationEntry? this[DiagnosticId id]
         => Lookup.TryGetValue(id, out var entry)
-        ? entry
-        : null;
+            ? entry
+            : null;
 
     /// <summary>Indicates if the <see cref="DiagnosticId"/> is specified or not.</summary>
     [Pure]

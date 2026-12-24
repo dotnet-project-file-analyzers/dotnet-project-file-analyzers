@@ -64,8 +64,8 @@ public readonly struct TokenStream : IReadOnlyList<Token>
     [Pure]
     public TokenStream Add(Token token)
         => token.Length is 0
-        ? this
-        : new(Count + 1, Add(token.Start, token.Length, token.Kind), Source);
+            ? this
+            : new(Count + 1, Add(token.Start, token.Length, token.Kind), Source);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     private Info[] Add(int start, int length, string? kind)

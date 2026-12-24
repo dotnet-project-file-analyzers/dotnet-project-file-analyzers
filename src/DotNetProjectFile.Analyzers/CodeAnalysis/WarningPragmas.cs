@@ -1,13 +1,13 @@
 namespace DotNetProjectFile.CodeAnalysis;
 
 /// <summary>Represents a fixed set of #pragma warning's for a MS Build project file.</summary>
-[DebuggerTypeProxy(typeof(CollectionDebugView))]
 [DebuggerDisplay("Count = {Count}")]
 public readonly struct WarningPragmas(IReadOnlyCollection<WarningPragma> warnings) : IReadOnlyCollection<WarningPragma>
 {
+    /// <summary>No warning pragma's.</summary>
     public static readonly WarningPragmas None = new([]);
 
-    [DebuggerBrowsable(DebuggerBrowsableState.Never)]
+    [DebuggerBrowsable(DebuggerBrowsableState.RootHidden)]
     private readonly IReadOnlyCollection<WarningPragma> Warnings = warnings;
 
     /// <inheritdoc />
@@ -18,13 +18,15 @@ public readonly struct WarningPragmas(IReadOnlyCollection<WarningPragma> warning
         => w.DiagnosticId == diagnosticId
         && w.Location.SourceSpan.Start < location.SourceSpan.Start).IsDisabled;
 
-    public static WarningPragmas New<TProjectFile>(TProjectFile project) where TProjectFile : ProjectFile, XmlAnalysisNode
-        => new([.. project.Element
-            .DescendantNodes()
-            .OfType<XComment>()
-            .Select(c => WarningPragma.New(c, project))
-            .OfType<WarningPragma>()
-            .OrderByDescending(p => p.Location.SourceSpan.Start)]);
+    public static WarningPragmas New<TProjectFile>(TProjectFile project) where TProjectFile : ProjectFile, XmlAnalysisNode => new(
+    [
+        .. project.Element
+        .DescendantNodes()
+        .OfType<XComment>()
+        .Select(c => WarningPragma.New(c, project))
+        .OfType<WarningPragma>()
+        .OrderByDescending(p => p.Location.SourceSpan.Start),
+    ]);
 
     /// <inheritdoc />
     public IEnumerator<WarningPragma> GetEnumerator() => Warnings.GetEnumerator();

@@ -62,7 +62,7 @@ public static class NuGetRepository
         using var stream = new MemoryStream();
         using var context = new SourceCacheContext();
 
-        await resource.CopyNupkgToStreamAsync(package.Id, package.Version, stream, context, NullLogger.Instance, cancellation);
+        await resource.CopyNupkgToStreamAsync(package.Id, package.Version!, stream, context, NullLogger.Instance, cancellation);
 
         using var packageReader = new PackageArchiveReader(stream);
 
@@ -121,5 +121,5 @@ public static class NuGetRepository
 
     [Pure]
     private static Task<FindPackageByIdResource> Repo()
-        => Repository.Factory.GetCoreV3(NuGetV3.AbsoluteUri).GetResourceAsync<FindPackageByIdResource>();
+        => Repository.Factory.GetCoreV3(NuGetV3.AbsoluteUri).GetResourceAsync<FindPackageByIdResource>()!;
 }

@@ -118,7 +118,7 @@ public sealed class BuildReportGenerator
             {
                 "build", BuildTarget.FullName,
                 "-c", Configuration,
-                "-tl:off", 
+                "-tl:off",
                 "--no-incremental",
                 "-p:reportanalyzer=true",
                 "-v:diag",
@@ -163,6 +163,6 @@ public sealed class BuildReportGenerator
     [Pure]
     private static string Quote(string argument)
         => argument.Length is 0 || argument.Any(c => char.IsWhiteSpace(c) || c is '"')
-        ? $"\"{argument.Replace("\"", "\\\"", StringComparison.Ordinal)}\""
-        : argument;
+            ? $"\"{argument.Replace("\"", "\\\"", StringComparison.Ordinal)}\""
+            : argument;
 }

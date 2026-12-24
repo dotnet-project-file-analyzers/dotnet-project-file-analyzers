@@ -33,7 +33,7 @@ public static class ProjectFileTypes
     public static readonly ImmutableArray<AnalyzerType> ProjectFile_SDK =
     [
         AnalyzerType.MSBuildProject,
-        AnalyzerType.SDK
+        AnalyzerType.SDK,
     ];
 
     /// <summary>Project files and Directory.Packages.props.</summary>

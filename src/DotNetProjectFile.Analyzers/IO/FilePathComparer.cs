@@ -25,7 +25,7 @@ public sealed class FilePathComparer : IComparer<string?>
 
         static char Update(char ch)
             => ch == '/' || ch == '\\'
-            ? char.MinValue
-            : char.ToUpperInvariant(ch);
+                ? char.MinValue
+                : char.ToUpperInvariant(ch);
     }
 }

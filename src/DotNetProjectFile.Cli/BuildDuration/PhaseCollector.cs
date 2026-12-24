@@ -110,8 +110,8 @@ public sealed class PhaseCollector
     [Pure]
     private static TimeSpan? Delta(TimeSpan? from, TimeSpan? to)
         => from is { } start && to is { } end
-        ? end >= start ? end - start : end - start + TimeSpan.FromDays(1)
-        : null;
+            ? end >= start ? end - start : end - start + TimeSpan.FromDays(1)
+            : null;
 
     private void ObserveGraph(string line)
     {

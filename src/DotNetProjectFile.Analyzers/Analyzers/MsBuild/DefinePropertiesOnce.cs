@@ -27,8 +27,8 @@ public sealed class DefinePropertiesOnce() : MsBuildProjectFileAnalyzer(Rule.Def
 
         private static string Name(Node node)
             => node.LocalName == nameof(TargetFrameworks)
-            ? nameof(TargetFramework)
-            : node.LocalName;
+                ? nameof(TargetFramework)
+                : node.LocalName;
 
         private static string Condition(Node node)
             => node.AncestorsAndSelf()

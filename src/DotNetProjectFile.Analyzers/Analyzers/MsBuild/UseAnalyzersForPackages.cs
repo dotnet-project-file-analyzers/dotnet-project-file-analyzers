@@ -50,8 +50,8 @@ public sealed class UseAnalyzersForPackages() : MsBuildProjectFileAnalyzer(Rule.
         IReadOnlyCollection<string> targetFrameworks,
         PackageVersionLookup lookup)
         => reference.ResolvePackage(cpmEnabled, lookup) is { IsAnalyzerOnly: true } rootPackage
-        ? [rootPackage]
-        : reference.ResolveCachedPackageDependencyTree(cpmEnabled, targetFrameworks, lookup);
+            ? [rootPackage]
+            : reference.ResolveCachedPackageDependencyTree(cpmEnabled, targetFrameworks, lookup);
 
     private static ImmutableArray<Analyzer> GetAnalyzers(Language language)
         => [.. Analyzers.Where(analyzer => analyzer.IsApplicable(language))];
