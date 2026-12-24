@@ -13,6 +13,7 @@ public class Resolves
 
         var result = ctx.Analyzer.Build().Results.Single();
         result.Properties.Should().Contain(KeyValuePair.Create("IsDotNetProjectFileSdk", "false"));
+        result.Should().HaveEditorConfigFiles(Full("../.globalconfig"));
         result.Should().HaveAdditionalFiles(
 
             new ProjectItem
@@ -86,6 +87,7 @@ public class Resolves
 
         var result = ctx.Analyzer.Build().Results.Single();
         result.Properties.Should().Contain(KeyValuePair.Create("IsDotNetProjectFileSdk", "true"));
+        result.Should().HaveEditorConfigFiles(Full("../.globalconfig"));
         result.Should().HaveAdditionalFiles(
 
             new ProjectItem
