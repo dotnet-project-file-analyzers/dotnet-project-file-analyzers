@@ -37,7 +37,7 @@ public sealed class ResourceFileInfo(IOFile info)
     public static implicit operator IOFile(ResourceFileInfo info) => info.Info;
 
     private static CultureInfo TryCulture(string name)
-        => name.Split('.') is {Length: > 1 } parts && Cultures.TryGetValue(parts[^1], out var culture)
+        => name.Split('.') is { Length: > 1 } parts && Cultures.TryGetValue(parts[^1], out var culture)
             ? culture
             : CultureInfo.InvariantCulture;
 

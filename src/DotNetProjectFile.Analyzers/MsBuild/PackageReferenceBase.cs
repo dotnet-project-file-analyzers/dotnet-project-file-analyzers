@@ -15,6 +15,7 @@ public abstract class PackageReferenceBase(XElement element, Node parent, MsBuil
 
     public virtual PackageVersionInfo Info => new(IncludeOrUpdate, Version);
 
+    /// <summary>Resolves the version.</summary>
     /// <param name="cpmEnabled">Indicates that CPM is enabled.</param>
     /// <param name="lookup">Pass a shared lookup when resolving multiple references.</param>
     public abstract (Node Node, string Version)? ResolveVersionVerbose(bool cpmEnabled, PackageVersionLookup? lookup = null);

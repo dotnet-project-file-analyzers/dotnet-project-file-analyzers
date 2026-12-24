@@ -43,6 +43,7 @@ public static class PackageCache
         ? GetPackage(new(n, version))
         : null;
 
+    /// <summary>Gets the package based on its version.</summary>
     /// <remarks>
     /// Only requests for the same package (version) wait for each other.
     /// </remarks>

@@ -118,7 +118,7 @@ public sealed class BuildReportGenerator
             {
                 "build", BuildTarget.FullName,
                 "-c", Configuration,
-                "-tl:off", 
+                "-tl:off",
                 "--no-incremental",
                 "-p:reportanalyzer=true",
                 "-v:diag",
