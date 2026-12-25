@@ -60,10 +60,19 @@ public class Guards
     public void includes_from_imported_props_has_Shared_txt_at_same_level()
     {
         using var ctx = BuildalyzerContext.ForProject("BuildActionIncludeFromProps/Sub/BuildActionIncludeFromProps.csproj");
-        var result = ctx.Analyzer.Build().Results.Single();
-        result.Should().HaveContent(new ProjectItem
-        {
-            ItemSpec = "Shared.txt",
-        });
+        
+        ctx.Analyzer.Build().Results.Single().Should().HaveContent(
+            new ProjectItem
+            {
+                ItemSpec = "Shared.txt",
+            },
+            new ProjectItem
+            {
+                ItemSpec = "../Shared.md",
+                Metadata = new ProjectItem.Meta
+                {
+                    Link = "Shared.md",
+                },
+            });
     }
 }
