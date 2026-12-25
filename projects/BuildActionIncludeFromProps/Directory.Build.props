@@ -1,0 +1,8 @@
+<Project>
+  <Import Project="Props/Includes.props" />
+
+  <ItemGroup>
+    <Content Include="../Shared.md" />
+  </ItemGroup>
+  
+</Project>

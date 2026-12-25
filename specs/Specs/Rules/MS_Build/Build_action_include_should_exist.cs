@@ -1,3 +1,5 @@
+using System.IO;
+
 namespace Rules.MS_Build.Build_action_include_should_exist;
 
 public class Reports
@@ -47,4 +49,30 @@ public class Guards
     public void Projects_with_analyzers(string project) => new BuildActionIncludeShouldExist()
         .ForProject(project)
         .HasNoIssues();
+
+    [Test]
+    public void includes_from_imported_props() => new BuildActionIncludeShouldExist()
+        .ForTestProject(new FileInfo("../../../../../projects/BuildActionIncludeFromProps/Sub/BuildActionIncludeFromProps.csproj"))
+        .HasNoIssues();
+
+    /// <summary>This test proves that MSBuild finds `Shared.txt` at the same location.</summary>
+    [Test]
+    public void includes_from_imported_props_has_Shared_txt_at_same_level()
+    {
+        using var ctx = BuildalyzerContext.ForProject("BuildActionIncludeFromProps/Sub/BuildActionIncludeFromProps.csproj");
+        
+        ctx.Analyzer.Build().Results.Single().Should().HaveContent(
+            new ProjectItem
+            {
+                ItemSpec = "Shared.txt",
+            },
+            new ProjectItem
+            {
+                ItemSpec = "../Shared.md",
+                Metadata = new ProjectItem.Meta
+                {
+                    Link = "Shared.md",
+                },
+            });
+    }
 }
