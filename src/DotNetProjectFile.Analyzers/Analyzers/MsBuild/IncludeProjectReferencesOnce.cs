@@ -19,7 +19,7 @@ public sealed class IncludeProjectReferencesOnce() : MsBuildProjectFileAnalyzer(
             .OfType<ProjectReference>()
             .Where(r => r.Include is { Length: > 0 }))
         {
-            var key = Reference.New(reference);
+            var key = Reference.New(context, reference);
 
             if (references.ContainsKey(key))
             {
@@ -34,7 +34,15 @@ public sealed class IncludeProjectReferencesOnce() : MsBuildProjectFileAnalyzer(
 
     private record struct Reference(IOFile File, string Condition)
     {
-        public static Reference New(ProjectReference r)
-            => new(r.Project.Path.Directory.File(r.Include!), Conditions.ToString(r));
+        public static Reference New(ProjectFileAnalysisContext context, ProjectReference r)
+            => new(ResolveFile(context, r), Conditions.ToString(r));
+
+        private static IOFile ResolveFile(ProjectFileAnalysisContext context, ProjectReference r)
+        {
+            var resolved = context.IO.Resolve(r.Include!, r.Project.Path);
+            return System.IO.Path.IsPathRooted(resolved)
+                ? IOFile.Parse(resolved)
+                : context.File.Path.Directory.File(resolved);
+        }
     }
 }

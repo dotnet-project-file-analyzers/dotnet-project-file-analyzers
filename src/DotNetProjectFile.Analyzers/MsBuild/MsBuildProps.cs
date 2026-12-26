@@ -48,6 +48,9 @@ public sealed class MsBuildProps(AnalyzerOptions options)
         ? Prop(expression.Name)
         : null;
 
+    /// <summary>Gets the value of the MSBuild property if known.</summary>
+    public string? this[string propertyName] => Prop(propertyName);
+
     /// <summary>Gets the MS Build property.</summary>
     [Pure]
     private string? Prop([CallerMemberName] string? propertyName = null)
