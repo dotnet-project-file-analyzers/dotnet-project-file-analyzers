@@ -1,0 +1,13 @@
+<Project>
+
+  <PropertyGroup>
+    <ExistingProject>$(MSBuildThisFileDirectory)src/Other/Other.csproj</ExistingProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="$(MSBuildThisFileDirectory)src/Existing/Existing.csproj" />
+    <ProjectReference Include="$(MSBuildProjectDirectory)/Sibling.csproj" />
+    <ProjectReference Include="$(ExistingProject)" />
+  </ItemGroup>
+
+</Project>

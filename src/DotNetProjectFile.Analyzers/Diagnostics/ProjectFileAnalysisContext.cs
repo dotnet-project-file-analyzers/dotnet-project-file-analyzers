@@ -6,7 +6,7 @@ namespace DotNetProjectFile.Diagnostics;
 /// <typeparam name="TFile">
 /// The type of file to analyze.
 /// </typeparam>
-public readonly struct ProjectFileAnalysisContext<TFile>(
+public readonly partial struct ProjectFileAnalysisContext<TFile>(
     TFile file,
     AnalyzerType type,
     Compilation compilation,

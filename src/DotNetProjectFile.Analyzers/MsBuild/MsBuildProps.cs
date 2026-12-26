@@ -1,4 +1,5 @@
 using DotNetProjectFile.MsBuild.Conversion;
+using System.Linq.Expressions;
 using System.Runtime.CompilerServices;
 
 namespace DotNetProjectFile.MsBuild;
@@ -41,6 +42,14 @@ public sealed class MsBuildProps(AnalyzerOptions options)
 
     /// <summary>The target framework of the current (inner) build.</summary>
     public string? TargetFramework => Prop();
+
+    /// <summary>Gets the value of the MSBuild expression if known.</summary>
+    public string? this[MsBuildExpression expression] => expression.HasValue
+        ? Prop(expression.Name)
+        : null;
+
+    /// <summary>Gets the value of the MSBuild property if known.</summary>
+    public string? this[string propertyName] => Prop(propertyName);
 
     /// <summary>Gets the MS Build property.</summary>
     [Pure]

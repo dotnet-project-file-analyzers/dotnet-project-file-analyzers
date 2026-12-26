@@ -40,6 +40,20 @@ public class Reports
           </Project>
           """)
         .HasIssue(Issue.WRN("Proj0022", "The Include 'MainWindow.xaml' of <Page> does not exist").WithSpan(8, 04, 8, 38));
+
+    [Test]
+    public void resolvable_expression_pointing_to_missing_file() => new BuildActionIncludeShouldExist()
+        .ForInlineCsproj("""
+           <Project Sdk="Microsoft.NET.Sdk">
+             <PropertyGroup>
+               <TargetFramework>net11.0</TargetFramework>
+             </PropertyGroup>
+             <ItemGroup>
+               <None Include="$(MSBuildThisFileDirectory)Missing.txt" Condition="'$(IncludeMissing)' == 'true'" />
+             </ItemGroup>
+           </Project>
+           """)
+        .HasIssue(Issue.WRN("Proj0022", "The Include '$(MSBuildThisFileDirectory)Missing.txt' of <None> does not exist"));
 }
 
 public class Guards
@@ -48,6 +62,35 @@ public class Guards
     [Arguments("CompliantCSharp.cs")]
     public void Projects_with_analyzers(string project) => new BuildActionIncludeShouldExist()
         .ForProject(project)
+        .HasNoIssues();
+
+    [Test]
+    public void resolvable_expression() => new BuildActionIncludeShouldExist()
+        .ForInlineCsproj("""
+           <Project Sdk="Microsoft.NET.Sdk">
+             <PropertyGroup>
+               <TargetFramework>net11.0</TargetFramework>
+             </PropertyGroup>
+             <ItemGroup>
+               <None Include="$(MSBuildThisFileDirectory)Existing.txt" />
+             </ItemGroup>
+           </Project>
+           """)
+        .WithFile("Existing.txt", "existing")
+        .HasNoIssues();
+
+    [Test]
+    public void unresolvable_expression() => new BuildActionIncludeShouldExist()
+        .ForInlineCsproj("""
+           <Project Sdk="Microsoft.NET.Sdk">
+             <PropertyGroup>
+               <TargetFramework>net11.0</TargetFramework>
+             </PropertyGroup>
+             <ItemGroup>
+               <None Include="$(UnknownProperty)Missing.txt" />
+             </ItemGroup>
+           </Project>
+           """)
         .HasNoIssues();
 
     [Test]
