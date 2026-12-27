@@ -18,11 +18,14 @@ public readonly partial struct ProjectFileAnalysisContext<TFile>
 
         /// <summary>Enumerates files matching <paramref name="path"/>.</summary>
         /// <remarks>
-        /// Returns <see langword="null"/> when the path contains unresolved MSBuild expressions.
+        /// Returns <see langword="null"/> when the path contains unresolved MSBuild expressions,
+        /// or resolves to a list of paths.
         /// </remarks>
         [Pure]
         public IEnumerable<IOFile>? Files(string path, IOFile current)
-            => context.File.Path.Directory.Files(Resolve(path, current));
+            => Resolve(path, current) is var resolved && resolved.Contains(';')
+                ? null
+                : context.File.Path.Directory.Files(resolved);
 
         /// <summary>Resolves MSBuild property references in <paramref name="path"/>.</summary>
         /// <remarks>
