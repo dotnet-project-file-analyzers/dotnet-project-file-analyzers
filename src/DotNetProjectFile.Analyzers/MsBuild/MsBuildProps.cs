@@ -1,5 +1,4 @@
 using DotNetProjectFile.MsBuild.Conversion;
-using System.Linq.Expressions;
 using System.Runtime.CompilerServices;
 
 namespace DotNetProjectFile.MsBuild;
