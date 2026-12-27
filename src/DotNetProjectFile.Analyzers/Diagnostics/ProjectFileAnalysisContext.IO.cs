@@ -64,7 +64,10 @@ public readonly partial struct ProjectFileAnalysisContext<TFile>
                 ?? context.Props[name]
                 ?? UserDefinedProperty(name);
 
-        /// <summary>Gets the last unconditionally defined <see cref="PropertyGroup"/> value of <paramref name="name"/>.</summary>
+        /// <summary>Gets the value of the last definition of <paramref name="name"/> in a <see cref="PropertyGroup"/>.</summary>
+        /// <remarks>
+        /// Returns <see langword="null"/> when that definition is conditional.
+        /// </remarks>
         [Pure]
         private string? UserDefinedProperty(string name)
         {
@@ -72,27 +75,30 @@ public readonly partial struct ProjectFileAnalysisContext<TFile>
 
             string? value = null;
 
-            foreach (var group in project.Walk().OfType<PropertyGroup>())
+            foreach (var group in project.Walk().OfType<PropertyGroup>().Where(g => g.AncestorsAndSelf().OfType<Target>().None()))
             {
-                if (IsConditionalOrInTarget(group)) continue;
-
-                foreach (var child in group.Children.Where(c => string.IsNullOrEmpty(c.Condition)
-                    && StringComparer.OrdinalIgnoreCase.Equals(c.Element.Name.LocalName, name)))
+                foreach (var child in group.Children.Where(c => StringComparer.OrdinalIgnoreCase.Equals(c.Element.Name.LocalName, name)))
                 {
-                    value = child.Element.Value;
+                    value = child.Conditions().Any(c => c is { Length: > 0 })
+                        ? null
+                        : ResolveReserved(child.Element.Value, child.Project.Path);
                 }
             }
             return value;
         }
 
+        /// <summary>Resolves the reserved properties against the file that defines the property.</summary>
         [Pure]
-        private static bool IsConditionalOrInTarget(Node node)
+        private string ResolveReserved(string value, IOFile definedIn)
         {
-            for (var current = node; current is not null; current = current.Parent)
+            foreach (var expression in MsBuildExpression.ParseAll(value))
             {
-                if (current is Target || current.Condition is { Length: > 0 }) return true;
+                if (ReservedMsBuildProperties.Lookup(expression.Name, definedIn, context.File.Path) is { } replacement)
+                {
+                    value = value.Replace(expression.ToString(), replacement);
+                }
             }
-            return false;
+            return value;
         }
     }
 }
