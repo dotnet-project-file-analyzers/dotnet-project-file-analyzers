@@ -94,6 +94,40 @@ public class Guards
         .HasNoIssues();
 
     [Test]
+    public void conditional_property() => new BuildActionIncludeShouldExist()
+        .ForInlineCsproj("""
+           <Project Sdk="Microsoft.NET.Sdk">
+             <PropertyGroup>
+               <TargetFramework>net11.0</TargetFramework>
+               <DataDir>other/</DataDir>
+               <DataDir Condition="'$(TargetFramework)' == 'net11.0'">data/</DataDir>
+             </PropertyGroup>
+             <ItemGroup>
+               <None Include="$(DataDir)Existing.txt" />
+             </ItemGroup>
+           </Project>
+           """)
+        .WithFile("data/Existing.txt", "existing")
+        .HasNoIssues();
+
+    [Test]
+    public void property_with_multiple_files() => new BuildActionIncludeShouldExist()
+        .ForInlineCsproj("""
+           <Project Sdk="Microsoft.NET.Sdk">
+             <PropertyGroup>
+               <TargetFramework>net11.0</TargetFramework>
+               <DataFiles>First.txt;Second.txt</DataFiles>
+             </PropertyGroup>
+             <ItemGroup>
+               <None Include="$(DataFiles)" />
+             </ItemGroup>
+           </Project>
+           """)
+        .WithFile("First.txt", "first")
+        .WithFile("Second.txt", "second")
+        .HasNoIssues();
+
+    [Test]
     public void includes_from_imported_props() => new BuildActionIncludeShouldExist()
         .ForTestProject(new FileInfo("../../../../../projects/BuildActionIncludeFromProps/Sub/BuildActionIncludeFromProps.csproj"))
         .HasNoIssues();
