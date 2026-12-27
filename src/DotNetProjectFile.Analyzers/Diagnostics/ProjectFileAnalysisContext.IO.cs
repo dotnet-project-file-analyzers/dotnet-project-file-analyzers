@@ -18,14 +18,11 @@ public readonly partial struct ProjectFileAnalysisContext<TFile>
 
         /// <summary>Enumerates files matching <paramref name="path"/>.</summary>
         /// <remarks>
-        /// Returns <see langword="null"/> when the path contains unresolved MSBuild expressions,
-        /// or resolves to a list of paths.
+        /// Returns <see langword="null"/> when the path contains unresolved MSBuild expressions.
         /// </remarks>
         [Pure]
         public IEnumerable<IOFile>? Files(string path, IOFile current)
-            => Resolve(path, current) is var resolved && resolved.Contains(';')
-                ? null
-                : context.File.Path.Directory.Files(resolved);
+            => context.File.Path.Directory.Files(Resolve(path, current));
 
         /// <summary>Resolves MSBuild property references in <paramref name="path"/>.</summary>
         /// <remarks>
@@ -67,41 +64,29 @@ public readonly partial struct ProjectFileAnalysisContext<TFile>
                 ?? context.Props[name]
                 ?? UserDefinedProperty(name);
 
-        /// <summary>Gets the value of the last definition of <paramref name="name"/> in a <see cref="PropertyGroup"/>.</summary>
-        /// <remarks>
-        /// Returns <see langword="null"/> when that definition is conditional.
-        /// </remarks>
+        /// <summary>Gets the last unconditionally defined <see cref="PropertyGroup"/> value of <paramref name="name"/>.</summary>
         [Pure]
         private string? UserDefinedProperty(string name)
         {
-            if (context.File is not MsBuildProject project) return null;
+            return context.File is MsBuildProject project
+                ? project
+                    .Walk()
+                    .OfType<PropertyGroup>()
+                    .Where(UnconditionalAndNotInTarget)
+                    .SelectMany(n => n.Children)
+                    .LastOrDefault(UnconditionalMatch)?
+                    .Element.Value
+                : null;
 
-            string? value = null;
+            [Pure]
+            static bool UnconditionalAndNotInTarget(PropertyGroup node) => node
+                .AncestorsAndSelf()
+                .None(n => n is Target || n.Condition is { Length: > 0 });
 
-            foreach (var group in project.Walk().OfType<PropertyGroup>().Where(g => g.AncestorsAndSelf().OfType<Target>().None()))
-            {
-                foreach (var child in group.Children.Where(c => StringComparer.OrdinalIgnoreCase.Equals(c.Element.Name.LocalName, name)))
-                {
-                    value = child.Conditions().Any(c => c is { Length: > 0 })
-                        ? null
-                        : ResolveReserved(child.Element.Value, child.Project.Path);
-                }
-            }
-            return value;
-        }
-
-        /// <summary>Resolves the reserved properties against the file that defines the property.</summary>
-        [Pure]
-        private string ResolveReserved(string value, IOFile definedIn)
-        {
-            foreach (var expression in MsBuildExpression.ParseAll(value))
-            {
-                if (ReservedMsBuildProperties.Lookup(expression.Name, definedIn, context.File.Path) is { } replacement)
-                {
-                    value = value.Replace(expression.ToString(), replacement);
-                }
-            }
-            return value;
+            [Pure]
+            bool UnconditionalMatch(Node node)
+                => node.Condition is not { Length: > 0 }
+                && node.LocalName.IsMatch(name);
         }
     }
 }
