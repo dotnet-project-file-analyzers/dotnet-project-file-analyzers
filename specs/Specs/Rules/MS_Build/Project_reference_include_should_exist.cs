@@ -118,6 +118,35 @@ public class Guards
         .HasNoIssues();
 
     [Test]
+    public void property_defined_in_other_directory() => new ProjectReferenceChecker()
+        .ForInlineCsproj("""
+            <Project Sdk="Microsoft.NET.Sdk">
+              <Import Project="Props/Paths.props" />
+              <PropertyGroup>
+                <TargetFramework>net10.0</TargetFramework>
+              </PropertyGroup>
+              <ItemGroup>
+                <ProjectReference Include="$(PropsRoot)Existing.csproj" />
+              </ItemGroup>
+            </Project>
+            """)
+        .WithFile("Props/Paths.props", """
+            <Project>
+              <PropertyGroup>
+                <PropsRoot>$(MSBuildThisFileDirectory)</PropsRoot>
+              </PropertyGroup>
+            </Project>
+            """)
+        .WithFile("Props/Existing.csproj", """
+            <Project Sdk="Microsoft.NET.Sdk">
+              <PropertyGroup>
+                <TargetFramework>net10.0</TargetFramework>
+              </PropertyGroup>
+            </Project>
+            """)
+        .HasNoIssues();
+
+    [Test]
     public void unresolvable_expression() => new ProjectReferenceChecker()
         .ForInlineCsproj("""
             <Project Sdk="Microsoft.NET.Sdk">
