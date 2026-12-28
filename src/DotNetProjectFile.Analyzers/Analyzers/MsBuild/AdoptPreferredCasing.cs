@@ -11,7 +11,7 @@ public sealed class AdoptPreferredCasing() : MsBuildProjectFileAnalyzer(Rule.Ado
 
     private void Walk(Node node, ProjectFileAnalysisContext context)
     {
-        if (node is not Unknown && node.LocalName != node.Element.Name.LocalName)
+        if (node.LocalName != node.Element.Name.LocalName)
         {
             context.ReportDiagnostic(Descriptor, node, node.Element.Name.LocalName, node.LocalName);
         }

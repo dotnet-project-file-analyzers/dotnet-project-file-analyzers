@@ -18,15 +18,26 @@ public sealed class ProjectReferenceChecker() : MsBuildProjectFileAnalyzer(
     /// <inheritdoc />
     protected override void Register(ProjectFileAnalysisContext context)
     {
-        var root = context.File.Path.Directory;
-
         foreach (var node in context.File.Walk().OfType<ProjectReference>())
         {
             var include = node.Include ?? string.Empty;
 
-            if (include is { Length: > 0 } && root.Files(include)?.FirstOrNone() is { Exists: true } existing)
+            if (include is not { Length: > 0 })
             {
-                if (IOPath.CaseCompare(existing, IOFile.Parse(include)) is { } casing)
+                context.ReportDiagnostic(Rule.ProjectReferenceIncludeShouldExist, node, include);
+                continue;
+            }
+
+            if (context.IO.Files(include, node.Project.Path) is not { } matches)
+            {
+                // Unresolvable MSBuild expression: do not report Proj0033 / Proj0051.
+                continue;
+            }
+
+            if (matches.FirstOrNone() is { Exists: true } existing)
+            {
+                var resolved = context.IO.Resolve(include, node.Project.Path);
+                if (IOPath.CaseCompare(existing, IOFile.Parse(resolved)) is { } casing)
                 {
                     context.ReportDiagnostic(Rule.ProjectReferenceMustBeCaseConsistent, node, include, casing);
                 }

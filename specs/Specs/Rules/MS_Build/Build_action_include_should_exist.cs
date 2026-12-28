@@ -40,6 +40,20 @@ public class Reports
           </Project>
           """)
         .HasIssue(Issue.WRN("Proj0022", "The Include 'MainWindow.xaml' of <Page> does not exist").WithSpan(8, 04, 8, 38));
+
+    [Test]
+    public void resolvable_expression_pointing_to_missing_file() => new BuildActionIncludeShouldExist()
+        .ForInlineCsproj("""
+           <Project Sdk="Microsoft.NET.Sdk">
+             <PropertyGroup>
+               <TargetFramework>net11.0</TargetFramework>
+             </PropertyGroup>
+             <ItemGroup>
+               <None Include="$(MSBuildThisFileDirectory)Missing.txt" Condition="'$(IncludeMissing)' == 'true'" />
+             </ItemGroup>
+           </Project>
+           """)
+        .HasIssue(Issue.WRN("Proj0022", "The Include '$(MSBuildThisFileDirectory)Missing.txt' of <None> does not exist"));
 }
 
 public class Guards
@@ -48,6 +62,153 @@ public class Guards
     [Arguments("CompliantCSharp.cs")]
     public void Projects_with_analyzers(string project) => new BuildActionIncludeShouldExist()
         .ForProject(project)
+        .HasNoIssues();
+
+    [Test]
+    public void resolvable_expression() => new BuildActionIncludeShouldExist()
+        .ForInlineCsproj("""
+           <Project Sdk="Microsoft.NET.Sdk">
+             <PropertyGroup>
+               <TargetFramework>net11.0</TargetFramework>
+             </PropertyGroup>
+             <ItemGroup>
+               <None Include="$(MSBuildThisFileDirectory)Existing.txt" />
+             </ItemGroup>
+           </Project>
+           """)
+        .WithFile("Existing.txt", "existing")
+        .HasNoIssues();
+
+    [Test]
+    public void unresolvable_expression() => new BuildActionIncludeShouldExist()
+        .ForInlineCsproj("""
+           <Project Sdk="Microsoft.NET.Sdk">
+             <PropertyGroup>
+               <TargetFramework>net11.0</TargetFramework>
+             </PropertyGroup>
+             <ItemGroup>
+               <None Include="$(UnknownProperty)Missing.txt" />
+             </ItemGroup>
+           </Project>
+           """)
+        .HasNoIssues();
+
+    [Test]
+    public void conditional_property() => new BuildActionIncludeShouldExist()
+        .ForInlineCsproj("""
+           <Project Sdk="Microsoft.NET.Sdk">
+             <PropertyGroup>
+               <TargetFramework>net11.0</TargetFramework>
+               <DataDir>other/</DataDir>
+               <DataDir Condition="'$(TargetFramework)' == 'net11.0'">data/</DataDir>
+             </PropertyGroup>
+             <ItemGroup>
+               <None Include="$(DataDir)Existing.txt" />
+             </ItemGroup>
+           </Project>
+           """)
+        .WithFile("data/Existing.txt", "existing")
+        .HasNoIssues();
+
+    [Test]
+    public void property_with_multiple_files() => new BuildActionIncludeShouldExist()
+        .ForInlineCsproj("""
+           <Project Sdk="Microsoft.NET.Sdk">
+             <PropertyGroup>
+               <TargetFramework>net11.0</TargetFramework>
+               <DataFiles>First.txt;Second.txt</DataFiles>
+             </PropertyGroup>
+             <ItemGroup>
+               <None Include="$(DataFiles)" />
+             </ItemGroup>
+           </Project>
+           """)
+        .WithFile("First.txt", "first")
+        .WithFile("Second.txt", "second")
+        .HasNoIssues();
+
+    [Test]
+    public void property_that_extends_itself() => new BuildActionIncludeShouldExist()
+        .ForInlineCsproj("""
+           <Project Sdk="Microsoft.NET.Sdk">
+             <PropertyGroup>
+               <TargetFramework>net11.0</TargetFramework>
+               <DataFiles>First.txt</DataFiles>
+               <DataFiles>$(DataFiles);Second.txt</DataFiles>
+             </PropertyGroup>
+             <ItemGroup>
+               <None Include="$(DataFiles)" />
+             </ItemGroup>
+           </Project>
+           """)
+        .WithFile("First.txt", "first")
+        .WithFile("Second.txt", "second")
+        .HasNoIssues();
+
+    [Test]
+    public void property_from_conditional_import() => new BuildActionIncludeShouldExist()
+        .ForInlineCsproj("""
+           <Project Sdk="Microsoft.NET.Sdk">
+             <PropertyGroup>
+               <TargetFramework>net11.0</TargetFramework>
+               <DataDir>data/</DataDir>
+             </PropertyGroup>
+             <Import Project="Override.props" Condition="'$(UseOther)' == 'true'" />
+             <ItemGroup>
+               <None Include="$(DataDir)Existing.txt" />
+             </ItemGroup>
+           </Project>
+           """)
+        .WithFile("Override.props", """
+           <Project>
+             <PropertyGroup>
+               <DataDir>other/</DataDir>
+             </PropertyGroup>
+           </Project>
+           """)
+        .WithFile("data/Existing.txt", "existing")
+        .HasNoIssues();
+
+    [Test]
+    public void property_with_import_that_can_not_be_loaded() => new BuildActionIncludeShouldExist()
+        .ForInlineCsproj("""
+           <Project Sdk="Microsoft.NET.Sdk">
+             <PropertyGroup>
+               <TargetFramework>net11.0</TargetFramework>
+               <DataDir>data/</DataDir>
+             </PropertyGroup>
+             <Import Project="$(MSBuildThisFileDirectory)Override.props" />
+             <ItemGroup>
+               <None Include="$(DataDir)Existing.txt" />
+             </ItemGroup>
+           </Project>
+           """)
+        .WithFile("Override.props", """
+           <Project>
+             <PropertyGroup>
+               <DataDir>other/</DataDir>
+             </PropertyGroup>
+           </Project>
+           """)
+        .WithFile("other/Existing.txt", "existing")
+        .HasNoIssues();
+
+    [Test]
+    public void property_based_on_property_that_changes_later() => new BuildActionIncludeShouldExist()
+        .ForInlineCsproj("""
+           <Project Sdk="Microsoft.NET.Sdk">
+             <PropertyGroup>
+               <TargetFramework>net11.0</TargetFramework>
+               <Root>data/</Root>
+               <DataFile>$(Root)Existing.txt</DataFile>
+               <Root>other/</Root>
+             </PropertyGroup>
+             <ItemGroup>
+               <None Include="$(DataFile)" />
+             </ItemGroup>
+           </Project>
+           """)
+        .WithFile("data/Existing.txt", "existing")
         .HasNoIssues();
 
     [Test]

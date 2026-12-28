@@ -176,7 +176,7 @@ public readonly struct IODirectory : IEquatable<IODirectory>, IFormattable, ICom
     [Pure]
     private IEnumerable<T>? Iterate<T>(string path, Func<DirectoryInfo, string, IEnumerable<T>> enumerate)
     {
-        // We do not support variables yet.
+        // Unresolved MSBuild expressions cannot be translated to a file system path.
         if (path.Contains("$(")
             || path.Contains("@(")
             || Info is null) return null;
@@ -215,6 +215,7 @@ public readonly struct IODirectory : IEquatable<IODirectory>, IFormattable, ICom
         var last = parts[^1];
 
         return enumerator
+            .Where(d => d is { Exists: true })
             .SelectMany(d => enumerate(d, last));
     }
 
