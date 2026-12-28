@@ -39,8 +39,8 @@ public abstract class Node : XmlAnalysisNode
 
     /// <summary>Gets the local name of the <see cref="Node"/>.</summary>
     /// <remarks>
-    /// This gives the preferred casing: <code>Element.Name.LocalNamle</code>
-    /// gives tha actual local name.
+    /// This gives the preferred casing: <c>Element.Name.LocalName</c>
+    /// gives the actual local name.
     /// </remarks>
     public virtual string LocalName => GetType().Name;
 
