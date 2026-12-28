@@ -28,24 +28,30 @@ public sealed class ProjectReferenceChecker() : MsBuildProjectFileAnalyzer(
                 continue;
             }
 
-            if (context.IO.Files(include, node.Project.Path) is not { } matches)
-            {
-                // Unresolvable MSBuild expression: do not report Proj0033 / Proj0051.
-                continue;
-            }
+            // Unresolvable MSBuild expressions have no paths: do not report Proj0033 / Proj0051.
+            var paths = context.IO.Paths(include, node.Project.Path);
 
-            if (matches.FirstOrNone() is { Exists: true } existing)
+            foreach (var path in paths)
             {
-                var resolved = context.IO.Resolve(include, node.Project.Path);
-                if (IOPath.CaseCompare(existing, IOFile.Parse(resolved)) is { } casing)
-                {
-                    context.ReportDiagnostic(Rule.ProjectReferenceMustBeCaseConsistent, node, include, casing);
-                }
-            }
-            else
-            {
-                context.ReportDiagnostic(Rule.ProjectReferenceIncludeShouldExist, node, include);
+                Check(context, node, paths.Count is 1 ? include : path, path);
             }
         }
     }
+
+    private static void Check(ProjectFileAnalysisContext context, ProjectReference node, string include, string path)
+    {
+        if (context.File.Path.Directory.Files(path) is not { } matches) return;
+
+        if (matches.FirstOrNone() is not { Exists: true } existing)
+        {
+            context.ReportDiagnostic(Rule.ProjectReferenceIncludeShouldExist, node, include);
+        }
+        else if (!HasWildcard(path) && IOPath.CaseCompare(existing, IOFile.Parse(path)) is { } casing)
+        {
+            context.ReportDiagnostic(Rule.ProjectReferenceMustBeCaseConsistent, node, include, casing);
+        }
+    }
+
+    private static bool HasWildcard(string path)
+        => path.Contains('?') || path.Contains('*');
 }

@@ -13,11 +13,19 @@ public sealed class BuildActionIncludeShouldExist() : MsBuildProjectFileAnalyzer
     /// <inheritdoc />
     protected override void Register(ProjectFileAnalysisContext context)
     {
+        var root = context.File.Path.Directory;
+
         foreach (var node in context.File.Walk().OfType<BuildAction>())
         {
-            foreach (var include in node.Include.Where(i => context.IO.Files(i, node.Project.Path)?.Any() is false))
+            foreach (var include in node.Include)
             {
-                context.ReportDiagnostic(Descriptor, node, include, node.LocalName, Ending(include));
+                var paths = context.IO.Paths(include, node.Project.Path);
+
+                foreach (var path in paths.Where(p => root.Files(p)?.Any() is false))
+                {
+                    var missing = paths.Count is 1 ? include : path;
+                    context.ReportDiagnostic(Descriptor, node, missing, node.LocalName, Ending(missing));
+                }
             }
         }
     }

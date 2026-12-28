@@ -16,16 +16,19 @@ public readonly partial struct ProjectFileAnalysisContext<TFile>
         [Pure]
         public IODirectory Directory(string path, IOFile current) => IODirectory.Parse(Resolve(path, current));
 
-        /// <summary>Enumerates files matching <paramref name="path"/>.</summary>
+        /// <summary>Gets the resolved paths of a semicolon separated <paramref name="include"/>.</summary>
         /// <remarks>
-        /// Returns <see langword="null"/> when the path contains unresolved MSBuild expressions,
-        /// or resolves to a list of paths.
+        /// Returns no paths when the include contains unresolved MSBuild expressions.
         /// </remarks>
         [Pure]
-        public IEnumerable<IOFile>? Files(string path, IOFile current)
-            => Resolve(path, current) is var resolved && resolved.Contains(';')
-                ? null
-                : context.File.Path.Directory.Files(resolved);
+        public IReadOnlyCollection<string> Paths(string include, IOFile current)
+        {
+            var resolved = Resolve(include, current);
+
+            return resolved.Contains("$(") || resolved.Contains("@(")
+                ? []
+                : [.. resolved.Split(';').Select(p => p.Trim()).Where(p => p is { Length: > 0 })];
+        }
 
         /// <summary>Resolves MSBuild property references in <paramref name="path"/>.</summary>
         /// <remarks>
