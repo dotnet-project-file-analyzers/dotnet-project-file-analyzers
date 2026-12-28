@@ -9,7 +9,7 @@
 
   <ItemGroup>
     <PackageReference Include="Qowaiv" Version="11.2.1" />
-    <PackageReference Include="System.CommandLine" Version="3.0.0" />
+    <PackageReference Include="System.CommandLine" Version="3.0.1" />
   </ItemGroup>
 
   <ItemGroup Label="Development dependencies">

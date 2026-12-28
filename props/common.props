@@ -24,11 +24,12 @@
     <Copyright>Copyright © Corniel Nobel 2023-current</Copyright>
     <ProductName>.NET project File Analyzers</ProductName>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <RoslynMinimalVersion>4.10.0</RoslynMinimalVersion>
   </PropertyGroup>
 
   <ItemGroup Label="Analyzers">
-    <PackageReference PrivateAssets="all" Include="Microsoft.CodeAnalysis.Analyzers" Version="5.9.0" />
-    <PackageReference PrivateAssets="all" Include="Qowaiv.Analyzers.CSharp" Version="2.9.0" />
+    <PackageReference PrivateAssets="all" Include="Microsoft.CodeAnalysis.Analyzers" Version="5.13.0" />
+    <PackageReference PrivateAssets="all" Include="Qowaiv.Analyzers.CSharp" Version="2.10.0" />
     <PackageReference PrivateAssets="all" Include="SonarAnalyzer.CSharp" Version="10.38.0.16364" />
   </ItemGroup>
 

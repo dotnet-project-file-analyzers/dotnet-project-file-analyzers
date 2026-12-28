@@ -19,9 +19,9 @@
     <PackageReference Include="CodeAnalysis.TestTools" Version="5.1.0" />
     <PackageReference Include="DotNet.Glob" Version="3.1.3" NoWarn="Proj0501" />
     <PackageReference Include="Glob" Version="1.1.9" NoWarn="Proj0501" />
-    <PackageReference Include="Microsoft.CodeAnalysis" Version="5.9.0" />
-    <PackageReference Include="Microsoft.CodeAnalysis.Common" Version="5.9.0" />
-    <PackageReference Include="Microsoft.CodeAnalysis.Workspaces.MSBuild" Version="5.9.0" />
+    <PackageReference Include="Microsoft.CodeAnalysis" Version="5.13.0" />
+    <PackageReference Include="Microsoft.CodeAnalysis.Common" Version="5.13.0" />
+    <PackageReference Include="Microsoft.CodeAnalysis.Workspaces.MSBuild" Version="5.13.0" />
     <PackageReference Include="Microsoft.IO.Redist" Version="6.1.3" NoWarn="NU1701" />
     <PackageReference Include="NuGet.Protocol" Version="8.0.1" />
   </ItemGroup>
@@ -29,8 +29,8 @@
   <ItemGroup Label="Build dependencies">
     <PackageReference PrivateAssets="all" Include="Microsoft.Build.Tasks.Core" Version="18.4.0" />
     <PackageReference Include="NuGet.Packaging" Version="8.0.1" />
-    <PackageReference Include="System.Security.Cryptography.Pkcs" Version="11.0.0" />
-    <PackageReference Include="System.Security.Cryptography.Xml" Version="11.0.0" />
+    <PackageReference Include="System.Security.Cryptography.Pkcs" Version="11.0.1" />
+    <PackageReference Include="System.Security.Cryptography.Xml" Version="11.0.1" />
   </ItemGroup>
 
   <ItemGroup Label="Analyzer">

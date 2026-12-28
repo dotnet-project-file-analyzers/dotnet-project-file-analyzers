@@ -14,7 +14,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.CodeAnalysis.Common" Version="5.9.0" />
+    <PackageReference Include="Microsoft.CodeAnalysis.Common" Version="5.13.0" />
     <PackageReference Include="NuGet.Common" Version="8.0.1" />
     <PackageReference Include="NuGet.Frameworks" Version="8.0.1" />
     <PackageReference Include="NuGet.Packaging" Version="8.0.1" />
@@ -30,7 +30,12 @@
   </ItemGroup>
 
   <ItemGroup Label="Analyzer">
-    <ProjectReference PrivateAssets="all" OutputItemType="Analyzer" Include="../DotNetProjectFile.Analyzers/DotNetProjectFile.Analyzers.csproj" ReferenceOutputAssembly="false" SetTargetFramework="TargetFramework=netstandard2.0" />
+    <ProjectReference
+      PrivateAssets="all"
+      OutputItemType="Analyzer"
+      Include="../DotNetProjectFile.Analyzers/DotNetProjectFile.Analyzers.csproj"
+      ReferenceOutputAssembly="false"
+      SetTargetFramework="TargetFramework=netstandard2.0" />
   </ItemGroup>
 
   <Import Project="../DotNetProjectFile.Analyzers/build/DotNetProjectFile.Analyzers.targets" />
