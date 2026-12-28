@@ -61,9 +61,9 @@
       },
       "Qowaiv": {
         "type": "Direct",
-        "requested": "[11.1.0, )",
-        "resolved": "11.1.0",
-        "contentHash": "5tlwyYhDT/jlfS0sGXDaOrNzi2uuqdHi3C6Gi3KDaHjsylcswyjV7Ksyjs0JTq1EvHi2X3rWVb+wyxSraApHFw=="
+        "requested": "[11.2.1, )",
+        "resolved": "11.2.1",
+        "contentHash": "UqSDKhRCitnrRVDiNbVeXF5K+dyZdTkFQePvzkRl+38/mLv9xgmfYfUKjCR7nEbur0wrkw+DgwJBnitLtUwbtQ=="
       },
       "Qowaiv.Analyzers.CSharp": {
         "type": "Direct",
