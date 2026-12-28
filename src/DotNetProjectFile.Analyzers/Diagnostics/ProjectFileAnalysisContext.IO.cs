@@ -80,8 +80,22 @@ public readonly partial struct ProjectFileAnalysisContext<TFile>
                 && node.AncestorsAndSelf().OfType<Target>().None());
 
             return property is { } && property.Conditions().None(c => c is { Length: > 0 })
-                ? Resolve(property.Element.Value, property.Project.Path)
+                ? ResolveReserved(property.Element.Value, property.Project.Path)
                 : null;
+        }
+
+        /// <summary>Resolves the reserved properties against the file that defines the property.</summary>
+        [Pure]
+        private string ResolveReserved(string value, IOFile definedIn)
+        {
+            foreach (var expression in MsBuildExpression.ParseAll(value))
+            {
+                if (ReservedMsBuildProperties.Lookup(expression.Name, definedIn, context.File.Path) is { } replacement)
+                {
+                    value = value.Replace(expression.ToString(), replacement);
+                }
+            }
+            return value;
         }
     }
 }
