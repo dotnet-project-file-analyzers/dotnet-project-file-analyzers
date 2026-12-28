@@ -63,39 +63,54 @@ public readonly partial struct ProjectFileAnalysisContext<TFile>
 
         [Pure]
         private string? Lookup(string name, IOFile current)
+            => Lookup(name, current, context.File is MsBuildProject project ? project.WalkBackward() : []);
+
+        [Pure]
+        private string? Lookup(string name, IOFile current, IEnumerable<Node> nodes)
             => ReservedMsBuildProperties.Lookup(name, current, context.File.Path)
                 ?? context.Props[name]
-                ?? UserDefinedProperty(name);
+                ?? UserDefinedProperty(name, nodes);
 
         /// <summary>Gets the last unconditionally defined <see cref="PropertyGroup"/> value of <paramref name="name"/>.</summary>
         [Pure]
-        private string? UserDefinedProperty(string name)
+        private string? UserDefinedProperty(string name, IEnumerable<Node> nodes)
         {
-            // Only MSBuild files have properties.
-            if (context.File is not MsBuildProject project) return null;
+            var property = nodes.FirstOrDefault(node
+                => node is Import { Value: null }
+                || (node.Parent is PropertyGroup
+                    && node.LocalName.IsMatch(name)
+                    && node.AncestorsAndSelf().OfType<Target>().None()));
 
-            var property = project.WalkBackward().FirstOrDefault(node
-                => node.Parent is PropertyGroup
-                && node.LocalName.IsMatch(name)
-                && node.AncestorsAndSelf().OfType<Target>().None());
+            // An import that could not be loaded might define the property too.
+            if (property is null or Import || !IsUnconditional(property, nodes)) return null;
 
-            return property is { } && property.Conditions().None(c => c is { Length: > 0 })
-                ? ResolveReserved(property.Element.Value, property.Project.Path)
-                : null;
-        }
+            // The value only depends on what is defined before the property.
+            var before = nodes.SkipWhile(node => node != property).Skip(1);
+            var value = property.Element.Value;
 
-        /// <summary>Resolves the reserved properties against the file that defines the property.</summary>
-        [Pure]
-        private string ResolveReserved(string value, IOFile definedIn)
-        {
             foreach (var expression in MsBuildExpression.ParseAll(value))
             {
-                if (ReservedMsBuildProperties.Lookup(expression.Name, definedIn, context.File.Path) is { } replacement)
-                {
-                    value = value.Replace(expression.ToString(), replacement);
-                }
+                if (Lookup(expression.Name, property.Project.Path, before) is not { } replacement) return null;
+                value = value.Replace(expression.ToString(), replacement);
             }
             return value;
+        }
+
+        /// <summary>Returns true if neither the property nor the imports leading to it have a condition.</summary>
+        [Pure]
+        private static bool IsUnconditional(Node property, IEnumerable<Node> nodes)
+        {
+            var file = property.Project;
+
+            foreach (var node in nodes.SkipWhile(node => node != property))
+            {
+                if (node == property || (node is Import import && import.Value == file))
+                {
+                    if (node.Conditions().Any(c => c is { Length: > 0 })) return false;
+                    file = node.Project;
+                }
+            }
+            return true;
         }
     }
 }
