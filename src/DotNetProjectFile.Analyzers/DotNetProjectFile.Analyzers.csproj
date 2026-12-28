@@ -81,6 +81,8 @@
       <![CDATA[
 v1.21.0
 - Proj0014,Proj0022, Proj0033: Support paths with variable references. (FP/FN)
+- Proj0022, Proj0033, Proj0051: Check every path of a semicolon separated include. (FP/FN)
+- Proj0051: Ignore paths with wildcards. (FP)
 - Proj0221: Define <RepositoryType> for packages. (NEW RULE)
 - Proj0810: Do not report transitive dependencies when transitive pinning is enabled. (FP)
 - File cache updates older versions of a file (mostly when working inside an IDE). (BUG)

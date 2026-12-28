@@ -54,6 +54,21 @@ public class Reports
         .HasIssue(Issue.WRN("Proj0033", "The Include '$(ProjectsRoot)Missing.csproj' of <ProjectReference> does not exist"));
 
     [Test]
+    public void missing_project_of_multiple_projects() => new ProjectReferenceChecker()
+        .ForInlineCsproj("""
+            <Project Sdk="Microsoft.NET.Sdk">
+              <PropertyGroup>
+                <TargetFramework>net11.0</TargetFramework>
+              </PropertyGroup>
+              <ItemGroup>
+                <ProjectReference Include="First/First.csproj;Missing.csproj" />
+              </ItemGroup>
+            </Project>
+            """)
+        .WithFile("First/First.csproj", "<Project />")
+        .HasIssue(Issue.WRN("Proj0033", "The Include 'Missing.csproj' of <ProjectReference> does not exist"));
+
+    [Test]
     public void MSBuildProjectDirectory_in_imported_targets() => new ProjectReferenceChecker()
         .ForInlineCsproj("""
             <Project Sdk="Microsoft.NET.Sdk">
@@ -144,6 +159,22 @@ public class Guards
               </PropertyGroup>
             </Project>
             """)
+        .HasNoIssues();
+
+    [Test]
+    public void multiple_projects() => new ProjectReferenceChecker()
+        .ForInlineCsproj("""
+            <Project Sdk="Microsoft.NET.Sdk">
+              <PropertyGroup>
+                <TargetFramework>net11.0</TargetFramework>
+              </PropertyGroup>
+              <ItemGroup>
+                <ProjectReference Include="First/First.csproj;Second/Second.csproj" />
+              </ItemGroup>
+            </Project>
+            """)
+        .WithFile("First/First.csproj", "<Project />")
+        .WithFile("Second/Second.csproj", "<Project />")
         .HasNoIssues();
 
     [Test]

@@ -54,6 +54,24 @@ public class Reports
            </Project>
            """)
         .HasIssue(Issue.WRN("Proj0022", "The Include '$(MSBuildThisFileDirectory)Missing.txt' of <None> does not exist"));
+
+    [Test]
+    public void missing_files_of_property_with_multiple_files() => new BuildActionIncludeShouldExist()
+        .ForInlineCsproj("""
+           <Project Sdk="Microsoft.NET.Sdk">
+             <PropertyGroup>
+               <TargetFramework>net11.0</TargetFramework>
+               <DataFiles>First.txt;Missing.txt;*.missing</DataFiles>
+             </PropertyGroup>
+             <ItemGroup>
+               <None Include="$(DataFiles)" />
+             </ItemGroup>
+           </Project>
+           """)
+        .WithFile("First.txt", "first")
+        .HasIssues(
+            Issue.WRN("Proj0022", "The Include 'Missing.txt' of <None> does not exist"),
+            Issue.WRN("Proj0022", "The Include '*.missing' of <None> does not match any files"));
 }
 
 public class Guards
@@ -117,6 +135,26 @@ public class Guards
              <PropertyGroup>
                <TargetFramework>net11.0</TargetFramework>
                <DataFiles>First.txt;Second.txt</DataFiles>
+             </PropertyGroup>
+             <ItemGroup>
+               <None Include="$(DataFiles)" />
+             </ItemGroup>
+           </Project>
+           """)
+        .WithFile("First.txt", "first")
+        .WithFile("Second.txt", "second")
+        .HasNoIssues();
+
+    [Test]
+    public void property_with_empty_paths() => new BuildActionIncludeShouldExist()
+        .ForInlineCsproj("""
+           <Project Sdk="Microsoft.NET.Sdk">
+             <PropertyGroup>
+               <TargetFramework>net11.0</TargetFramework>
+               <DataFiles>
+                 First.txt;
+                 Second.txt;
+               </DataFiles>
              </PropertyGroup>
              <ItemGroup>
                <None Include="$(DataFiles)" />
