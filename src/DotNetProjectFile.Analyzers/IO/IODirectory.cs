@@ -186,8 +186,16 @@ public readonly struct IODirectory : IEquatable<IODirectory>, IFormattable, ICom
         // Absolute paths (such as 'C:\dir\file.csproj') are not relative to this directory.
         if (Path.IsPathRooted(path) && Path.GetPathRoot(path) is { Length: > 0 } pathRoot)
         {
-            start = new(pathRoot);
-            path = path[pathRoot.Length..];
+            // Start at the deepest shared directory: the ones above it might not be accessible.
+            path = path.Replace('\\', '/');
+            var shared = AncestorsAndSelf()
+                .Select(dir => dir.ToString("/") + '/')
+                .TakeWhile(dir => dir.Length > pathRoot.Length)
+                .FirstOrDefault(dir => path.StartsWith(dir, IOPath.IsCaseSensitive ? StringComparison.Ordinal : StringComparison.OrdinalIgnoreCase))
+                ?? pathRoot;
+
+            start = new(shared);
+            path = path[shared.Length..];
         }
 
         IEnumerable<DirectoryInfo> enumerator = new RootDirectory(start);

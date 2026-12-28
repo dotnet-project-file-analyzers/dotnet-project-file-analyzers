@@ -16,6 +16,16 @@ public class IO_Directory
     }
 
     [Test]
+    public void Files_supports_absolute_paths_with_shared_directory()
+    {
+        var file = new FileInfo(typeof(IO_Directory).Assembly.Location);
+
+        var found = IODirectory.Parse(file.Directory!.Parent!.FullName).Files($"{file.DirectoryName}/../{file.Directory.Name}/{file.Name}")!.ToArray();
+
+        found.Should().ContainSingle().Which.Should().Be(IOFile.Parse(file.FullName));
+    }
+
+    [Test]
     public void Files_supports_relative_paths()
     {
         var file = new FileInfo(typeof(IO_Directory).Assembly.Location);
