@@ -189,7 +189,7 @@ public readonly struct IODirectory : IEquatable<IODirectory>, IFormattable, ICom
             || Info is null) return null;
 
         var start = Info;
-        var parts = path.Split('/', '\\');
+        var parts = Split(path);
 
         // Absolute paths (such as 'C:\dir\file.csproj') are not relative to this directory.
         if (Path.IsPathRooted(path) && Path.GetPathRoot(path) is { Length: > 0 } pathRoot)
@@ -205,7 +205,7 @@ public readonly struct IODirectory : IEquatable<IODirectory>, IFormattable, ICom
             else
             {
                 start = new(pathRoot);
-                parts = path[pathRoot.Length..].Split('/', '\\');
+                parts = Split(path[pathRoot.Length..]);
             }
         }
 
@@ -236,6 +236,16 @@ public readonly struct IODirectory : IEquatable<IODirectory>, IFormattable, ICom
             .Where(d => d is { Exists: true })
             .SelectMany(d => enumerate(d, last));
     }
+
+    /// <summary>Splits the path into parts.</summary>
+    /// <remarks>
+    /// A trailing slash refers to the content of the directory, and is kept as an empty part.
+    /// </remarks>
+    [Pure]
+    private static string[] Split(string path)
+        => path is [.., '/' or '\\']
+            ? [.. IOPath.Split([path]), string.Empty]
+            : IOPath.Split([path]);
 
     private sealed class RootDirectory(DirectoryInfo root) : IEnumerable<DirectoryInfo>
     {

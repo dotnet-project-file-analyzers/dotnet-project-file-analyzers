@@ -80,6 +80,24 @@ public class Guards
         .HasNoIssues();
 
     [Test]
+    [Arguments("docs/")]
+    [Arguments("""docs\""")]
+    [Arguments("$(MSBuildThisFileDirectory)docs/")]
+    public void directory_with_trailing_slash(string directory) => new BuildActionIncludeShouldExist()
+        .ForInlineCsproj($"""
+           <Project Sdk="Microsoft.NET.Sdk">
+             <PropertyGroup>
+               <TargetFramework>net11.0</TargetFramework>
+             </PropertyGroup>
+             <ItemGroup>
+               <None Include="{directory}" Pack="true" PackagePath="docs/" />
+             </ItemGroup>
+           </Project>
+           """)
+        .WithFile("docs/Existing.txt", "existing")
+        .HasNoIssues();
+
+    [Test]
     public void unresolvable_expression() => new BuildActionIncludeShouldExist()
         .ForInlineCsproj("""
            <Project Sdk="Microsoft.NET.Sdk">
