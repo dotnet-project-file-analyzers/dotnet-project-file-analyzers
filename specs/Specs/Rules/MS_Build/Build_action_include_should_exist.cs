@@ -146,6 +146,72 @@ public class Guards
         .HasNoIssues();
 
     [Test]
+    public void property_from_conditional_import() => new BuildActionIncludeShouldExist()
+        .ForInlineCsproj("""
+           <Project Sdk="Microsoft.NET.Sdk">
+             <PropertyGroup>
+               <TargetFramework>net11.0</TargetFramework>
+               <DataDir>data/</DataDir>
+             </PropertyGroup>
+             <Import Project="Override.props" Condition="'$(UseOther)' == 'true'" />
+             <ItemGroup>
+               <None Include="$(DataDir)Existing.txt" />
+             </ItemGroup>
+           </Project>
+           """)
+        .WithFile("Override.props", """
+           <Project>
+             <PropertyGroup>
+               <DataDir>other/</DataDir>
+             </PropertyGroup>
+           </Project>
+           """)
+        .WithFile("data/Existing.txt", "existing")
+        .HasNoIssues();
+
+    [Test]
+    public void property_with_import_that_can_not_be_loaded() => new BuildActionIncludeShouldExist()
+        .ForInlineCsproj("""
+           <Project Sdk="Microsoft.NET.Sdk">
+             <PropertyGroup>
+               <TargetFramework>net11.0</TargetFramework>
+               <DataDir>data/</DataDir>
+             </PropertyGroup>
+             <Import Project="$(MSBuildThisFileDirectory)Override.props" />
+             <ItemGroup>
+               <None Include="$(DataDir)Existing.txt" />
+             </ItemGroup>
+           </Project>
+           """)
+        .WithFile("Override.props", """
+           <Project>
+             <PropertyGroup>
+               <DataDir>other/</DataDir>
+             </PropertyGroup>
+           </Project>
+           """)
+        .WithFile("other/Existing.txt", "existing")
+        .HasNoIssues();
+
+    [Test]
+    public void property_based_on_property_that_changes_later() => new BuildActionIncludeShouldExist()
+        .ForInlineCsproj("""
+           <Project Sdk="Microsoft.NET.Sdk">
+             <PropertyGroup>
+               <TargetFramework>net11.0</TargetFramework>
+               <Root>data/</Root>
+               <DataFile>$(Root)Existing.txt</DataFile>
+               <Root>other/</Root>
+             </PropertyGroup>
+             <ItemGroup>
+               <None Include="$(DataFile)" />
+             </ItemGroup>
+           </Project>
+           """)
+        .WithFile("data/Existing.txt", "existing")
+        .HasNoIssues();
+
+    [Test]
     public void includes_from_imported_props() => new BuildActionIncludeShouldExist()
         .ForTestProject(new FileInfo("../../../../../projects/BuildActionIncludeFromProps/Sub/BuildActionIncludeFromProps.csproj"))
         .HasNoIssues();
