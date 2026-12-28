@@ -127,6 +127,13 @@ public readonly struct IODirectory : IEquatable<IODirectory>, IFormattable, ICom
         }
     }
 
+    /// <summary>Gets the deepest directory that is shared with the other directory.</summary>
+    /// <remarks>
+    /// Returns <see cref="Empty"/> if nothing is shared.
+    /// </remarks>
+    [Pure]
+    public IODirectory SharedWith(IODirectory other) => new(IOPath.Shared(Parts, other.Parts));
+
     public void Create()
         => Info?.Create();
 
@@ -182,24 +189,27 @@ public readonly struct IODirectory : IEquatable<IODirectory>, IFormattable, ICom
             || Info is null) return null;
 
         var start = Info;
+        var parts = path.Split('/', '\\');
 
         // Absolute paths (such as 'C:\dir\file.csproj') are not relative to this directory.
         if (Path.IsPathRooted(path) && Path.GetPathRoot(path) is { Length: > 0 } pathRoot)
         {
-            // Start at the deepest shared directory: the ones above it might not be accessible.
-            path = path.Replace('\\', '/');
-            var shared = AncestorsAndSelf()
-                .Select(dir => dir.ToString("/") + '/')
-                .TakeWhile(dir => dir.Length > pathRoot.Length)
-                .FirstOrDefault(dir => path.StartsWith(dir, IOPath.IsCaseSensitive ? StringComparison.Ordinal : StringComparison.OrdinalIgnoreCase))
-                ?? pathRoot;
+            var shared = SharedWith(new IOFile(parts).Directory);
 
-            start = new(shared);
-            path = path[shared.Length..];
+            // Start at the shared directory: the ones above it might not be accessible.
+            if (shared.Parts.Length > Parse(pathRoot).Parts.Length)
+            {
+                start = new(shared.ToString());
+                parts = [.. parts.Skip(shared.Parts.Length)];
+            }
+            else
+            {
+                start = new(pathRoot);
+                parts = path[pathRoot.Length..].Split('/', '\\');
+            }
         }
 
         IEnumerable<DirectoryInfo> enumerator = new RootDirectory(start);
-        var parts = path.Split('/', '\\');
 
         foreach (var part in parts.Take(parts.Length - 1))
         {

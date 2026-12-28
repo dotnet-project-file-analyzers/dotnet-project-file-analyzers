@@ -57,13 +57,20 @@ public static class IOPath
 
         for (var i = 0; i < self.Length; i++)
         {
-            if (!string.Equals(self[i], other[i], caseSensitive ? StringComparison.Ordinal : StringComparison.OrdinalIgnoreCase))
+            if (!Equals(self[i], other[i], caseSensitive))
             {
                 return false;
             }
         }
         return true;
     }
+
+    /// <summary>Gets the parts that both paths start with.</summary>
+    internal static string[] Shared(string[] self, string[] other)
+        => [.. self.TakeWhile((part, i) => i < other.Length && Equals(part, other[i], IsCaseSensitive))];
+
+    private static bool Equals(string self, string other, bool caseSensitive)
+        => string.Equals(self, other, caseSensitive ? StringComparison.Ordinal : StringComparison.OrdinalIgnoreCase);
 
     internal static int GetHashCode(string[] parts)
     {

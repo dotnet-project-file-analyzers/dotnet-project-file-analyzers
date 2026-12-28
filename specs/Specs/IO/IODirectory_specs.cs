@@ -34,4 +34,17 @@ public class IO_Directory
 
         found.Should().ContainSingle().Which.Should().Be(IOFile.Parse(file.FullName));
     }
+
+    [Test]
+    [Arguments("code/project/src", "code/project/src", "code/project/src")]
+    [Arguments("code/project/src", "code/project/specs/IO", "code/project")]
+    [Arguments("code/project", "code/project/src", "code/project")]
+    [Arguments("code/project", "code/projects", "code")]
+    [Arguments("code/project", "other/project", "")]
+#if Is_Windows
+    [Arguments("""C:\GIT\project\src""", "C:/git/project/specs", """C:\GIT\project""")]
+#endif
+    public void SharedWith(string directory, string other, string shared)
+        => IODirectory.Parse(directory).SharedWith(IODirectory.Parse(other)).ToString("/")
+        .Should().Be(IODirectory.Parse(shared).ToString("/"));
 }
