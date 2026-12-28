@@ -1,3 +1,7 @@
+using Buildalyzer;
+using Buildalyzer.Environment;
+using Buildalyzer.IO;
+using Buildalyzer.Workspaces;
 using System.Collections.Concurrent;
 using System.IO;
 using System.Threading;
@@ -49,7 +53,7 @@ internal static class CachedProjectLoader
             {
                 try
                 {
-                    return ProjectLoader.Load(file);
+                    return LoadProject(file);
                 }
                 catch (IOException)
                 {
@@ -63,6 +67,20 @@ internal static class CachedProjectLoader
                     Thread.Sleep(wait);
                 }
             }
+        }
+
+        private static Project LoadProject(FileInfo file)
+        {
+            // Projects in temporary folders fall back to the user's global NuGet.config.
+            // Disable auditing so unreachable/unauthorized sources do not emit NU1900
+            // warnings that fail restore when TreatWarningsAsErrors is set.
+            var environmentOptions = new EnvironmentOptions();
+            environmentOptions.GlobalProperties["NuGetAudit"] = "false";
+
+            var manager = new AnalyzerManager();
+            var analyzer = manager.GetProject(IOPath.Parse(file.FullName))!;
+            var result = analyzer.Build(environmentOptions).First();
+            return result.GetWorkspace(addProjectReferences: false).CurrentSolution.Projects.Single();
         }
     }
 
