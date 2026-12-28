@@ -23,8 +23,6 @@
     <CompilerVisibleProperty Include="IsTestProject" />
     <CompilerVisibleProperty Include="LangVersion" />
     <CompilerVisibleProperty Include="ManagePackageVersionsCentrally" />
-    <CompilerVisibleProperty Include="MSBuildProjectDirectory" />
-    <CompilerVisibleProperty Include="MSBuildProjectFile" />
     <CompilerVisibleProperty Include="NETCoreSdkVersion" />
     <CompilerVisibleProperty Include="PackageLicenseExpression" />
     <CompilerVisibleProperty Include="Platform" />
