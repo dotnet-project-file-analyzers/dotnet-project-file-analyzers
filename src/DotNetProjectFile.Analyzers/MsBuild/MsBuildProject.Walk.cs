@@ -15,6 +15,10 @@ public sealed partial class MsBuildProject
         => SelfAndDirectoryProps()
         .SelectMany(p => WalkBackward(p, new(p.Path)));
 
+    private static bool AnyFailingImport(MsBuildProject project, ProjectTrace trace)
+        => project.Imports.Any(import => import.Value is not { } imported
+            || (!trace.Contains(imported.Path) && AnyFailingImport(imported, trace.Append(imported.Path))));
+
     private static IEnumerable<Node> Walk(Node node, ProjectTrace trace)
     {
         yield return node;
