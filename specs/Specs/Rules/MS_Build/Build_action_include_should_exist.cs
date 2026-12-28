@@ -128,6 +128,24 @@ public class Guards
         .HasNoIssues();
 
     [Test]
+    public void property_that_extends_itself() => new BuildActionIncludeShouldExist()
+        .ForInlineCsproj("""
+           <Project Sdk="Microsoft.NET.Sdk">
+             <PropertyGroup>
+               <TargetFramework>net11.0</TargetFramework>
+               <DataFiles>First.txt</DataFiles>
+               <DataFiles>$(DataFiles);Second.txt</DataFiles>
+             </PropertyGroup>
+             <ItemGroup>
+               <None Include="$(DataFiles)" />
+             </ItemGroup>
+           </Project>
+           """)
+        .WithFile("First.txt", "first")
+        .WithFile("Second.txt", "second")
+        .HasNoIssues();
+
+    [Test]
     public void includes_from_imported_props() => new BuildActionIncludeShouldExist()
         .ForTestProject(new FileInfo("../../../../../projects/BuildActionIncludeFromProps/Sub/BuildActionIncludeFromProps.csproj"))
         .HasNoIssues();
