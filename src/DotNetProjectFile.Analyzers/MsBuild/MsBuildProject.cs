@@ -55,7 +55,11 @@ public sealed partial class MsBuildProject : Node, ProjectFile
     /// <summary>Returns true if any import is failing.</summary>
     public bool HasFailingImport => Imports.Any(i => i.Value is not { HasFailingImport: false });
 
+    /// <summary>Gets the SDK (attribute) if specified.</summary>
     public string? Sdk => Attribute();
+
+    /// <summary>Gets the local name `Project`.</summary>
+    public override string LocalName => "Project";
 
     public IOFile Path { get; }
 

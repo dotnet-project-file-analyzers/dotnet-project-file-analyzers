@@ -38,7 +38,11 @@ public abstract class Node : XmlAnalysisNode
     public virtual object? Val => Element.Value;
 
     /// <summary>Gets the local name of the <see cref="Node"/>.</summary>
-    public string LocalName => Element.Name.LocalName;
+    /// <remarks>
+    /// This gives the preferred casing: <code>Element.Name.LocalNamle</code>
+    /// gives tha actual local name.
+    /// </remarks>
+    public virtual string LocalName => GetType().Name;
 
     /// <summary>Gets the label of the node.</summary>
     public string? Label => Attribute();
