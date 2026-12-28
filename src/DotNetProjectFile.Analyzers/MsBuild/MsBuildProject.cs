@@ -57,9 +57,6 @@ public sealed partial class MsBuildProject : Node, ProjectFile
 
     public string? Sdk => Attribute();
 
-    /// <summary>Gets the local name `Project`.</summary>
-    public override string LocalName => "Project";
-
     public IOFile Path { get; }
 
     public AnalyzerType FileType { get; }

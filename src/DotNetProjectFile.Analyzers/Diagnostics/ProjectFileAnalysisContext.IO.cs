@@ -71,25 +71,17 @@ public readonly partial struct ProjectFileAnalysisContext<TFile>
         [Pure]
         private string? UserDefinedProperty(string name)
         {
-            return context.File is MsBuildProject project
-                ? project
-                    .Walk()
-                    .OfType<PropertyGroup>()
-                    .Where(UnconditionalAndNotInTarget)
-                    .SelectMany(n => n.Children)
-                    .LastOrDefault(UnconditionalMatch)?
-                    .Element.Value
+            // Only MSBuild files have properties.
+            if (context.File is not MsBuildProject project) return null;
+
+            var property = project.WalkBackward().FirstOrDefault(node
+                => node.Parent is PropertyGroup
+                && node.LocalName.IsMatch(name)
+                && node.AncestorsAndSelf().OfType<Target>().None());
+
+            return property is { } && property.Conditions().None(c => c is { Length: > 0 })
+                ? Resolve(property.Element.Value, property.Project.Path)
                 : null;
-
-            [Pure]
-            static bool UnconditionalAndNotInTarget(PropertyGroup node) => node
-                .AncestorsAndSelf()
-                .None(n => n is Target || n.Condition is { Length: > 0 });
-
-            [Pure]
-            bool UnconditionalMatch(Node node)
-                => node.Condition is not { Length: > 0 }
-                && node.LocalName.IsMatch(name);
         }
     }
 }
