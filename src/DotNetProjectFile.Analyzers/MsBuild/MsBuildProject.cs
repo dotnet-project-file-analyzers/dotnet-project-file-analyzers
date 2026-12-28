@@ -53,7 +53,7 @@ public sealed partial class MsBuildProject : Node, ProjectFile
     public bool IsLegacy => Element.Name.NamespaceName is { Length: > 0 };
 
     /// <summary>Returns true if any import is failing.</summary>
-    public bool HasFailingImport => Imports.Any(i => i.Value is not { HasFailingImport: false });
+    public bool HasFailingImport => AnyFailingImport(this, new(Path));
 
     /// <summary>Gets the SDK (attribute) if specified.</summary>
     public string? Sdk => Attribute();

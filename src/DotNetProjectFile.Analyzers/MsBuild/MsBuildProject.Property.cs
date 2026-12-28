@@ -74,7 +74,7 @@ public sealed partial class MsBuildProject
         else if (node is Import import
             && import.Value is { } imported
             && !trace.Contains(imported.Path)
-            && Read<TNode>(imported, trace) is TNode value)
+            && Read<TNode>(imported, trace.Append(imported.Path)) is TNode value)
         {
             return value;
         }
