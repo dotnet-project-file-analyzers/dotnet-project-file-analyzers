@@ -102,7 +102,7 @@ public class Guards
     public void disabled_with_lock_files() => new SpecifySdkRollForwardPolicy().ForInlineGlobalJson("""
         {
           "sdk": {
-            "version": "11.0.100",
+            "version": "11.0.101",
             "rollForward": "disable",
             "allowPrerelease": false
           }

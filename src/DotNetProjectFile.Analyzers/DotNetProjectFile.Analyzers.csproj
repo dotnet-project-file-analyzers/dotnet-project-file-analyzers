@@ -50,22 +50,19 @@
   </ItemGroup>
 
   <ItemGroup Label="Props and targets">
-    <PackageReference Include="DotNet.ReproducibleBuilds" Version="2.0.5" PrivateAssets="all" ExcludeAssets="runtime" />
-    <PackageReference Include="Microsoft.Sbom.Targets" Version="4.1.13" PrivateAssets="all" ExcludeAssets="runtime" />
+    <PackageReference PrivateAssets="all" Include="DotNet.ReproducibleBuilds" Version="2.0.5" ExcludeAssets="runtime" />
+    <PackageReference PrivateAssets="all" Include="Microsoft.Sbom.Targets" Version="4.1.13" ExcludeAssets="runtime" />
   </ItemGroup>
 
   <ItemGroup Label="Roslyn dependencies">
-    <PackageReference Include="Microsoft.CodeAnalysis.Common" Version="[4.10.0,)" ExcludeAssets="runtime" />
-    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="[4.10.0,)" ExcludeAssets="runtime" />
+    <PackageReference Include="Microsoft.CodeAnalysis.Common" Version="$(RoslynMinimalVersion)" ExcludeAssets="runtime" />
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="$(RoslynMinimalVersion)" ExcludeAssets="runtime" />
   </ItemGroup>
 
-  <ItemGroup Label="Analyzers">
+  <ItemGroup Label="Analyzers and code generators">
     <PackageReference PrivateAssets="all" Include="AsyncFixer" Version="2.1.0" ExcludeAssets="runtime" />
+    <PackageReference PrivateAssets="all" Include="PolySharp" Version="1.17.1" ExcludeAssets="runtime" />
     <PackageReference PrivateAssets="all" Include="StyleCop.Analyzers" Version="1.3.180" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <PackageReference Include="PolySharp" Version="1.17.1" PrivateAssets="all" ExcludeAssets="runtime" />
   </ItemGroup>
 
   <ItemGroup>

@@ -6,7 +6,9 @@
     <TargetFramework>net11.0</TargetFramework>
     <Nullable>enable</Nullable>
     <Description>
+      <![CDATA[
       By having a seperate test data/file project, data can be shared by the benchmarks and specs project.
+      ]]>
     </Description>
   </PropertyGroup>
 
