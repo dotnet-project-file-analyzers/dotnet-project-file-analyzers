@@ -55,7 +55,7 @@ public class Guards
     public void disabled_via(string policy) => new SpecifyStableSdkVersion().ForInlineGlobalJson($$"""
     {
       "sdk": {
-        "version": "11.0.100",
+        "version": "11.0.101",
         "rollForward": "{{policy}}"
       }
     }
