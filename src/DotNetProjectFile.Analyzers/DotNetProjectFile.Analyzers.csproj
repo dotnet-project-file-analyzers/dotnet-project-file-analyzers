@@ -71,7 +71,7 @@
   </ItemGroup>
 
   <PropertyGroup Label="Version and release notes">
-    <Version>1.20.0</Version>
+    <Version>1.21.0</Version>
     <ToBeDecided>
       <![CDATA[
 - Proj0037: Exclude runtime when all assets are private. (NEW RULE)
@@ -79,8 +79,13 @@
     </ToBeDecided>
     <ToBeReleased>
       <![CDATA[
+v1.*
+]]>
+    </ToBeReleased>
+    <PackageReleaseNotes>
+      <![CDATA[
 v1.21.0
-- Proj0014,Proj0022, Proj0033: Support paths with variable references. (FP/FN)
+- Proj0014, Proj0022, Proj0033: Support paths with variable references. (FP/FN)
 - Proj0022, Proj0033, Proj0051: Check every path of a semicolon separated include. (FP/FN)
 - Proj0051: Ignore paths with wildcards. (FP)
 - Proj0221: Define <RepositoryType> for packages. (NEW RULE)
@@ -90,10 +95,7 @@ v1.21.0
 - Support files that import themselves, directly or indirectly. (BUG)
 - Prevent AD0001 on a busy machine when reading #pragma warning comments. (BUG)
 - .net.csproj resolves .globalconfig files. (BUG)
-]]>
-    </ToBeReleased>
-    <PackageReleaseNotes>
-      <![CDATA[
+
 v1.20.0
 - Proj0022: Check existange of <Page>. (FN)
 - Proj0807: Allow third party license file properties, such as <SixLaborsLicenseFile>. (FP)
