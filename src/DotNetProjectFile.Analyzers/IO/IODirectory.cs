@@ -127,6 +127,13 @@ public readonly struct IODirectory : IEquatable<IODirectory>, IFormattable, ICom
         }
     }
 
+    /// <summary>Gets the deepest directory that is shared with the other directory.</summary>
+    /// <remarks>
+    /// Returns <see cref="Empty"/> if nothing is shared.
+    /// </remarks>
+    [Pure]
+    public IODirectory SharedWith(IODirectory other) => new(IOPath.Shared(Parts, other.Parts));
+
     public void Create()
         => Info?.Create();
 
@@ -182,16 +189,27 @@ public readonly struct IODirectory : IEquatable<IODirectory>, IFormattable, ICom
             || Info is null) return null;
 
         var start = Info;
+        var parts = Split(path);
 
         // Absolute paths (such as 'C:\dir\file.csproj') are not relative to this directory.
         if (Path.IsPathRooted(path) && Path.GetPathRoot(path) is { Length: > 0 } pathRoot)
         {
-            start = new(pathRoot);
-            path = path[pathRoot.Length..];
+            var shared = SharedWith(new IOFile(parts).Directory);
+
+            // Start at the shared directory: the ones above it might not be accessible.
+            if (shared.Parts.Length > Parse(pathRoot).Parts.Length)
+            {
+                start = new(shared.ToString());
+                parts = [.. parts.Skip(shared.Parts.Length)];
+            }
+            else
+            {
+                start = new(pathRoot);
+                parts = Split(path[pathRoot.Length..]);
+            }
         }
 
         IEnumerable<DirectoryInfo> enumerator = new RootDirectory(start);
-        var parts = path.Split('/', '\\');
 
         foreach (var part in parts.Take(parts.Length - 1))
         {
@@ -218,6 +236,16 @@ public readonly struct IODirectory : IEquatable<IODirectory>, IFormattable, ICom
             .Where(d => d is { Exists: true })
             .SelectMany(d => enumerate(d, last));
     }
+
+    /// <summary>Splits the path into parts.</summary>
+    /// <remarks>
+    /// A trailing slash refers to the content of the directory, and is kept as an empty part.
+    /// </remarks>
+    [Pure]
+    private static string[] Split(string path)
+        => path is [.., '/' or '\\']
+            ? [.. IOPath.Split([path]), string.Empty]
+            : IOPath.Split([path]);
 
     private sealed class RootDirectory(DirectoryInfo root) : IEnumerable<DirectoryInfo>
     {
