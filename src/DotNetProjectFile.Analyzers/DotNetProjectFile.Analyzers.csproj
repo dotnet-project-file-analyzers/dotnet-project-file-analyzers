@@ -88,6 +88,7 @@ v1.21.0
 - File cache updates older versions of a file (mostly when working inside an IDE). (BUG)
 - Support absolute paths when resolved in the analyzers. (BUG)
 - Support files that import themselves, directly or indirectly. (BUG)
+- Prevent AD0001 on a busy machine when reading #pragma warning comments. (BUG)
 - .net.csproj resolves .globalconfig files. (BUG)
 ]]>
     </ToBeReleased>
