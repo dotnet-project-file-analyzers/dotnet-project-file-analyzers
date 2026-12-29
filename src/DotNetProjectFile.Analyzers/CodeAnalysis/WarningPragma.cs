@@ -44,5 +44,5 @@ public readonly struct WarningPragma(string diagnosticId, bool disable, Location
     private static readonly Regex Pattern = new(
         @"^\s*#pragma +warning +(?<Disable>disable|restore) +(?<DiagnosticId>\w+)(\s|$)",
         RegexOptions.CultureInvariant | RegexOptions.ExplicitCapture,
-        TimeSpan.FromMilliseconds(100));
+        TimeSpan.FromSeconds(10));
 }
