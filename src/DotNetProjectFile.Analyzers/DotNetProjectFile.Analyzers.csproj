@@ -80,6 +80,7 @@
     <ToBeReleased>
       <![CDATA[
 v1.*
+- Proj0022: Ignore missing files in bin and obj directories. (FP)
 ]]>
     </ToBeReleased>
     <PackageReleaseNotes>
