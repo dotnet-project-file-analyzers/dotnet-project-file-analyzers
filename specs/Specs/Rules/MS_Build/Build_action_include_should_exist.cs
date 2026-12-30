@@ -56,6 +56,42 @@ public class Reports
         .HasIssue(Issue.WRN("Proj0022", "The Include '$(MSBuildThisFileDirectory)Missing.txt' of <None> does not exist"));
 
     [Test]
+    [Arguments("$(Configuration)/Missing.txt")]
+    [Arguments("bin/../Missing.txt")]
+    [Arguments("binaries/Missing.txt")]
+    public void missing_file_that_is_no_build_output(string include) => new BuildActionIncludeShouldExist()
+        .ForInlineCsproj($"""
+           <Project Sdk="Microsoft.NET.Sdk">
+             <PropertyGroup>
+               <TargetFramework>net11.0</TargetFramework>
+               <Configuration>Release</Configuration>
+             </PropertyGroup>
+             <ItemGroup>
+               <None Include="{include}" />
+             </ItemGroup>
+           </Project>
+           """)
+        .HasIssue(Issue.WRN("Proj0022", $"The Include '{include}' of <None> does not exist"));
+
+    [Test]
+    [Arguments("dist/", "distribution/Missing.txt")]
+    [Arguments("./", "Missing.txt")]
+    [Arguments("../", "Missing.txt")]
+    public void missing_file_outside_output_path(string outputPath, string include) => new BuildActionIncludeShouldExist()
+        .ForInlineCsproj($"""
+           <Project Sdk="Microsoft.NET.Sdk">
+             <PropertyGroup>
+               <TargetFramework>net11.0</TargetFramework>
+               <OutputPath>{outputPath}</OutputPath>
+             </PropertyGroup>
+             <ItemGroup>
+               <None Include="{include}" />
+             </ItemGroup>
+           </Project>
+           """)
+        .HasIssue(Issue.WRN("Proj0022", $"The Include '{include}' of <None> does not exist"));
+
+    [Test]
     public void missing_files_of_property_with_multiple_files() => new BuildActionIncludeShouldExist()
         .ForInlineCsproj("""
            <Project Sdk="Microsoft.NET.Sdk">
@@ -113,6 +149,46 @@ public class Guards
            </Project>
            """)
         .WithFile("docs/Existing.txt", "existing")
+        .HasNoIssues();
+
+    [Test]
+    [Arguments("../Other/bin/$(Configuration)/netstandard2.0/Other.dll")]
+    [Arguments("""..\Other\bin\$(Configuration)\netstandard2.0\Other.dll""")]
+    [Arguments("$(MSBuildThisFileDirectory)bin/$(Configuration)/*.dll")]
+    [Arguments("obj/$(TargetFramework)/Generated.txt")]
+    [Arguments("bin/Release/Other.dll")]
+    public void build_output(string include) => new BuildActionIncludeShouldExist()
+        .ForInlineCsproj($"""
+           <Project Sdk="Microsoft.NET.Sdk">
+             <PropertyGroup>
+               <TargetFramework>net11.0</TargetFramework>
+               <Configuration>Release</Configuration>
+             </PropertyGroup>
+             <ItemGroup>
+               <None Include="{include}" Pack="true" PackagePath="analyzers/dotnet/cs" />
+             </ItemGroup>
+           </Project>
+           """)
+        .HasNoIssues();
+
+    [Test]
+    [Arguments("dist/", "$(OutputPath)Other.dll")]
+    [Arguments("dist/", "dist/net11.0/Other.dll")]
+    [Arguments("""..\dist\""", "../dist/Other.dll")]
+    [Arguments("$(MSBuildThisFileDirectory)dist", "$(OutputPath)/Other.dll")]
+    [Arguments("dist/", "../Other/bin/Release/Other.dll")]
+    public void output_path(string outputPath, string include) => new BuildActionIncludeShouldExist()
+        .ForInlineCsproj($"""
+           <Project Sdk="Microsoft.NET.Sdk">
+             <PropertyGroup>
+               <TargetFramework>net11.0</TargetFramework>
+               <OutputPath>{outputPath}</OutputPath>
+             </PropertyGroup>
+             <ItemGroup>
+               <None Include="{include}" Pack="true" PackagePath="analyzers/dotnet/cs" />
+             </ItemGroup>
+           </Project>
+           """)
         .HasNoIssues();
 
     [Test]

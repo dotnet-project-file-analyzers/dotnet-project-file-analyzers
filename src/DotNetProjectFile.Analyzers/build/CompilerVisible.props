@@ -25,6 +25,7 @@
     <CompilerVisibleProperty Include="ManagePackageVersionsCentrally" />
     <CompilerVisibleProperty Include="MSBuildProjectFile" />
     <CompilerVisibleProperty Include="NETCoreSdkVersion" />
+    <CompilerVisibleProperty Include="OutputPath" />
     <CompilerVisibleProperty Include="PackageLicenseExpression" />
     <CompilerVisibleProperty Include="Platform" />
     <CompilerVisibleProperty Include="RestoreLockedMode" />
