@@ -20,6 +20,7 @@
     <CompilerVisibleProperty Include="DevelopmentDependency" />
     <CompilerVisibleProperty Include="EnableNETAnalyzers" />
     <CompilerVisibleProperty Include="IsPackable" />
+    <CompilerVisibleProperty Include="IsTestingPlatformApplication" />
     <CompilerVisibleProperty Include="IsTestProject" />
     <CompilerVisibleProperty Include="LangVersion" />
     <CompilerVisibleProperty Include="ManagePackageVersionsCentrally" />
@@ -32,6 +33,7 @@
     <CompilerVisibleProperty Include="RestorePackagesWithLockFile" />
     <CompilerVisibleProperty Include="SolutionDir" />
     <CompilerVisibleProperty Include="TargetFramework" />
+    <CompilerVisibleProperty Include="TestingPlatformDotnetTestSupport" />
   </ItemGroup>
 
 </Project>

@@ -21,6 +21,9 @@ public sealed class MsBuildProps(AnalyzerOptions options)
     /// <summary>Indicates if the project is a packable.</summary>
     public bool? IsPackable => Converts.String<bool>(Prop());
 
+    /// <summary>Indicates if the project is a Microsoft.Testing.Platform application.</summary>
+    public bool? IsTestingPlatformApplication => Converts.String<bool>(Prop());
+
     /// <summary>Indicates if the project is a test project.</summary>
     public bool? IsTestProject => Converts.String<bool>(Prop());
 
@@ -41,6 +44,9 @@ public sealed class MsBuildProps(AnalyzerOptions options)
 
     /// <summary>The target framework of the current (inner) build.</summary>
     public string? TargetFramework => Prop();
+
+    /// <summary>Indicates that dotnet test uses Microsoft.Testing.Platform (.NET 9 SDK and older).</summary>
+    public bool? TestingPlatformDotnetTestSupport => Converts.String<bool>(Prop());
 
     /// <summary>Gets the value of the MSBuild expression if known.</summary>
     public string? this[MsBuildExpression expression] => expression.HasValue

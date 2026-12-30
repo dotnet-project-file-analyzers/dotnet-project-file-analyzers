@@ -23,7 +23,7 @@ public sealed class TestProjectsRequireSdk() : MsBuildProjectFileAnalyzer(
 
         var hasSdkOrTUnit = hasSdk || hasTUnit;
 
-        if (isTest && !hasSdkOrTUnit)
+        if (isTest && !hasSdkOrTUnit && !RunsWithoutSdk(context.Props))
         {
             context.ReportDiagnostic(Rule.TestProjectsRequireSdk, context.File);
         }
@@ -32,4 +32,14 @@ public sealed class TestProjectsRequireSdk() : MsBuildProjectFileAnalyzer(
             context.ReportDiagnostic(Rule.UsingMicrosoftNetTestSdkImpliesTestProject, context.File);
         }
     }
+
+    /// <summary>Returns true if the tests run without the Microsoft.NET.Test.Sdk.</summary>
+    /// <remarks>
+    /// Microsoft.Testing.Platform does not use it. With the .NET 9 SDK and
+    /// older, dotnet test does, unless it is set to use that platform as well.
+    /// </remarks>
+    [Pure]
+    private static bool RunsWithoutSdk(MsBuildProps props)
+        => props.IsTestingPlatformApplication is true
+        && (props.TestingPlatformDotnetTestSupport is true || props.NETCoreSdkVersion >= SdkVersion.NET10);
 }
