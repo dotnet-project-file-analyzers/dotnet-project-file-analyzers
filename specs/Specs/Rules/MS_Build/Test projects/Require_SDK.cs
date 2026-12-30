@@ -45,10 +45,17 @@ public class Guards
     [Arguments("CompliantCSharp.cs")]
     [Arguments("CompliantCSharpPackage.cs")]
     [Arguments("TestProject.cs")]
-    [Arguments("TUnitTestProject.cs")]
     public void non_test_project(string project)
          => new TestProjectsRequireSdk()
         .ForProject(project)
+        .HasNoIssues();
+
+    [Test]
+    public void TUnit_test_project()
+        => new TestProjectsRequireSdk()
+        .ForProject("TUnitTestProject.cs")
+        .WithBuildProperty("IsTestingPlatformApplication", "true")
+        .WithBuildProperty("TestingPlatformDotnetTestSupport", "true")
         .HasNoIssues();
 
     [Test]

@@ -21,13 +21,11 @@ public sealed class TestProjectsRequireSdk() : MsBuildProjectFileAnalyzer(
             .Walk().OfType<PackageReference>()
             .Any(r => Packages.TUnit.IsMatch(r) || Packages.TUnit_Engine.IsMatch(r));
 
-        var hasSdkOrTUnit = hasSdk || hasTUnit;
-
-        if (isTest && !hasSdkOrTUnit && !RunsWithoutSdk(context.Props))
+        if (isTest && !hasSdk && !RunsWithoutSdk(context.Props))
         {
             context.ReportDiagnostic(Rule.TestProjectsRequireSdk, context.File);
         }
-        else if (!isTest && hasSdkOrTUnit)
+        else if (!isTest && (hasSdk || hasTUnit))
         {
             context.ReportDiagnostic(Rule.UsingMicrosoftNetTestSdkImpliesTestProject, context.File);
         }
