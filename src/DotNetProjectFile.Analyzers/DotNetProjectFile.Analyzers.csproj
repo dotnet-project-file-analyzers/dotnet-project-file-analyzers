@@ -81,6 +81,7 @@
       <![CDATA[
 v1.*
 - Proj0022: Ignore missing files in the output path, and in bin and obj directories. (FP)
+- Proj4014: Define INI sections once. (NEW RULE)
 ]]>
     </ToBeReleased>
     <PackageReleaseNotes>

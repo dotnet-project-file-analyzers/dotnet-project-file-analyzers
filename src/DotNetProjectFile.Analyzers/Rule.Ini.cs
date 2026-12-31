@@ -50,6 +50,16 @@ public static partial class Rule
             tags: ["INI", "key"],
             category: Category.CodeSmell);
 
+        public static DiagnosticDescriptor DefineSectionsOnce => New(
+            id: 4014,
+            title: "Define INI sections once",
+            message: "Section [{0}] has already been defined at line {1}",
+            description:
+                "Splitting a section across multiple headers makes it easy to miss " +
+                "settings or override them unintentionally.",
+            tags: ["INI", ".editorconfig", "section"],
+            category: Category.CodeSmell);
+
         public static DiagnosticDescriptor RemoveSectionHeader => New(
             id: 4025,
             title: "Remove section header",
