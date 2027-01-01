@@ -4,7 +4,7 @@ namespace DotNetProjectFile.Analyzers.Helpers;
 
 public static class RoslynRules
 {
-    public static bool IsConfigurable(string id) 
+    public static bool IsConfigurable(string id)
         => !id.StartsWith("BC")
         && !id.StartsWith("CS")
         && !id.StartsWith("MSB")
