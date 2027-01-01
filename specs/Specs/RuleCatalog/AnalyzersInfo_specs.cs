@@ -12,7 +12,7 @@ public class Embedded
     {
         var info = DiagnosticCollection.Embedded();
         info.Packages.Should().AllSatisfy(p => p.Rules.Should().NotBeEmpty(because: p.Id));
-        info.Count.Should().BeInRange(7000, 8000);
+        info.Count.Should().BeInRange(8000, 9000);
     }
 }
 
@@ -51,10 +51,30 @@ public class Collects
         var info = DiagnosticCollection.Embedded();
         info = await DiagnosticCollector.Collect(info);
         info = UpdateDotNetProjectFileAnalyzers(info);
+        info = await UpdateMsBuild(info);
 
         using var stream = new FileStream(File.FullName, FileMode.Create);
         info.Save(stream);
         info.Packages.Should().AllSatisfy(p => p.Rules.Should().NotBeEmpty(p.Id));
+    }
+
+    private static async Task<DiagnosticCollection> UpdateMsBuild(DiagnosticCollection collection)
+    {
+        var collected = await MsBuildIssueCollector.Collect();
+        var existing = collection.Packages.SingleOrDefault(p => p.Id == collected.Id);
+        var rules = (existing?.Rules ?? []).ToDictionary(r => r.Id, r => r);
+
+        foreach (var rule in collected.Rules)
+        {
+            rules[rule.Id] = rules.TryGetValue(rule.Id, out var prev) ? prev.Update(rule) : rule;
+        }
+
+        var updated = collected with { Rules = [.. rules.Values.Order()] };
+
+        return collection with
+        {
+            Packages = [.. collection.Packages.Where(p => p.Id != updated.Id).Append(updated).Order()],
+        };
     }
 
     private static DiagnosticCollection UpdateDotNetProjectFileAnalyzers(DiagnosticCollection collection)
