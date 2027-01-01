@@ -5034,7 +5034,6 @@
       "rules": [
         {
           "f": "1.0.0",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0001",
           "title": "MS Build project file could not be located",
@@ -5046,7 +5045,6 @@
         },
         {
           "f": "1.0.0",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0002",
           "title": "Upgrade legacy MS Build project files",
@@ -5058,7 +5056,6 @@
         },
         {
           "f": "1.0.0",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0003",
           "title": "Define usings explicitly",
@@ -5070,7 +5067,6 @@
         },
         {
           "f": "1.0.0",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0004",
           "title": "Run NuGet security audits automatically",
@@ -5082,7 +5078,6 @@
         },
         {
           "f": "1.0.1",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0005",
           "title": "Define package reference assets as attributes",
@@ -5094,7 +5089,6 @@
         },
         {
           "f": "1.0.2",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0006",
           "title": "Add additional files to improve static code analysis",
@@ -5106,7 +5100,6 @@
         },
         {
           "f": "1.0.2",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0007",
           "title": "Remove empty nodes",
@@ -5118,7 +5111,6 @@
         },
         {
           "f": "1.0.2",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0008",
           "title": "Remove folder nodes",
@@ -5130,7 +5122,6 @@
         },
         {
           "f": "1.0.2",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0009",
           "title": "Use the \u003CTargetFramework\u003E node for a single target framework",
@@ -5142,7 +5133,6 @@
         },
         {
           "f": "1.0.6",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0010",
           "title": "Define the project output type explicitly",
@@ -5154,7 +5144,6 @@
         },
         {
           "f": "1.0.7",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0011",
           "title": "Define properties once",
@@ -5166,7 +5155,6 @@
         },
         {
           "f": "1.0.7",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0012",
           "title": "Reassign properties with a different value",
@@ -5178,7 +5166,6 @@
         },
         {
           "f": "1.0.8",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0013",
           "title": "Include package references only once",
@@ -5190,7 +5177,6 @@
         },
         {
           "f": "1.0.8",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0014",
           "title": "Include project references only once",
@@ -5202,7 +5188,6 @@
         },
         {
           "f": "1.0.8",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0015",
           "title": "Order package references alphabetically",
@@ -5214,7 +5199,6 @@
         },
         {
           "f": "1.0.8",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0016",
           "title": "Order project references alphabetically",
@@ -5226,7 +5210,6 @@
         },
         {
           "f": "1.0.10",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0017",
           "title": "Can\u0027t create alias for static using directive",
@@ -5238,7 +5221,6 @@
         },
         {
           "f": "1.0.10",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0018",
           "title": "Order using directives by type",
@@ -5250,7 +5232,6 @@
         },
         {
           "f": "1.0.10",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0019",
           "title": "Order using directives alphabetically",
@@ -5262,7 +5243,6 @@
         },
         {
           "f": "1.2.0",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0020",
           "title": "Item group should only contain nodes of a single type",
@@ -5274,7 +5254,6 @@
         },
         {
           "f": "1.2.1",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0021",
           "title": "Build actions should have a single task",
@@ -5286,7 +5265,6 @@
         },
         {
           "f": "1.2.1",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0022",
           "title": "Build action includes should exist",
@@ -5298,7 +5276,6 @@
         },
         {
           "f": "1.2.3",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0023",
           "title": "Use forward slashes in paths",
@@ -5310,7 +5287,6 @@
         },
         {
           "f": "1.3.0",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0024",
           "title": "Order package versions alphabetically",
@@ -5322,7 +5298,6 @@
         },
         {
           "f": "1.4.2",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0025",
           "title": "Migrate from ruleset file to .globalconfig file",
@@ -5334,7 +5309,6 @@
         },
         {
           "f": "1.4.3",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0026",
           "title": "Remove IncludeAssets when redundant",
@@ -5346,7 +5320,6 @@
         },
         {
           "f": "1.4.3",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0027",
           "title": "Override \u003CTargetFrameworks\u003E with \u003CTargetFramework\u003E",
@@ -5358,7 +5331,6 @@
         },
         {
           "f": "1.4.3",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0028",
           "title": "Define conditions on level 1",
@@ -5370,7 +5342,6 @@
         },
         {
           "f": "1.4.8",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0029",
           "title": "Use C# specific properties only when applicable",
@@ -5382,7 +5353,6 @@
         },
         {
           "f": "1.4.8",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0030",
           "title": "Use VB.NET specific properties only when applicable",
@@ -5394,7 +5364,6 @@
         },
         {
           "f": "1.4.8",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0031",
           "title": "Adopt preferred casing of nodes",
@@ -5406,7 +5375,6 @@
         },
         {
           "f": "1.5.4",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0032",
           "title": "Migrate away from BinaryFormatter",
@@ -5418,7 +5386,6 @@
         },
         {
           "f": "1.5.6",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0033",
           "title": "Project reference includes should exist",
@@ -5430,7 +5397,6 @@
         },
         {
           "f": "1.5.9",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0034",
           "title": "Import statement could not be resolved",
@@ -5442,7 +5408,6 @@
         },
         {
           "f": "1.5.10",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0035",
           "title": "Remove deprecated RestoreProjectStyle property",
@@ -5454,7 +5419,6 @@
         },
         {
           "f": "1.5.11",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0036",
           "title": "Remove None when redundant",
@@ -5466,7 +5430,6 @@
         },
         {
           "f": "1.5.11",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0037",
           "title": "Exclude runtime when all assets are private",
@@ -5478,7 +5441,6 @@
         },
         {
           "f": "1.5.11",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0038",
           "title": "Fully specify NoWarn rule IDs",
@@ -5490,7 +5452,6 @@
         },
         {
           "f": "1.5.12",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0039",
           "title": "Treat all warnings as errors is considered a bad practice",
@@ -5502,7 +5463,6 @@
         },
         {
           "f": "1.5.13",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0040",
           "title": "Run NuGet security audits on transitive dependencies too",
@@ -5514,7 +5474,6 @@
         },
         {
           "f": "1.5.13",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0041",
           "title": "NuGet security audits should report on moderate issues at minimum",
@@ -5526,7 +5485,6 @@
         },
         {
           "f": "1.5.13",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0042",
           "title": "Enable \u003CContinuousIntegrationBuild\u003E when running in CI pipeline",
@@ -5538,7 +5496,6 @@
         },
         {
           "f": "1.5.13",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0043",
           "title": "Use lock files",
@@ -5550,7 +5507,6 @@
         },
         {
           "f": "1.5.13",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0044",
           "title": "Enable \u003CRestoreLockedMode\u003E when \u003CContinuousIntegrationBuild\u003E is enabled",
@@ -5562,7 +5518,6 @@
         },
         {
           "f": "1.7.1",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0045",
           "title": "Convention-based MSBuild file names should use correct casing",
@@ -5574,7 +5529,6 @@
         },
         {
           "f": "1.7.1",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0046",
           "title": "Update statements should change state",
@@ -5586,7 +5540,6 @@
         },
         {
           "f": "1.8.0",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0047",
           "title": "Label item groups that remove compilation items",
@@ -5598,7 +5551,6 @@
         },
         {
           "f": "1.8.0",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0048",
           "title": "Language version should be set to an explicit version number",
@@ -5610,7 +5562,6 @@
         },
         {
           "f": "1.8.1",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0049",
           "title": "Prefer the latest released language version",
@@ -5622,7 +5573,6 @@
         },
         {
           "f": "1.11.0",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0050",
           "title": "Enforce code-style in builds",
@@ -5634,7 +5584,6 @@
         },
         {
           "f": "1.12.0",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0051",
           "title": "Project reference must be case-consistent with the file system",
@@ -5646,7 +5595,6 @@
         },
         {
           "f": "1.15.0",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0052",
           "title": "Prefer attributes over elements",
@@ -5658,7 +5606,6 @@
         },
         {
           "f": "1.16.0",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0053",
           "title": "Run analyzers during build",
@@ -5670,7 +5617,6 @@
         },
         {
           "f": "1.16.0",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0054",
           "title": "Avoid changing compiler tools",
@@ -5682,7 +5628,6 @@
         },
         {
           "f": "1.18.0",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0055",
           "title": "Enable nullability analysis for C#",
@@ -5694,7 +5639,6 @@
         },
         {
           "f": "1.18.0",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0056",
           "title": "Enable nullability analysis for F#",
@@ -5706,7 +5650,6 @@
         },
         {
           "f": "1.18.0",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0057",
           "title": "Keep paths portable",
@@ -5718,7 +5661,6 @@
         },
         {
           "f": "1.19.0",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0058",
           "title": "Remove legacy project nodes",
@@ -5730,7 +5672,6 @@
         },
         {
           "f": "1.0.7",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0200",
           "title": "Define the project packability explicitly",
@@ -5742,7 +5683,6 @@
         },
         {
           "f": "1.0.7",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0201",
           "title": "Define the project version explicitly",
@@ -5754,7 +5694,6 @@
         },
         {
           "f": "1.0.7",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0202",
           "title": "Define the project description explicitly",
@@ -5766,7 +5705,6 @@
         },
         {
           "f": "1.0.7",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0203",
           "title": "Define the project authors explicitly",
@@ -5778,7 +5716,6 @@
         },
         {
           "f": "1.0.7",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0204",
           "title": "Define the project tags explicitly",
@@ -5790,7 +5727,6 @@
         },
         {
           "f": "1.0.7",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0205",
           "title": "Define the project repository URL explicitly",
@@ -5802,7 +5738,6 @@
         },
         {
           "f": "1.0.7",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0206",
           "title": "Define the project URL explicitly",
@@ -5814,7 +5749,6 @@
         },
         {
           "f": "1.0.7",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0207",
           "title": "Define the project copyright explicitly",
@@ -5826,7 +5760,6 @@
         },
         {
           "f": "1.0.7",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0208",
           "title": "Define the project release notes explicitly",
@@ -5838,7 +5771,6 @@
         },
         {
           "f": "1.0.7",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0209",
           "title": "Define the project readme file explicitly",
@@ -5850,7 +5782,6 @@
         },
         {
           "f": "1.0.7",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0210",
           "title": "Define the project license expression explicitly",
@@ -5862,7 +5793,6 @@
         },
         {
           "f": "1.0.7",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0211",
           "title": "Avoid using deprecated license definition",
@@ -5874,7 +5804,6 @@
         },
         {
           "f": "1.0.7",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0212",
           "title": "Define the project icon file explicitly",
@@ -5886,7 +5815,6 @@
         },
         {
           "f": "1.0.7",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0213",
           "title": "Define the project icon URL explicitly",
@@ -5898,7 +5826,6 @@
         },
         {
           "f": "1.0.7",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0214",
           "title": "Define the NuGet project ID explicitly",
@@ -5910,7 +5837,6 @@
         },
         {
           "f": "1.4.2",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0215",
           "title": "Provide a compliant NuGet package icon",
@@ -5922,7 +5848,6 @@
         },
         {
           "f": "1.4.8",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0216",
           "title": "Define the project name explicitly",
@@ -5934,7 +5859,6 @@
         },
         {
           "f": "1.5.10",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0217",
           "title": "Define requiring license acceptance explicitly",
@@ -5946,7 +5870,6 @@
         },
         {
           "f": "1.7.0",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0218",
           "title": "Symbol package format snupkg requires debug type portable",
@@ -5958,7 +5881,6 @@
         },
         {
           "f": "1.8.0",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0219",
           "title": "Packable projects should be libraries",
@@ -5970,7 +5892,6 @@
         },
         {
           "f": "1.8.1",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0220",
           "title": "Symbol package format snupkg requires include symbols to be enabled",
@@ -5982,7 +5903,6 @@
         },
         {
           "f": "1.21.0",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0221",
           "title": "Define the repository type explicitly",
@@ -5994,7 +5914,6 @@
         },
         {
           "f": "1.2.1",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0240",
           "title": "Enable package validation",
@@ -6006,7 +5925,6 @@
         },
         {
           "f": "1.2.1",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0241",
           "title": "Enable package baseline validation",
@@ -6018,7 +5936,6 @@
         },
         {
           "f": "1.2.4",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0242",
           "title": "Generate NuGet packages conditionally",
@@ -6030,7 +5947,6 @@
         },
         {
           "f": "1.5.1",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0243",
           "title": "Generate software bill of materials",
@@ -6042,7 +5958,6 @@
         },
         {
           "f": "1.5.6",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0244",
           "title": "Generate documentation file",
@@ -6054,7 +5969,6 @@
         },
         {
           "f": "1.5.6",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0245",
           "title": "Don\u0027t mix Version and VersionPrefix/VersionSuffix",
@@ -6066,7 +5980,6 @@
         },
         {
           "f": "1.5.6",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0246",
           "title": "Define VersionPrefix if VersionSuffix is defined",
@@ -6078,7 +5991,6 @@
         },
         {
           "f": "1.5.6",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0247",
           "title": "Enable strict mode for package baseline validation",
@@ -6090,7 +6002,6 @@
         },
         {
           "f": "1.5.6",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0248",
           "title": "Enable strict mode for package runtime compatibility validation",
@@ -6102,7 +6013,6 @@
         },
         {
           "f": "1.5.6",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0249",
           "title": "Enable strict mode for package framework compatibility validation",
@@ -6114,7 +6024,6 @@
         },
         {
           "f": "1.5.6",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0250",
           "title": "Generate API compatibility suppression file",
@@ -6126,7 +6035,6 @@
         },
         {
           "f": "1.5.6",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0251",
           "title": "Enable API compatibility attribute checks",
@@ -6138,7 +6046,6 @@
         },
         {
           "f": "1.5.6",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0252",
           "title": "Enable API compatibility parameter name checks",
@@ -6150,7 +6057,6 @@
         },
         {
           "f": "1.12.0",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0253",
           "title": "Versions should be compliant with Semantic Versioning",
@@ -6162,7 +6068,6 @@
         },
         {
           "f": "1.12.0",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0254",
           "title": "Version prefixes should be compliant with Semantic Versioning",
@@ -6174,7 +6079,6 @@
         },
         {
           "f": "1.9.0",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0300",
           "title": "Configure NuGet explicitly",
@@ -6186,7 +6090,6 @@
         },
         {
           "f": "1.9.0",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0301",
           "title": "Clear previously defined package sources",
@@ -6198,7 +6101,6 @@
         },
         {
           "f": "1.9.0",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0302",
           "title": "NuGet authentication should be secure",
@@ -6210,7 +6112,6 @@
         },
         {
           "f": "1.9.0",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0303",
           "title": "Define a mapping for each package source",
@@ -6222,7 +6123,6 @@
         },
         {
           "f": "1.9.0",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0304",
           "title": "Package source mappings should be unique",
@@ -6234,7 +6134,6 @@
         },
         {
           "f": "1.9.0",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0305",
           "title": "Last source map should map all packages",
@@ -6246,7 +6145,6 @@
         },
         {
           "f": "1.11.0",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0306",
           "title": "Avoid local package sources",
@@ -6258,7 +6156,6 @@
         },
         {
           "f": "1.0.8",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0400",
           "title": "Define the project publishability explicitly",
@@ -6270,7 +6167,6 @@
         },
         {
           "f": "1.5.13",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0401",
           "title": "Only publish executables",
@@ -6282,7 +6178,6 @@
         },
         {
           "f": "1.4.2",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0450",
           "title": "Test projects should not be packable",
@@ -6294,7 +6189,6 @@
         },
         {
           "f": "1.4.2",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0451",
           "title": "Test projects should not be publishable",
@@ -6306,7 +6200,6 @@
         },
         {
           "f": "1.4.2",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0452",
           "title": "Test projects require Microsoft.NET.Test.Sdk",
@@ -6318,7 +6211,6 @@
         },
         {
           "f": "1.4.2",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0453",
           "title": "Using Microsoft.NET.Test.Sdk implies a test project",
@@ -6330,7 +6222,6 @@
         },
         {
           "f": "1.5.10",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0500",
           "title": "Only include packages with an explicitly defined license",
@@ -6342,7 +6233,6 @@
         },
         {
           "f": "1.5.10",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0501",
           "title": "Package only contains a deprecated license URL",
@@ -6354,7 +6244,6 @@
         },
         {
           "f": "1.5.10",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0502",
           "title": "Only include packages compliant with project",
@@ -6366,7 +6255,6 @@
         },
         {
           "f": "1.5.11",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0503",
           "title": "Package license is unknown",
@@ -6378,7 +6266,6 @@
         },
         {
           "f": "1.5.11",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0504",
           "title": "Package license has changed",
@@ -6390,7 +6277,6 @@
         },
         {
           "f": "1.5.11",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0505",
           "title": "Third-party license registry requires include",
@@ -6402,7 +6288,6 @@
         },
         {
           "f": "1.5.11",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0506",
           "title": "Third-party license registry requires hash",
@@ -6414,7 +6299,6 @@
         },
         {
           "f": "1.5.11",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0507",
           "title": "Third-party license registry must be unconditional",
@@ -6426,7 +6310,6 @@
         },
         {
           "f": "1.6.1",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0508",
           "title": "Order third-party licenses alphabetically",
@@ -6438,7 +6321,6 @@
         },
         {
           "f": "1.7.1",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0509",
           "title": "NuGet package cache could not be resolved",
@@ -6450,7 +6332,6 @@
         },
         {
           "f": "1.2.0",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0600",
           "title": "Avoid generating packages on build if not packable",
@@ -6462,7 +6343,6 @@
         },
         {
           "f": "1.5.0",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0700",
           "title": "Avoid defining \u003CCompile\u003E items in SDK project",
@@ -6474,7 +6354,6 @@
         },
         {
           "f": "1.4.0",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0800",
           "title": "Configure Central Package Management explicitly",
@@ -6486,7 +6365,6 @@
         },
         {
           "f": "1.4.0",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0801",
           "title": "Include \u0027Directory.Packages.props\u0027",
@@ -6498,7 +6376,6 @@
         },
         {
           "f": "1.4.0",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0802",
           "title": "Enable Central Package Management centrally",
@@ -6510,7 +6387,6 @@
         },
         {
           "f": "1.4.0",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0803",
           "title": "Use VersionOverride only with Central Package Management enabled",
@@ -6522,7 +6398,6 @@
         },
         {
           "f": "1.4.0",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0804",
           "title": "Use Version only with Central Package Management not enabled",
@@ -6534,7 +6409,6 @@
         },
         {
           "f": "1.4.0",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0805",
           "title": "Define version for PackageReference",
@@ -6546,7 +6420,6 @@
         },
         {
           "f": "1.4.0",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0806",
           "title": "VersionOverride should change the version",
@@ -6558,7 +6431,6 @@
         },
         {
           "f": "1.4.0",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0807",
           "title": "Only use Directory.Packages.props for Central Package Management",
@@ -6570,7 +6442,6 @@
         },
         {
           "f": "1.5.9",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0808",
           "title": "Define CPM related configuration only in Directory.Packages.props",
@@ -6582,7 +6453,6 @@
         },
         {
           "f": "1.5.9",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0809",
           "title": "Global package references are meant for private assets only",
@@ -6594,7 +6464,6 @@
         },
         {
           "f": "1.5.10",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0810",
           "title": "Remove unused package versions",
@@ -6606,7 +6475,6 @@
         },
         {
           "f": "1.8.0",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0811",
           "title": "Directory.Build.props and Directory.Packages.props should be in the same directory",
@@ -6618,7 +6486,6 @@
         },
         {
           "f": "1.8.1",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0812",
           "title": "Remove redundant packages references that are globally referenced",
@@ -6630,7 +6497,6 @@
         },
         {
           "f": "1.12.0",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj0813",
           "title": "Global package references only work when CPM is enabled",
@@ -6654,7 +6520,6 @@
         },
         {
           "f": "1.0.0",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj1001",
           "title": "Use analyzers for packages",
@@ -6666,7 +6531,6 @@
         },
         {
           "f": "1.2.3",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj1002",
           "title": "Use Microsoft\u0027s .NET analyzers",
@@ -6678,7 +6542,6 @@
         },
         {
           "f": "1.0.4",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj1003",
           "title": "Use Sonar analyzers for packages",
@@ -6690,7 +6553,6 @@
         },
         {
           "f": "1.13.0",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj1005",
           "title": "Suppress NuGet issues per package",
@@ -6702,7 +6564,6 @@
         },
         {
           "f": "1.13.0",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj1006",
           "title": "Suppress NuGet advisories per vulnerability",
@@ -6714,7 +6575,6 @@
         },
         {
           "f": "1.18.0",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj1008",
           "title": "Remove configuration for not-configurable rule",
@@ -6726,7 +6586,6 @@
         },
         {
           "f": "1.18.0",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj1009",
           "title": "Remove configuration for dropped rule",
@@ -6738,7 +6597,6 @@
         },
         {
           "f": "1.18.0",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj1010",
           "title": "Avoid enabling deprecated rules",
@@ -6750,7 +6608,6 @@
         },
         {
           "f": "1.0.11",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj1100",
           "title": "Avoid using Moq",
@@ -6762,7 +6619,6 @@
         },
         {
           "f": "1.3.1",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj1101",
           "title": "Package references should have stable versions",
@@ -6774,7 +6630,6 @@
         },
         {
           "f": "1.5.7",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj1102",
           "title": "Use Coverlet Collector or MSBuild",
@@ -6786,7 +6641,6 @@
         },
         {
           "f": "1.5.10",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj1103",
           "title": "TUnit test projects must be executable",
@@ -6798,7 +6652,6 @@
         },
         {
           "f": "1.5.10",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj1104",
           "title": "TUnit conflicts with Microsoft.NET.Test.Sdk",
@@ -6810,7 +6663,6 @@
         },
         {
           "f": "1.0.12",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj1200",
           "title": "Exclude private assets as project file dependency",
@@ -6822,7 +6674,6 @@
         },
         {
           "f": "1.8.0",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj1300",
           "title": "Avoid project references to executables",
@@ -6834,7 +6685,6 @@
         },
         {
           "f": "1.8.0",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj1301",
           "title": "Project references to packable targets should be packable",
@@ -6846,7 +6696,6 @@
         },
         {
           "f": "1.8.0",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj1302",
           "title": "Avoid project references to test projects",
@@ -6858,7 +6707,6 @@
         },
         {
           "f": "1.13.0",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj1303",
           "title": "Avoid project references to benchmark projects",
@@ -6870,7 +6718,6 @@
         },
         {
           "f": "1.3.0",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj1700",
           "title": "Indent XML files",
@@ -6882,7 +6729,6 @@
         },
         {
           "f": "1.4.1",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj1701",
           "title": "Use \u003C![CDATA[ for large texts",
@@ -6894,7 +6740,6 @@
         },
         {
           "f": "1.4.1",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj1702",
           "title": "Omit XML declarations",
@@ -6906,7 +6751,6 @@
         },
         {
           "f": "1.11.0",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj1703",
           "title": "MSBuild child elements should be separated by an empty line",
@@ -6918,7 +6762,6 @@
         },
         {
           "f": "1.0.6",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj2000",
           "title": "Embed valid resource files",
@@ -6930,7 +6773,6 @@
         },
         {
           "f": "1.0.6",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj2001",
           "title": "Define data in a resource file",
@@ -6942,7 +6784,6 @@
         },
         {
           "f": "1.0.6",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj2002",
           "title": "Sort resource file values alphabetically",
@@ -6954,7 +6795,6 @@
         },
         {
           "f": "1.0.6",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj2003",
           "title": "Add invariant fallback resources",
@@ -6966,7 +6806,6 @@
         },
         {
           "f": "1.0.6",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj2004",
           "title": "Add invariant fallback values",
@@ -6978,7 +6817,6 @@
         },
         {
           "f": "1.4.7",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj2005",
           "title": "Escape XML nodes of resource values",
@@ -6990,7 +6828,6 @@
         },
         {
           "f": "1.4.0",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj2100",
           "title": "Indent XML files",
@@ -7002,7 +6839,6 @@
         },
         {
           "f": "1.4.5",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj3000",
           "title": "Only use UTF-8 encoding without BOM",
@@ -7014,7 +6850,6 @@
         },
         {
           "f": "1.5.4",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj3001",
           "title": "Track uses of \u0022TODO\u0022 tags",
@@ -7026,7 +6861,6 @@
         },
         {
           "f": "1.5.10",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj3002",
           "title": "Remove commented-out code",
@@ -7038,7 +6872,6 @@
         },
         {
           "f": "1.8.1",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj3003",
           "title": "Trim whitespace",
@@ -7050,7 +6883,6 @@
         },
         {
           "f": "1.5.1",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj4000",
           "title": "Invalid INI file",
@@ -7062,7 +6894,6 @@
         },
         {
           "f": "1.5.1",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj4001",
           "title": "Invalid INI Header",
@@ -7074,7 +6905,6 @@
         },
         {
           "f": "1.5.1",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj4002",
           "title": "Invalid INI key-value pair",
@@ -7086,7 +6916,6 @@
         },
         {
           "f": "1.5.1",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj4010",
           "title": "Sections should contain at least one key-value pair",
@@ -7098,7 +6927,6 @@
         },
         {
           "f": "1.17.0",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj4011",
           "title": "Define INI key once",
@@ -7110,7 +6938,6 @@
         },
         {
           "f": "1.20.0",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj4012",
           "title": "Comma separated values should not end with a comma",
@@ -7122,7 +6949,6 @@
         },
         {
           "f": "1.16.0",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj4025",
           "title": "Remove section header",
@@ -7134,7 +6960,6 @@
         },
         {
           "f": "1.16.0",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj4026",
           "title": "Specify is_global",
@@ -7146,7 +6971,6 @@
         },
         {
           "f": "1.16.0",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj4027",
           "title": "Use valid diagnostic severity value",
@@ -7158,7 +6982,6 @@
         },
         {
           "f": "1.16.0",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj4028",
           "title": "Use explicit diagnostic severity level",
@@ -7170,7 +6993,6 @@
         },
         {
           "f": "1.16.0",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj4029",
           "title": "Use valid diagnostic severity value",
@@ -7182,7 +7004,6 @@
         },
         {
           "f": "1.16.0",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj4030",
           "title": "Avoid global diagnostic suppression",
@@ -7194,7 +7015,6 @@
         },
         {
           "f": "1.16.0",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj4031",
           "title": "Avoid global diagnostic severity configuration",
@@ -7206,7 +7026,6 @@
         },
         {
           "f": "1.5.1",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj4050",
           "title": "Header must be a GLOB",
@@ -7218,7 +7037,6 @@
         },
         {
           "f": "1.5.1",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj4051",
           "title": "Use equals sign for key-value assignments",
@@ -7230,7 +7048,6 @@
         },
         {
           "f": "1.16.0",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj4052",
           "title": "Use global configuration for Roslyn diagnostics",
@@ -7242,7 +7059,6 @@
         },
         {
           "f": "1.8.0",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj5000",
           "title": "Use SLNX solution files",
@@ -7254,7 +7070,6 @@
         },
         {
           "f": "1.8.0",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj5001",
           "title": "Remove SLN solution files",
@@ -7266,7 +7081,6 @@
         },
         {
           "f": "1.8.0",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj5005",
           "title": "Omit Project ID\u0027s",
@@ -7278,7 +7092,6 @@
         },
         {
           "f": "1.17.0",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj5006",
           "title": "Included files should exist",
@@ -7289,7 +7102,6 @@
           "enabled": true
         },
         {
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj6000",
           "title": "Invalid JSON file",
@@ -7300,7 +7112,6 @@
           "enabled": true
         },
         {
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj6010",
           "title": "global.json should exist",
@@ -7312,7 +7123,6 @@
         },
         {
           "f": "1.19.0",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj6011",
           "title": "Specify SDK version",
@@ -7324,7 +7134,6 @@
         },
         {
           "f": "1.19.0",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj6012",
           "title": "Specify SDK version roll-forward policy",
@@ -7336,7 +7145,6 @@
         },
         {
           "f": "1.19.0",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj6013",
           "title": "Disable SDK version roll-forward when using lock files",
@@ -7348,7 +7156,6 @@
         },
         {
           "f": "1.19.0",
-          "v": "999.99.9",
           "lang": "C#;Visual Basic",
           "id": "Proj6014",
           "title": "Specify stable SDK version",
