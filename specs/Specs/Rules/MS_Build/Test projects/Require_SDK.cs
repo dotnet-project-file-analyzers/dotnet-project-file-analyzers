@@ -10,6 +10,28 @@ public class Reports
         .WithSpan(00, 00, 00, 32));
 
     [Test]
+    [Arguments("9.0.311")]
+    [Arguments("10.0.100")]
+    public void test_project_without_testing_platform(string sdkVersion)
+        => new TestProjectsRequireSdk()
+        .ForProject("TestProjectWithoutSdk.cs")
+        .WithBuildProperty("NETCoreSdkVersion", sdkVersion)
+        .WithBuildProperty("IsTestingPlatformApplication", "false")
+        .WithBuildProperty("TestingPlatformDotnetTestSupport", "true")
+        .HasIssue(Issue.WRN("Proj0452", @"Include <PackageReference Include=""Microsoft.NET.Test.Sdk"" PrivateAssets =""all"" />"));
+
+    [Test]
+    [Arguments("8.0.428", "")]
+    [Arguments("9.0.311", "false")]
+    public void testing_platform_not_used_by_dotnet_test(string sdkVersion, string dotnetTestSupport)
+        => new TestProjectsRequireSdk()
+        .ForProject("TestProjectWithoutSdk.cs")
+        .WithBuildProperty("NETCoreSdkVersion", sdkVersion)
+        .WithBuildProperty("IsTestingPlatformApplication", "true")
+        .WithBuildProperty("TestingPlatformDotnetTestSupport", dotnetTestSupport)
+        .HasIssue(Issue.WRN("Proj0452", @"Include <PackageReference Include=""Microsoft.NET.Test.Sdk"" PrivateAssets =""all"" />"));
+
+    [Test]
     public void SDK_without_test_project()
         => new TestProjectsRequireSdk()
         .ForProject("TestSdkOnly.cs")
@@ -23,9 +45,29 @@ public class Guards
     [Arguments("CompliantCSharp.cs")]
     [Arguments("CompliantCSharpPackage.cs")]
     [Arguments("TestProject.cs")]
-    [Arguments("TUnitTestProject.cs")]
     public void non_test_project(string project)
          => new TestProjectsRequireSdk()
         .ForProject(project)
+        .HasNoIssues();
+
+    [Test]
+    public void TUnit_test_project()
+        => new TestProjectsRequireSdk()
+        .ForProject("TUnitTestProject.cs")
+        .WithBuildProperty("IsTestingPlatformApplication", "true")
+        .WithBuildProperty("TestingPlatformDotnetTestSupport", "true")
+        .HasNoIssues();
+
+    [Test]
+    [Arguments("8.0.428", "true")]
+    [Arguments("9.0.311", "true")]
+    [Arguments("10.0.100", "")]
+    [Arguments("11.0.101", "false")]
+    public void testing_platform(string sdkVersion, string dotnetTestSupport)
+        => new TestProjectsRequireSdk()
+        .ForProject("TestProjectWithoutSdk.cs")
+        .WithBuildProperty("NETCoreSdkVersion", sdkVersion)
+        .WithBuildProperty("IsTestingPlatformApplication", "true")
+        .WithBuildProperty("TestingPlatformDotnetTestSupport", dotnetTestSupport)
         .HasNoIssues();
 }
