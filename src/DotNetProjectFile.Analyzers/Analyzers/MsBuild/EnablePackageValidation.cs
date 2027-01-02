@@ -1,5 +1,6 @@
 namespace DotNetProjectFile.Analyzers.MsBuild;
 
+/// <summary>Implements <see cref="Rule.EnablePackageValidation"/>.</summary>
 [DiagnosticAnalyzer(LanguageNames.CSharp, LanguageNames.VisualBasic)]
 public sealed class EnablePackageValidation() : MsBuildProjectFileAnalyzer(Rule.EnablePackageValidation)
 {
@@ -9,8 +10,7 @@ public sealed class EnablePackageValidation() : MsBuildProjectFileAnalyzer(Rule.
     /// <inheritdoc />
     protected override void Register(ProjectFileAnalysisContext context)
     {
-        var project = context.File;
-        if (project.IsPackable() && !context.IsDevelopmentDependency && !project.PackageValidationEnabled())
+        if (context is { IsPackage: true, IsDevelopmentDependency: false } && !context.File.PackageValidationEnabled())
         {
             context.ReportDiagnostic(Descriptor, context.File);
         }

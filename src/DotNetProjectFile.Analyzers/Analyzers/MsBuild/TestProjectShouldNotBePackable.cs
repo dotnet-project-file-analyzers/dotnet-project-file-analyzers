@@ -7,7 +7,7 @@ public sealed class TestProjectShouldNotBePackable()
     /// <inheritdoc />
     protected override void Register(ProjectFileAnalysisContext context)
     {
-        if (context.File.IsTestProject() && context.File.IsPackable())
+        if (context.File.IsTestProject() && context.IsPackage)
         {
             var node = context.File.PropertyGroups.Children<IsPackable>()
                 .OfType<XmlAnalysisNode>()

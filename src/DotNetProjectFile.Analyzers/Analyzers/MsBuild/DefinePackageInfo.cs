@@ -25,7 +25,7 @@ public sealed class DefinePackageInfo() : MsBuildProjectFileAnalyzer(
     /// <inheritdoc />
     protected override void Register(ProjectFileAnalysisContext context)
     {
-        if (!context.File.IsPackable()
+        if (!context.IsPackage
             || context.File.IsTestProject()
             || context.File.Sdk is "Microsoft.NET.Sdk.Web") return;
 

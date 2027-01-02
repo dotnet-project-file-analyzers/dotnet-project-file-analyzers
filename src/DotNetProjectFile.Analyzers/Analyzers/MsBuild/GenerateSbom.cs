@@ -13,7 +13,7 @@ public sealed class GenerateSbom() : MsBuildProjectFileAnalyzer(Rule.GenerateSbo
     /// <inheritdoc />
     protected override void Register(ProjectFileAnalysisContext context)
     {
-        if (!context.File.IsPackable() || context.File.IsTestProject()) return;
+        if (!context.IsPackage || context.File.IsTestProject()) return;
 
         var property = context.File.Property<GenerateSBOM>();
         var registered = context.File

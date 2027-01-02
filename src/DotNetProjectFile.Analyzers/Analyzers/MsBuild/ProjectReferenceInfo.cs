@@ -30,7 +30,7 @@ public sealed record ProjectReferenceInfo
     {
         Path = project.Path,
         OutputType = project.GetOutputType(),
-        IsPackable = project.IsPackable(),
+        IsPackable = project.IsPackable,
         IsTestProject = project.IsTestProject()
             || project.Walk().OfType<PackageReference>().Any(IsTestSdk),
         IsAspireProject = project.IsAspireProject(),

@@ -9,7 +9,7 @@ public sealed class EnableGenerateDocumentationFile() : MsBuildProjectFileAnalyz
     /// <inheritdoc />
     protected override void Register(ProjectFileAnalysisContext context)
     {
-        if (!context.File.IsPackable()
+        if (!context.IsPackage
             || context.File.IsTestProject()
             || context.IsDevelopmentDependency) return;
 

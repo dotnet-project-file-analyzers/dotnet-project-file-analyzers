@@ -12,7 +12,7 @@ public sealed class ProvideCompliantPackageIcon() : MsBuildProjectFileAnalyzer(R
     /// <inheritdoc />
     protected override void Register(ProjectFileAnalysisContext context)
     {
-        if (!context.File.IsPackable() || context.File.IsTestProject()) return;
+        if (!context.IsPackage || context.File.IsTestProject()) return;
 
         foreach (var icon in context.File
             .Walk()

@@ -4,6 +4,17 @@ internal static class ProjectFileAnalysisContextExtensions
 {
     extension(ProjectFileAnalysisContext context)
     {
+        /// <summary>Indicates that the project can be packed.</summary>
+        public bool IsPackable
+            => context.Props.IsPackable
+            ?? context.File.Property<IsPackable>()?.Value
+            ?? MsBuildDefaults.IsPackable;
+
+        /// <summary>Indicates that the project can be packed or sets <see cref="PackAsTool"/>.</summary>
+        public bool IsPackage
+            => context.IsPackable
+            || context.File.Property<PackAsTool>()?.Value is true;
+
         /// <summary>Indicates that the .NET analyzers are enabled.</summary>
         public bool IsDevelopmentDependency
             => context.Props.DevelopmentDependency
