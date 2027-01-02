@@ -81,6 +81,9 @@
       <![CDATA[
 v1.*
 - Proj0022: Ignore missing files in the output path, and in bin and obj directories. (FP)
+- Proj0201, Proj0202, Proj0203, Proj0204, Proj0205, Proj0206, Proj0207, Proj0208, Proj0209,
+  Proj0210, Proj0212, Proj0213, Proj0214, Proj0215, Proj0216, Proj0217, Proj0221, Proj0240,
+  Proj0243, Proj0244, Proj0450: Consider projects with <PackAsTool> set to be packages. (FP/FN)
 - Proj0452: No longer require test SDK for Microsoft.Testing.Platform projects. (FP)
 ]]>
     </ToBeReleased>
