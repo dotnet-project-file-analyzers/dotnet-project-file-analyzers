@@ -15,10 +15,42 @@ public class Reports
         .ForProject("ImplicitPackablePublishableTestProject.cs")
         .HasIssue(Issue.WRN("Proj0450", "Set <IsPackable> to false")
         .WithSpan(00, 00, 00, 32));
+
+    [Test]
+    public void pack_as_tool_test_project() => new TestProjectShouldNotBePackable()
+        .ForInlineCsproj("""
+        <Project Sdk="Microsoft.NET.Sdk">
+
+          <PropertyGroup>
+            <TargetFramework>net10.0</TargetFramework>
+            <IsTestProject>true</IsTestProject>
+            <IsPackable>false</IsPackable>
+            <PackAsTool>true</PackAsTool>
+          </PropertyGroup>
+
+        </Project>
+        """)
+        .HasIssue(Issue.WRN("Proj0450", "Set <IsPackable> to false")
+        .WithSpan(05, 04, 05, 34));
 }
 
 public class Guards
 {
+    [Test]
+    public void not_packable() => new TestProjectShouldNotBePackable()
+        .ForInlineCsproj("""
+        <Project Sdk="Microsoft.NET.Sdk">
+
+          <PropertyGroup>
+            <TargetFramework>net10.0</TargetFramework>
+            <IsTestProject>true</IsTestProject>
+            <IsPackable>false</IsPackable>
+          </PropertyGroup>
+
+        </Project>
+        """)
+        .HasNoIssues();
+
     [Test]
     public void non_packable_test_project()
         => new TestProjectShouldNotBePackable()

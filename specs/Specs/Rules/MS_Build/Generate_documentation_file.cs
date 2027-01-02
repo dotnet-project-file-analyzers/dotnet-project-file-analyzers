@@ -25,10 +25,40 @@ public class Reports
         .ForProject("GenerateDocumentationFileMissingWithEmptyFile.cs")
         .HasIssue(Issue.WRN("Proj0244", "Define the <GenerateDocumentationFile> node with value 'true' or define the <DocumentationFile> node with a valid file path or define the <IsPackable> node with value 'false'")
         .WithSpan(05, 04, 05, 43));
+
+    [Test]
+    public void on_pack_as_tool() => new EnableGenerateDocumentationFile()
+        .ForInlineCsproj("""
+        <Project Sdk="Microsoft.NET.Sdk">
+
+          <PropertyGroup>
+            <TargetFramework>net10.0</TargetFramework>
+            <IsPackable>false</IsPackable>
+            <PackAsTool>true</PackAsTool>
+          </PropertyGroup>
+
+        </Project>
+        """)
+        .HasIssue(Issue.WRN("Proj0244", "Define the <GenerateDocumentationFile> node with value 'true' or define the <DocumentationFile> node with a valid file path or define the <IsPackable> node with value 'false'")
+        .WithSpan(00, 00, 00, 32));
 }
 
 public class Guards
 {
+    [Test]
+    public void not_packable() => new EnableGenerateDocumentationFile()
+        .ForInlineCsproj("""
+        <Project Sdk="Microsoft.NET.Sdk">
+
+          <PropertyGroup>
+            <TargetFramework>net10.0</TargetFramework>
+            <IsPackable>false</IsPackable>
+          </PropertyGroup>
+
+        </Project>
+        """)
+        .HasNoIssues();
+
     [Test]
     public void developement_dependencies() => new EnableGenerateDocumentationFile()
         .ForInlineCsproj(@"

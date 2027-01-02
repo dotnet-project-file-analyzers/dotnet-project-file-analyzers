@@ -10,14 +10,14 @@ public sealed class PackablesShouldBeLibraries() : MsBuildProjectFileAnalyzer(Ru
     /// <inheritdoc />
     protected override void Register(ProjectFileAnalysisContext context)
     {
-        if (!context.File.IsPackable() ||
-            context.File.GetOutputType() == OutputType.Kind.Library ||
-            IsTool(context.File, context.File.GetOutputType())) return;
+        if (!context.IsPackable
+            || context.File.GetOutputType() == OutputType.Kind.Library
+            || IsTool(context.File, context.File.GetOutputType())) return;
 
         context.ReportDiagnostic(Descriptor, context.File);
     }
 
     private static bool IsTool(MsBuildProject project, OutputType.Kind outputType)
-        => outputType == OutputType.Kind.Exe
+        => outputType is OutputType.Kind.Exe
         && project.Property<PackAsTool>()?.Value is true;
 }

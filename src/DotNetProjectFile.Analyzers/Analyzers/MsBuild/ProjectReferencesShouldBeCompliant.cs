@@ -18,7 +18,7 @@ public sealed class ProjectReferencesShouldBeCompliant() : MsBuildProjectFileAna
         var info = ProjectReferenceInfo.Create(context.File);
         info = info with
         {
-            IsPackable = context.Props.IsPackable ?? info.IsPackable,
+            IsPackable = context.IsPackable,
             IsTestProject = context.Props.IsTestProject ?? info.IsTestProject,
         };
 

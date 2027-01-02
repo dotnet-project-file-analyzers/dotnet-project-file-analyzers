@@ -16,13 +16,9 @@ public sealed partial class MsBuildProject
         _ => [],
     };
 
-    public bool IsPackable()
-        => isPackable
-        ??= Property<IsPackable>()?.Value
+    public bool IsPackable
+        => Property<IsPackable>()?.Value
         ?? MsBuildDefaults.IsPackable;
-
-    [DebuggerBrowsable(DebuggerBrowsableState.Never)]
-    private bool? isPackable;
 
     public bool IsPublishable()
         => Property<IsPublishable>()?.Value ?? MsBuildDefaults.IsPublishable;
