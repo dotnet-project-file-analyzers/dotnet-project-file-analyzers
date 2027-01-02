@@ -54,7 +54,7 @@ public sealed class RemoveIneffectiveRuleConfiguration() : DiagnosticAnalyzer
 
     private static void Report(SyntaxNodeAnalysisContext context, SyntaxNode node, string id)
     {
-        if (RoslynRules.NotConfigurables.Contains(id))
+        if (!RoslynRules.IsConfigurable(id))
         {
             context.ReportDiagnostic(Diagnostic.Create(
                Rule.RemoveConfigurationNotConfigurableRule,

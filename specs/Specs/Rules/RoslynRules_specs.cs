@@ -9,7 +9,13 @@ public class Sets_match_DiagnosticCollection_for
     {
         var catalog = DotNetProjectFile.RuleCatalog.DiagnosticCollection.Embedded();
         var rules = catalog.Rules.Where(r => r.NotConfigurable).ToArray();
-        var ids = rules.Select(r => r.Id.ToString()).ToHashSet();
+        var ids = rules
+            .Select(r => r.Id.ToString())
+            .Where(id
+                => !id.StartsWith("BC")
+                && !id.StartsWith("CS")
+                && !id.StartsWith("MSB"))
+            .ToHashSet();
 #if DEBUG
         Console.WriteLine(string.Join(';', ids.Order()));
 #endif

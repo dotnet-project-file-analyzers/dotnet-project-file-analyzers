@@ -20,7 +20,7 @@ public sealed class RemoveIneffectiveRuleConfiguration() : MsBuildProjectFileAna
         {
             foreach (var id in node.RuleIds)
             {
-                if (RoslynRules.NotConfigurables.Contains(id))
+                if (!RoslynRules.IsConfigurable(id))
                 {
                     context.ReportDiagnostic(Rule.RemoveConfigurationNotConfigurableRule, node, id);
                 }

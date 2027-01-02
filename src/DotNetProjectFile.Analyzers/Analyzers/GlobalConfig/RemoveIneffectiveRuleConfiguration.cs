@@ -21,7 +21,7 @@ public sealed class RemoveIneffectiveRuleConfiguration() : IniFileAnalyzer(
     {
         foreach (var entry in context.File.AnalyzerDiagnosticSeverities.Where(e => e.DiagnosticId is { Length: > 0 }))
         {
-            if (RoslynRules.NotConfigurables.Contains(entry.DiagnosticId))
+            if (!RoslynRules.IsConfigurable(entry.DiagnosticId))
             {
                 context.ReportDiagnostic(Rule.RemoveConfigurationNotConfigurableRule, context.File, entry.Entry.Key!.LinePositionSpan, entry.DiagnosticId);
             }
