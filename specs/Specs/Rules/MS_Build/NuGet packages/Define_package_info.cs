@@ -1,6 +1,6 @@
 namespace Rules.MS_Build.NuGet_packages.Define_package_info;
 
-public class Reports_on_missing
+public class Reports
 {
     [Test]
     public void information_provided() => new DefinePackageInfo()
@@ -135,10 +135,54 @@ public class Reports_on_missing
     public void missing_require_package_license_acceptance() => new DefinePackageInfo()
         .ForProject(@"NoPackageRequireLicenseAcceptance.cs")
         .HasIssue(Issue.WRN("Proj0217", "Define the <PackageRequireLicenseAcceptance> node explicitly or define the <IsPackable> node with value 'false'"));
+
+    [Test]
+    public void pack_as_tool() => new DefinePackageInfo().ForInlineCsproj("""
+        <Project Sdk="Microsoft.NET.Sdk">
+
+          <PropertyGroup>
+            <TargetFramework>net10.0</TargetFramework>
+            <IsPackable>false</IsPackable>
+            <PackAsTool>true</PackAsTool>
+          </PropertyGroup>
+
+        </Project>
+        """)
+       .HasIssues(
+           Issue.WRN("Proj0201", "Define the <Version> or <VersionPrefix> node explicitly or define the <IsPackable> node with value 'false'"),
+           Issue.WRN("Proj0202", "Define the <Description> or <PackageDescription> node explicitly or define the <IsPackable> node with value 'false'"),
+           Issue.WRN("Proj0203", "Define the <Authors> node explicitly or define the <IsPackable> node with value 'false'"),
+           Issue.WRN("Proj0204", "Define the <PackageTags> node explicitly or define the <IsPackable> node with value 'false'"),
+           Issue.WRN("Proj0205", "Define the <RepositoryUrl> node explicitly or define the <IsPackable> node with value 'false'"),
+           Issue.WRN("Proj0221", "Define the <RepositoryType> node explicitly or define the <IsPackable> node with value 'false'"),
+           Issue.WRN("Proj0206", "Define the <PackageProjectUrl> node explicitly or define the <IsPackable> node with value 'false'"),
+           Issue.WRN("Proj0207", "Define the <Copyright> node explicitly or define the <IsPackable> node with value 'false'"),
+           Issue.WRN("Proj0208", "Define the <PackageReleaseNotes> node explicitly or define the <IsPackable> node with value 'false'"),
+           Issue.WRN("Proj0209", "Define the <PackageReadmeFile> node explicitly or define the <IsPackable> node with value 'false'"),
+           Issue.WRN("Proj0212", "Define the <PackageIcon> node explicitly or define the <IsPackable> node with value 'false'"),
+           Issue.WRN("Proj0213", "Define the <PackageIconUrl> node explicitly or define the <IsPackable> node with value 'false'"),
+           Issue.INF("Proj0214", "Define the <PackageId> node explicitly or define the <IsPackable> node with value 'false'"),
+           Issue.WRN("Proj0210", "Define the <PackageLicenseExpression> or <PackageLicenseFile> node explicitly or define the <IsPackable> node with value 'false'"),
+           Issue.WRN("Proj0216", "Define the <ProductName> node explicitly or define the <IsPackable> node with value 'false'"),
+           Issue.WRN("Proj0217", "Define the <PackageRequireLicenseAcceptance> node explicitly or define the <IsPackable> node with value 'false'"));
 }
 
 public class Guards
 {
+    [Test]
+    public void not_packable() => new DefinePackageInfo()
+       .ForInlineCsproj("""
+        <Project Sdk="Microsoft.NET.Sdk">
+
+          <PropertyGroup>
+            <TargetFramework>net10.0</TargetFramework>
+            <IsPackable>false</IsPackable>
+          </PropertyGroup>
+
+        </Project>
+        """)
+       .HasNoIssues();
+
     [Test]
     public void web_SDK_project() => new DefinePackageInfo()
         .ForProject("PublishableWebApp.cs")

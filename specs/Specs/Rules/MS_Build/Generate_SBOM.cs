@@ -20,10 +20,40 @@ public class Reports
         .ForProject("PackageWithoutSBOMReference.cs")
         .HasIssue(Issue.WRN("Proj0243", "Register the NuGet package 'Microsoft.Sbom.Targets' or define the <IsPackable> node with value 'false'")
         .WithSpan(05, 04, 05, 37));
+
+    [Test]
+    public void on_pack_as_tool() => new GenerateSbom()
+        .ForInlineCsproj("""
+        <Project Sdk="Microsoft.NET.Sdk">
+
+          <PropertyGroup>
+            <TargetFramework>net10.0</TargetFramework>
+            <IsPackable>false</IsPackable>
+            <PackAsTool>true</PackAsTool>
+          </PropertyGroup>
+
+        </Project>
+        """)
+        .HasIssue(Issue.WRN("Proj0243", "Enable SBOM generation with <GenerateSBOM> is 'true' or define the <IsPackable> node with value 'false'")
+        .WithSpan(00, 00, 00, 32));
 }
 
 public class Guards
 {
+    [Test]
+    public void not_packable() => new GenerateSbom()
+        .ForInlineCsproj("""
+        <Project Sdk="Microsoft.NET.Sdk">
+
+          <PropertyGroup>
+            <TargetFramework>net10.0</TargetFramework>
+            <IsPackable>false</IsPackable>
+          </PropertyGroup>
+
+        </Project>
+        """)
+        .HasNoIssues();
+
     [Test]
     [Arguments("CompliantCSharp.cs")]
     [Arguments("CompliantCSharpPackage.cs")]
